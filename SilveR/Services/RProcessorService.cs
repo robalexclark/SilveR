@@ -83,6 +83,9 @@ namespace SilveR.Services
                         File.WriteAllLines(csvFileName, csvData, StrictUtf8);
                     }
 
+                    bool useBundledWindowsR = String.IsNullOrEmpty(appSettings.CustomRScriptLocation)
+                        && RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
+
                     //if there is a custom R install setup then use that 
                     if (!String.IsNullOrEmpty(appSettings.CustomRScriptLocation))
                     {
@@ -90,7 +93,7 @@ namespace SilveR.Services
                     }
                     else //setup the r process (way of calling rscript.exe is slightly different for each OS)
                     {
-                        if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
+                        if (useBundledWindowsR)
                         {
                             rscriptPath = Path.Combine(Startup.ContentRootPath, "R", "bin", "Rscript.exe");
                         }
@@ -110,6 +113,16 @@ namespace SilveR.Services
 
                     theArguments = analysisModel.GetCommandLineArguments();
                     psi.Arguments = "--encoding=UTF-8 " + FormatPreArgument(scriptFileName) + " --vanilla --args " + FormatPreArgument(csvFileName) + " " + theArguments;
+
+                    if (useBundledWindowsR)
+                    {
+                        psi.Environment.Remove("RHOME");
+                        psi.Environment.Remove("R_LIBS");
+                        psi.Environment["R_LIBS_USER"] = "NULL";
+                        psi.Environment["R_LIBS_SITE"] = "NULL";
+                        // Keep the trailing placeholder because analyses read arguments by position.
+                        psi.Arguments = "--vanilla " + psi.Arguments;
+                    }
 
                     //Configure some options for the R process
                     psi.UseShellExecute = false;
