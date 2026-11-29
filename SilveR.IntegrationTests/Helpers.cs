@@ -120,12 +120,32 @@ namespace SilveR.IntegrationTests
 
             string analysisGuid = scriptBlock.InnerText.Split("\"", StringSplitOptions.RemoveEmptyEntries)[1];
 
-            string jsonResponse = null;
-            while (jsonResponse != "true")
+            string lastResponse = "(no response)";
+            using CancellationTokenSource deadline = new CancellationTokenSource(TimeSpan.FromMinutes(11));
+            try
             {
-                Thread.Sleep(1000);
-                HttpResponseMessage completedResponse = await client.PostAsync("/Analyses/AnalysisCompleted?analysisGuid=" + analysisGuid, null);
-                jsonResponse = await completedResponse.Content.ReadAsStringAsync();
+                while (true)
+                {
+                    using HttpResponseMessage completedResponse = await client.PostAsync(
+                        "/Analyses/AnalysisCompleted?analysisGuid=" + analysisGuid, null, deadline.Token);
+                    string body = (await completedResponse.Content.ReadAsStringAsync(deadline.Token)).Trim();
+                    lastResponse = $"HTTP {(int)completedResponse.StatusCode}: {body[..Math.Min(body.Length, 300)]}";
+                    if (!completedResponse.IsSuccessStatusCode || (body != "true" && body != "false"))
+                    {
+                        throw new InvalidOperationException(
+                            $"Unable to check {analysisName} ({analysisGuid}). Last response: {lastResponse}");
+                    }
+
+                    if (body == "true")
+                        break;
+
+                    await Task.Delay(TimeSpan.FromSeconds(1), deadline.Token);
+                }
+            }
+            catch (OperationCanceledException ex) when (deadline.IsCancellationRequested)
+            {
+                throw new TimeoutException(
+                    $"{analysisName} ({analysisGuid}) did not complete within 11 minutes. Last response: {lastResponse}", ex);
             }
 
             HttpResponseMessage viewResultsResponse = await client.GetAsync("/Analyses/ViewResults?analysisGuid=" + analysisGuid);

@@ -1,0 +1,54 @@
+parameters:
+- name: platform
+  type: string
+
+steps:
+- pwsh: |
+    $ErrorActionPreference = 'Stop'
+    $workers = @(Get-ChildItem -LiteralPath 'SilveR/bin/Desktop' -Recurse -File -Filter analysis-worker.mjs |
+        Where-Object { $_.Directory.Name -eq 'WebR' })
+    if ($workers.Count -ne 1) {
+        throw "Expected one WebR worker in the unpacked desktop build. Found $($workers.Count)."
+    }
+
+    $env:AppSettings__WebRBundlePath = $workers[0].Directory.FullName
+    $results = '$(Agent.TempDirectory)/desktop-tests'
+    dotnet test SilveR.sln --results-directory $results --logger trx --logger 'console;verbosity=normal' --blame-hang-timeout 15m --blame-hang-dump-type none
+    exit $LASTEXITCODE
+  displayName: Run ${{ parameters.platform }} tests with packaged WebR
+  env:
+    DOTNET_USE_POLLING_FILE_WATCHER: '1'
+
+- task: PublishTestResults@2
+  displayName: Publish ${{ parameters.platform }} test results
+  condition: succeededOrFailed()
+  inputs:
+    testResultsFormat: VSTest
+    searchFolder: $(Agent.TempDirectory)/desktop-tests
+    testResultsFiles: '**/*.trx'
+    testRunTitle: ${{ parameters.platform }} packaged WebR
+
+- pwsh: |
+    $destination = '$(Build.ArtifactStagingDirectory)/desktop-test-diagnostics'
+    New-Item -ItemType Directory -Force -Path $destination | Out-Null
+    $results = '$(Agent.TempDirectory)/desktop-tests'
+    if (Test-Path $results) {
+        Copy-Item $results -Destination $destination -Recurse -Force
+    }
+    $actual = 'SilveR.IntegrationTests/bin/Debug/net10.0/ActualResults'
+    if (Test-Path $actual) {
+        Get-ChildItem -LiteralPath $actual -Recurse -File -Filter '*.log' | ForEach-Object {
+            $relative = [IO.Path]::GetRelativePath($actual, $_.FullName)
+            $target = Join-Path $destination "analysis-logs/$relative"
+            New-Item -ItemType Directory -Force -Path (Split-Path $target) | Out-Null
+            Copy-Item -LiteralPath $_.FullName -Destination $target
+        }
+    }
+    & ./build/summarize-trx.ps1 -SearchRoot $results -OutPath "$destination/test-failures-summary.txt"
+  displayName: Collect ${{ parameters.platform }} test diagnostics
+  condition: succeededOrFailed()
+
+- publish: $(Build.ArtifactStagingDirectory)/desktop-test-diagnostics
+  artifact: ${{ parameters.platform }}-test-diagnostics
+  displayName: Publish ${{ parameters.platform }} test diagnostics
+  condition: succeededOrFailed()

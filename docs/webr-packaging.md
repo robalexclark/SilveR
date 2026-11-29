@@ -150,7 +150,9 @@ The `RMA82` snapshot was refreshed from native R after mapping the legacy `Compo
 
 ### Azure DevOps desktop builds
 
-The `WebRLibrary` job builds and archives the pinned WebAssembly R library once on Linux. The Windows, Linux and macOS jobs download that artifact, add their platform’s Node executable, and check the required R packages before packaging. The Test job uses the same library and includes it in the Windows test-only ZIP.
+The `WebRLibrary` job builds and archives the pinned WebAssembly R library once on Linux. The Windows, Linux and macOS jobs download that artifact, add their platform’s Node executable, and check the required R packages before packaging. The Windows job also includes the shared library in the test-only ZIP.
+
+Each platform builds and uploads its installer, then runs the solution tests against the WebR bundle inside that platform’s unpacked desktop build. Azure publishes separate test runs and diagnostics artifacts for Windows, Linux and macOS. The diagnostics contain TRX results, analysis logs and a failure summary. The test runner identifies tests that hang, and the analysis polling helper stops after 11 minutes.
 
 The publish step places WebR beside the SilveR executable under `WebR/`. The app discovers that directory at startup. Desktop users can run analyses offline without installing R or Node. `AppSettings__WebRBundlePath` can point to a different staged bundle.
 

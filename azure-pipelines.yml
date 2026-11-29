@@ -24,106 +24,6 @@ jobs:
   - publish: $(Build.ArtifactStagingDirectory)/webr-library.tar.gz
     artifact: WebRLibrary
 
-- job: Test
-  dependsOn: WebRLibrary
-  timeoutInMinutes: 0
-  pool:
-    vmImage: 'windows-latest'
-
-  steps:
-  - template: build/stage-desktop-webr.yml
-
-
-# TEST
-  - task: UseDotNet@2
-    inputs:
-      packageType: 'sdk'
-      version: 10.x
-
-  - task: DotNetCoreCLI@2
-    displayName: dotnet restore
-    inputs:
-      command: 'restore'
-      projects: '**/*.csproj'
-
-  - task: DotNetCoreCLI@2
-    displayName: dotnet build
-    inputs:
-      command: 'build'
-      projects: '**/*.csproj'
-
-
-  - task: DotNetCoreCLI@2
-    displayName: dotnet test
-    inputs:
-      command: 'test'
-      projects: '**/*[Tt]ests/*.csproj'
-      arguments: '--logger trx'
-    env:
-      AppSettings__WebRBundlePath: $(SILVER_WEBR_PUBLISH)
-
-  - task: PowerShell@2
-    displayName: Summarize test failures
-    condition: always()
-    inputs:
-      targetType: 'filePath'
-      filePath: 'build/summarize-trx.ps1'
-      arguments: '-SearchRoot $(Agent.TempDirectory) -OutPath $(Build.ArtifactStagingDirectory)/test-failures-summary.txt'
-      pwsh: false
-
-  - task: ArchiveFiles@2
-    condition: always()
-    inputs:
-      rootFolderOrFile: '$(Build.SourcesDirectory)/SilveR.IntegrationTests/bin/Debug/net10.0/ActualResults/*'
-      archiveFile: '$(Build.ArtifactStagingDirectory)/Test-Results.zip'
-
-
-# BUILD LITE VERSION
-  - script: 'dotnet clean'
-    displayName: Clean Build
-    condition: always()
-
-  - task: DotNetCoreCLI@2
-    displayName: dotnet publish
-    condition: always()
-    inputs:
-      command: 'publish'
-      arguments: '--output $(Build.ArtifactStagingDirectory) -r win-x64'
-      zipAfterPublish: true
-
-  - task: CopyFiles@2
-    condition: always()
-    inputs:
-      contents: '*.zip'
-      targetFolder: '$(Build.ArtifactStagingDirectory)/'
-
-  - task: CmdLine@2
-    condition: always()
-    inputs:
-      script: 'ren $(Build.ArtifactStagingDirectory)\SilveR.zip InVivoStat-win-x64-test-only.zip'
-
-  - task: PublishBuildArtifacts@1
-    condition: always()
-    inputs:
-      ArtifactName: 'drop'
-
-  - task: GitHubRelease@1
-    condition: and(succeededOrFailed(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
-    inputs:
-      gitHubConnection: github
-      repositoryName: robalexclark/SilveR
-      action: edit
-      target: 'master'
-      tagSource: manual
-      tag: '5.2.0'
-      title: '5.2.0'
-      assetUploadMode: 'replace'
-      assets: '$(Build.ArtifactStagingDirectory)/InVivoStat-win-x64-test-only.zip'
-      isPreRelease: true
-      isDraft: false
-      
-      
-
 - job: Windows
   dependsOn: WebRLibrary
   pool:
@@ -181,6 +81,43 @@ jobs:
     inputs:
       PathtoPublish: '$(Build.ArtifactStagingDirectory)/InVivoStat Setup 5.2.0.exe'
       ArtifactName: 'drop'
+
+  - task: DotNetCoreCLI@2
+    displayName: dotnet publish
+    inputs:
+      command: 'publish'
+      publishWebProjects: false
+      projects: SilveR/SilveR.csproj
+      arguments: '--output $(Build.ArtifactStagingDirectory) -r win-x64'
+      zipAfterPublish: true
+
+  - task: CmdLine@2
+    inputs:
+      script: 'ren $(Build.ArtifactStagingDirectory)\SilveR.zip InVivoStat-win-x64-test-only.zip'
+
+  - task: PublishBuildArtifacts@1
+    inputs:
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)/InVivoStat-win-x64-test-only.zip'
+      ArtifactName: 'drop'
+
+  - template: build/test-desktop-webr.yml
+    parameters:
+      platform: Windows
+
+  - task: GitHubRelease@1
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
+    inputs:
+      gitHubConnection: github
+      repositoryName: robalexclark/SilveR
+      action: edit
+      target: 'master'
+      tagSource: manual
+      tag: '5.2.0'
+      title: '5.2.0'
+      assetUploadMode: 'replace'
+      assets: '$(Build.ArtifactStagingDirectory)/InVivoStat-win-x64-test-only.zip'
+      isPreRelease: true
+      isDraft: false
 
   - task: GitHubRelease@1
     condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
@@ -245,6 +182,10 @@ jobs:
       PathtoPublish: '$(Build.ArtifactStagingDirectory)/InVivoStat Setup 5.2.0.AppImage'
       ArtifactName: 'drop'
 
+  - template: build/test-desktop-webr.yml
+    parameters:
+      platform: Linux
+
   - task: GitHubRelease@1
     condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
     inputs:
@@ -307,6 +248,10 @@ jobs:
     inputs:
       PathtoPublish: '$(Build.ArtifactStagingDirectory)/InVivoStat-5.2.0.dmg'
       ArtifactName: 'drop'
+
+  - template: build/test-desktop-webr.yml
+    parameters:
+      platform: MacOS
 
   - task: GitHubRelease@1
     condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
