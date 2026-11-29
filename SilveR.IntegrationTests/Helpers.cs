@@ -145,7 +145,7 @@ namespace SilveR.IntegrationTests
             HtmlDocument htmlLogOutputDocument = await GetHtml(viewLogOutput);
             HtmlNode logOutputNode = htmlLogOutputDocument.GetElementbyId("logOutput");
 
-            StatsOutput statsOutput = new StatsOutput(formattedHtml, logOutputNode.InnerText);
+            StatsOutput statsOutput = new StatsOutput(formattedHtml, logOutputNode.InnerText) { AnalysisGuid = analysisGuid };
             return statsOutput;
         }
 
@@ -213,6 +213,8 @@ namespace SilveR.IntegrationTests
 
     public class StatsOutput
     {
+        public string AnalysisGuid { get; init; }
+
         private readonly string htmlResults;
         public string HtmlResults { get { return htmlResults; } }
 

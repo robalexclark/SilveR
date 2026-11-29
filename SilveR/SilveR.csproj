@@ -55,6 +55,15 @@
       <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
     </None>
   </ItemGroup>
+  <ItemGroup Condition="'$(SILVER_WEBR_PUBLISH)' != ''">
+    <Content Include="$(SILVER_WEBR_PUBLISH)/**/*" Link="WebR/%(RecursiveDir)%(Filename)%(Extension)"
+             CopyToPublishDirectory="PreserveNewest" />
+  </ItemGroup>
+  <Target Name="ValidateWebRPublish" BeforeTargets="PrepareForPublish"
+          Condition="'$(SILVER_WEBR_PUBLISH)' != ''">
+    <Error Condition="!Exists('$(SILVER_WEBR_PUBLISH)/analysis-worker.mjs') Or !Exists('$(SILVER_WEBR_PUBLISH)/library') Or (!Exists('$(SILVER_WEBR_PUBLISH)/node') And !Exists('$(SILVER_WEBR_PUBLISH)/node.exe'))"
+           Text="The desktop WebR bundle is missing. Stage WebR before publishing." />
+  </Target>
   <ItemGroup>
     <Folder Include="build\icons\" />
   </ItemGroup>

@@ -2,14 +2,37 @@
 
 trigger:
 - master
+- poc/webr-summary-statistics
+
+variables:
+  SILVER_WEBR_PUBLISH: $(Build.SourcesDirectory)/SilveR/bin/webr-desktop
 
 jobs:
+- job: WebRLibrary
+  displayName: Build shared WebAssembly R library
+  pool:
+    vmImage: 'ubuntu-latest'
+  steps:
+  - task: UsePythonVersion@0
+    inputs:
+      versionSpec: '3.12'
+  - bash: |
+      set -euo pipefail
+      python build/webr-poc/stage.py --library-only "$(Agent.TempDirectory)/webr-library"
+      tar -C "$(Agent.TempDirectory)/webr-library" -czf "$(Build.ArtifactStagingDirectory)/webr-library.tar.gz" .
+    displayName: Build and archive WebR packages
+  - publish: $(Build.ArtifactStagingDirectory)/webr-library.tar.gz
+    artifact: WebRLibrary
+
 - job: Test
+  dependsOn: WebRLibrary
   timeoutInMinutes: 0
   pool:
     vmImage: 'windows-latest'
 
   steps:
+  - template: build/stage-desktop-webr.yml
+
 
 # TEST
   - task: UseDotNet@2
@@ -36,6 +59,8 @@ jobs:
       command: 'test'
       projects: '**/*[Tt]ests/*.csproj'
       arguments: '--logger trx'
+    env:
+      AppSettings__WebRBundlePath: $(SILVER_WEBR_PUBLISH)
 
   - task: PowerShell@2
     displayName: Summarize test failures
@@ -83,7 +108,7 @@ jobs:
       ArtifactName: 'drop'
 
   - task: GitHubRelease@1
-    condition: always()
+    condition: and(succeededOrFailed(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
     inputs:
       gitHubConnection: github
       repositoryName: robalexclark/SilveR
@@ -100,12 +125,13 @@ jobs:
       
 
 - job: Windows
-  # Removed dependsOn so Windows can start immediately
-  condition: always()
+  dependsOn: WebRLibrary
   pool:
     vmImage: 'windows-latest'
 
   steps:
+  - template: build/stage-desktop-webr.yml
+
 
   - task: UseDotNet@2
     inputs:
@@ -157,6 +183,7 @@ jobs:
       ArtifactName: 'drop'
 
   - task: GitHubRelease@1
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
     inputs:
       gitHubConnection: github
       repositoryName: robalexclark/SilveR
@@ -173,11 +200,13 @@ jobs:
 
 
 - job: Linux
-  condition: always()
+  dependsOn: WebRLibrary
   pool:
     vmImage: 'ubuntu-latest'
 
   steps:
+  - template: build/stage-desktop-webr.yml
+
 
   - task: UseDotNet@2
     inputs:
@@ -217,6 +246,7 @@ jobs:
       ArtifactName: 'drop'
 
   - task: GitHubRelease@1
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
     inputs:
       gitHubConnection: github
       repositoryName: robalexclark/SilveR
@@ -233,11 +263,13 @@ jobs:
 
 
 - job: MacOS
-  condition: always()
+  dependsOn: WebRLibrary
   pool:
-    vmImage: 'macOS-latest'
+    vmImage: 'macOS-15'
 
   steps:
+  - template: build/stage-desktop-webr.yml
+
   
   - task: UseDotNet@2
     inputs:
@@ -277,6 +309,7 @@ jobs:
       ArtifactName: 'drop'
 
   - task: GitHubRelease@1
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
     inputs:
       gitHubConnection: github
       repositoryName: robalexclark/SilveR

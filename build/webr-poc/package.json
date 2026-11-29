@@ -1,0 +1,5 @@
+{
+  "name": "silver-webr-poc",
+  "private": true,
+  "dependencies": { "webr": "0.6.1" }
+}

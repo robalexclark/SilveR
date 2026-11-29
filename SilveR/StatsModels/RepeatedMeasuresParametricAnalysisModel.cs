@@ -230,7 +230,9 @@ namespace SilveR.StatsModels
             //assemble a model for the covariate plot (if a covariate has been chosen)...
             arguments.Append(" " + argFormatter.GetFormattedArgument(Covariates)); //7
 
-            arguments.Append(" " + argFormatter.GetFormattedArgument(Covariance, false)); //8
+            string covariance = string.Equals(Covariance, "CompoundSymmetric", StringComparison.OrdinalIgnoreCase)
+                ? "Compound Symmetric" : Covariance;
+            arguments.Append(" " + argFormatter.GetFormattedArgument(covariance, false)); //8
 
             arguments.Append(" " + argFormatter.GetFormattedArgument(CompareCovarianceModels)); //9
 

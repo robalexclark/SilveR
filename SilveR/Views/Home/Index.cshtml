@@ -2,6 +2,11 @@
     ViewBag.Title = "Introduction to " + Program.AppName;
 }
 
+@if (ViewBag.WebRConfigured == true)
+{
+    <div class="alert alert-info">WebR is configured as the analysis engine.</div>
+}
+
 @if (ViewBag.ErrorMessage != null)
 {
     <div class="alert alert-danger">

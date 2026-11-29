@@ -1,0 +1,641 @@
+{
+  "BiocParallel": {
+    "archive": "BiocParallel_1.49.0.tgz",
+    "repo": "https://bioc.r-universe.dev/bin/emscripten/contrib/4.6/",
+    "sha256": "b0642346c2623c16647719e6f1b2a7018cf561c271081b7426ea9419a3513d0b"
+  },
+  "Deriv": {
+    "archive": "Deriv_4.3.5.tgz",
+    "sha256": "2f51a6ca4ae743662639a9edb74b8dd2b4c8693ebdfa02a172241e408b4a26f7"
+  },
+  "Formula": {
+    "archive": "Formula_1.2-6.tgz",
+    "sha256": "2a09a7f9aea2da48c60f3bc1dd21b19d24eaa6312ae2fd5599e73ce670e16308"
+  },
+  "GGally": {
+    "archive": "GGally_2.4.0.tgz",
+    "sha256": "345cfa6295c2c94f413752ba467079d2cf0765106306b3ecfdb61eb9d2b04880"
+  },
+  "Hmisc": {
+    "archive": "Hmisc_5.3-0.tgz",
+    "sha256": "2900fe9e98909e24ec39f80dc93a9d31d8d5a0c0a26a94297b86c813a4754f21"
+  },
+  "KernSmooth": {
+    "archive": "KernSmooth_2.23-27.tgz",
+    "sha256": "536075a7d3ef72d6f66eaf897fef8ac4f4605343d097f9a7a74d3eb7223a102e"
+  },
+  "MASS": {
+    "archive": "MASS_7.3-66.tgz",
+    "sha256": "2abe66de8f442fdc0cd221bdb0e774ea17f56ff963dc0275bcfcd2add27ee3b5"
+  },
+  "Matrix": {
+    "archive": "Matrix_1.7-6.tgz",
+    "sha256": "a6caf93b993de359eab932fff8ac0c39d7e2f372b885458f0f98051a9be82237"
+  },
+  "MatrixModels": {
+    "archive": "MatrixModels_0.5-4.tgz",
+    "sha256": "35b4409b8507af68e6fee7ef8032329b7c524c4f29fe359ab60f3796f03d1c4e"
+  },
+  "PowerTOST": {
+    "archive": "PowerTOST_1.5-7.tgz",
+    "sha256": "e859e2964049d3d2908303f21846b09fab916529d029e8a0e86ccd5ede7f02f0"
+  },
+  "R2HTML": {
+    "archive": "R2HTML_2.3.4.tgz",
+    "sha256": "ca2b743ffbc99a2bde535b5f70c67a650ee5767af56014e1c44bae9063409483"
+  },
+  "R6": {
+    "archive": "R6_2.6.1.tgz",
+    "sha256": "134d30277b1c64afe9ae31a4a52857822bc21d32db46479eb3ea2f3a7397c8d6"
+  },
+  "RColorBrewer": {
+    "archive": "RColorBrewer_1.1-3.tgz",
+    "sha256": "cf5564fee1b54d547dd5656afbea17e34d48f74ef97b376e495dd4e223ecafc9"
+  },
+  "ROCR": {
+    "archive": "ROCR_1.0-12.tgz",
+    "sha256": "dfa0aff2a1ac7568be2fce4b2ace58d64ea89af7e1016864ff4d9f9729880b3f"
+  },
+  "ROI": {
+    "archive": "ROI_1.0-2.tgz",
+    "sha256": "ee51cf8a1896ce90f8640c8bb4d0624cf76ba6944b7ca9a83d631e5398fd2c9b"
+  },
+  "ROI.plugin.lpsolve": {
+    "archive": "ROI.plugin.lpsolve_1.0-2.tgz",
+    "sha256": "26e8d3f9a0714cb15a416c151910ab5cc91de57d0bb712e5957833a0aee2b98e"
+  },
+  "RSpectra": {
+    "archive": "RSpectra_0.16-2.tgz",
+    "sha256": "c6c4428bc8f2088292dfcfbfa627a0fb9cbe57baa97f1d874a5172a0cbf1a293"
+  },
+  "Rcpp": {
+    "archive": "Rcpp_1.1.2.tgz",
+    "sha256": "87746dcb2b15bb70f944a9585287d5e2876fc7dcb120473d2cb27b9a2ed410b4"
+  },
+  "Rdpack": {
+    "archive": "Rdpack_2.6.6.tgz",
+    "sha256": "98a070922d7ffc9036152a73f8a0e5feb0915105b3384eb6f777eb2235f7baf0"
+  },
+  "S7": {
+    "archive": "S7_0.2.2.tgz",
+    "sha256": "76b7d1dcbab977c592a2d951a07336f509243c34fa0d56f6c2c56f2b71c3aec4"
+  },
+  "SparseM": {
+    "archive": "SparseM_1.84-2.tgz",
+    "sha256": "79bcada5eb3c067599933b76cbc9b4277eab57ea9a925a300a5c7d9774a75d8c"
+  },
+  "TH.data": {
+    "archive": "TH.data_1.1-5.tgz",
+    "sha256": "3082228c250617c6e019656aa88f3b87d46dfb7084b3763d131813388e3fccf9"
+  },
+  "TMB": {
+    "archive": "TMB_1.9.11.tgz",
+    "sha256": "a463c6f1ffadaeafb9ccdbe4d1ebba5ef711c2fed496cd37dc1ee9c97349ce9d"
+  },
+  "abind": {
+    "archive": "abind_1.4-8.tgz",
+    "sha256": "a36034ed857449005e0ada292afa6d059bf963ff89402190dd38fd756d2c3bb2"
+  },
+  "backports": {
+    "archive": "backports_1.5.1.tgz",
+    "sha256": "5d69010c0f924e56e2ee1f9caff212ac351b2a00f821f97ca48b2e4c5d926fa8"
+  },
+  "base64enc": {
+    "archive": "base64enc_0.1-6.tgz",
+    "sha256": "653b7f3d1b17d33e5a502cf28a64a70e1a19a8784ca021e1d4a493ad28c5751a"
+  },
+  "bitops": {
+    "archive": "bitops_1.1-0.tgz",
+    "sha256": "31e295ce898989a9393450feaa9f182a7c8de602bc9041a3c3de7112290a6958"
+  },
+  "boot": {
+    "archive": "boot_1.3-32.tgz",
+    "sha256": "8ffe8cb4b051ae4d1d01753b25b84e0133cc2311bf68c42afe172e2482d851dd"
+  },
+  "broom": {
+    "archive": "broom_1.0.13.tgz",
+    "sha256": "5e9c62e1a56a8a20dd80806e9c9771bf741f3097b616d6165458966863b4cfa7"
+  },
+  "bslib": {
+    "archive": "bslib_0.12.0.tgz",
+    "sha256": "57e5979f17df017b5d9fdc0387b928de9c4e211415f79429ab32bc54cc2da861"
+  },
+  "caTools": {
+    "archive": "caTools_1.18.4.tgz",
+    "sha256": "89305cfdd9d780e02ccdb9a651b254196bf69c0dc501a3413a79c107c22511e1"
+  },
+  "cachem": {
+    "archive": "cachem_1.1.0.tgz",
+    "sha256": "7969192f9f44370ed4623bf70a41d24d6945a29309c136f41de4a80b979e02db"
+  },
+  "callr": {
+    "archive": "callr_3.8.0.tgz",
+    "sha256": "c4093fa70e16cb0b067ba95faef423a8ae4068fcc6d764fe74f537216eb93482"
+  },
+  "car": {
+    "archive": "car_3.1-5.tgz",
+    "sha256": "38761d29d9132b58ce5bc3e4dba07558fccb549c0c412966e8e7914543f3f1ad"
+  },
+  "carData": {
+    "archive": "carData_3.0-6.tgz",
+    "sha256": "085048ed58cea41d053f12514f881be3d7507ae4dd96a1e9f32d3f25c8ff1e01"
+  },
+  "checkmate": {
+    "archive": "checkmate_2.3.4.tgz",
+    "sha256": "43b0f7af102279728691a8d428665833c6f95372dbb6846e8b211e3d4e336111"
+  },
+  "cli": {
+    "archive": "cli_3.6.6.tgz",
+    "sha256": "efa9c2b12c2da09cccb0a27d2e7a079ebd4c38fc1d03560d599f7634eb7f9932"
+  },
+  "cluster": {
+    "archive": "cluster_2.1.8.3.tgz",
+    "sha256": "d473c2f205ddbdb561910736beb2ebdee4f5c5ee84b7b0746090b241bf960254"
+  },
+  "codetools": {
+    "archive": "codetools_0.2-20.tgz",
+    "sha256": "36b3c58993dffe36937ff8470b2d185f9f6588412605ca0709fc95d970ce5014"
+  },
+  "coin": {
+    "archive": "coin_1.4-6.tgz",
+    "sha256": "127c4f6089ad2870edca7415bf25c421046707cb2e832927c7dabc6b9bf91f01"
+  },
+  "colorspace": {
+    "archive": "colorspace_2.1-4.tgz",
+    "sha256": "a5fd2e78564f1d7dd9f2b72a14b01ee82a24442f596437b471097a714e1226ba"
+  },
+  "corpcor": {
+    "archive": "corpcor_1.6.10.tgz",
+    "sha256": "d410326a73838352ec3560e92ac62300011dc21747c9ae63362b90db2d00b229"
+  },
+  "cowplot": {
+    "archive": "cowplot_1.2.0.tgz",
+    "sha256": "9dd8412ad8b9b65866a6072b5729a12e0f46cac4495370b388a320073f4e5355"
+  },
+  "crayon": {
+    "archive": "crayon_1.5.3.tgz",
+    "sha256": "0b01044f0b8f531516427ee784bf80d0cc1a6993519b93d362d9a1ae193911d5"
+  },
+  "data.table": {
+    "archive": "data.table_1.18.6.1.tgz",
+    "sha256": "087d1fc68eb220195a2ef746fd6dc980e38087c40e3e61a1dd1c1f389734d9bb"
+  },
+  "desc": {
+    "archive": "desc_1.4.3.tgz",
+    "sha256": "eb8fce0f98688243ae0a28cc8ecc402d49aa728a94d63fc371dd638372e9c0fa"
+  },
+  "detectseparation": {
+    "archive": "detectseparation_0.4.0.tgz",
+    "sha256": "78ef6879a8c7c4b1f896049aaa826ab25837ed967ebd8b49ff1672c9499e2aaa"
+  },
+  "digest": {
+    "archive": "digest_0.6.39.tgz",
+    "sha256": "0531577e58efa9e61aeb4505c31766c53507d7bb59db9c4ce0ed2e7e9e862d07"
+  },
+  "doBy": {
+    "archive": "doBy_4.7.2.tgz",
+    "sha256": "d2513dc66fdaf5162ad685c9cf80d6b55c0accd5c0c15bc0457181864ede24bb"
+  },
+  "dplyr": {
+    "archive": "dplyr_1.2.1.tgz",
+    "sha256": "58c606c81e4539318c705f6d40a640b4cc9121e60aac3e3632d0029cf6841d08"
+  },
+  "ellipse": {
+    "archive": "ellipse_0.5.0.tgz",
+    "sha256": "4be7f480d8a825edc71c9b4b8991b105faee1f7a77a3322aa3655a7ba2336f68"
+  },
+  "emmeans": {
+    "archive": "emmeans_2.0.4.tgz",
+    "sha256": "72fa2432fb6b56998b312043452bd2b50126e1002554c8628f78f01da6c7b9b1"
+  },
+  "estimability": {
+    "archive": "estimability_2.0.0.tgz",
+    "sha256": "5669be6b04beacd52f4e526661718abbbe741db5187366a8db8f408f96449c1d"
+  },
+  "evaluate": {
+    "archive": "evaluate_1.0.5.tgz",
+    "sha256": "78e951393968c4d2298d9ea380bb06ab31f037dc9eaf74fac9b59a77c3801c3c"
+  },
+  "farver": {
+    "archive": "farver_2.1.2.tgz",
+    "sha256": "f7555f2c1926f88d431ff1919c81cff48ff6eadc09de4471610312695be6cea8"
+  },
+  "fastmap": {
+    "archive": "fastmap_1.2.0.tgz",
+    "sha256": "36e93325b3dcd5ee530f7c0b50591d76d2f1ea1f097f5df559eb5f2a198c7894"
+  },
+  "fontawesome": {
+    "archive": "fontawesome_0.5.3.tgz",
+    "sha256": "e188a86551f8d19e4916ea7dcfd3ad4453dcae15ef2856006acd97fb064f0f1e"
+  },
+  "forcats": {
+    "archive": "forcats_1.0.1.tgz",
+    "sha256": "80a463ce801987ea71e36df19d0296fd136fce08e913011eca023a18539a8bfa"
+  },
+  "forecast": {
+    "archive": "forecast_9.0.2.tgz",
+    "sha256": "edbe2743886690358bb049065e12c8218abb12ed07a54a5572c582a0f26999df"
+  },
+  "foreign": {
+    "archive": "foreign_0.8-91.tgz",
+    "sha256": "50c0204da44354ea8430a62dc17a7232eeb2bd670b6581196dad9d55ed7bd36b"
+  },
+  "formatR": {
+    "archive": "formatR_1.14.tgz",
+    "sha256": "b712ddefdf99d159908cb401cf4c3cbbafafa830a88f9ae3e89b9ee572774d1e"
+  },
+  "fracdiff": {
+    "archive": "fracdiff_1.5-4.tgz",
+    "sha256": "fb19f02419e5522ebff889a8a2c67686d65ed8fe621c8146c76e157ff36f747d"
+  },
+  "fs": {
+    "archive": "fs_2.1.0.tgz",
+    "sha256": "c5c986963981c09e40a50cd4ff3b1cc98f2f7758880f7fcc91a71855a96c9d9b"
+  },
+  "futile.logger": {
+    "archive": "futile.logger_1.4.9.tgz",
+    "sha256": "23df9de4828088bbd67f05df101439adbe24b7dac2514de3fae06a930bab51f0"
+  },
+  "futile.options": {
+    "archive": "futile.options_1.0.1.tgz",
+    "sha256": "6d57381098fed47542ed2a3ab17536b3618c74c5b8c5352d6bb414f02ce8fb40"
+  },
+  "generics": {
+    "archive": "generics_0.1.4.tgz",
+    "sha256": "a9c7ca26beaef02a95fb0c971a9a1a5b8e09db3d99baf17796537d2bf9a396bc"
+  },
+  "ggdendro": {
+    "archive": "ggdendro_0.2.0.tgz",
+    "sha256": "bb90a3b981e41dd47f4b2dc695839dd6aee5d883b6575c9dce8e9956a5cb1f56"
+  },
+  "ggplot2": {
+    "archive": "ggplot2_4.0.3.tgz",
+    "sha256": "1a299608d88c92d5741666229c1125848e4c210b0624ebd0012af97957976ae6"
+  },
+  "ggrepel": {
+    "archive": "ggrepel_0.9.8.tgz",
+    "sha256": "466f87f331047aed042e52cb0a6a4165462656a525faf790f967b743a7b9af7e"
+  },
+  "ggstats": {
+    "archive": "ggstats_0.14.0.tgz",
+    "sha256": "0c2c71000ef78ddc67e8af1dfea52c3103d6481c1fe728147c25c30577052cf5"
+  },
+  "glue": {
+    "archive": "glue_1.8.1.tgz",
+    "sha256": "3b025aa5fd067ad9b87fecd219e561d4537d488b33581af8beabe2b06024d44d"
+  },
+  "gplots": {
+    "archive": "gplots_3.3.0.tgz",
+    "sha256": "511cd5aedaecd1aa70accf90e533b8e0332aa6ee404589f9bfe51b04a116d7b1"
+  },
+  "gridExtra": {
+    "archive": "gridExtra_2.3.1.tgz",
+    "sha256": "d9421e0fd97f89d1893d770fdca2fb9ac5c4a9ac71a762f6776f1b518aaba048"
+  },
+  "gtable": {
+    "archive": "gtable_0.3.6.tgz",
+    "sha256": "dae6408ed2ed1d759e50c5fb7e45f81348ff3f4f914cb418ac12bdeaae2ee80b"
+  },
+  "gtools": {
+    "archive": "gtools_3.9.5.tgz",
+    "sha256": "c152ef233c31e166503d45a606ffc34d2b98efd4bb31ebff55eaaa54679828c2"
+  },
+  "highr": {
+    "archive": "highr_0.12.tgz",
+    "sha256": "007f33651dca953ffa35db7362776aa8a00993c6f3986c46cfdc2e0759581871"
+  },
+  "hms": {
+    "archive": "hms_1.1.4.tgz",
+    "sha256": "dcbf8846b7d9c1cade75c25952c9794a8f1db8a4c06bdee1498940f76a12a739"
+  },
+  "htmlTable": {
+    "archive": "htmlTable_2.5.0.tgz",
+    "sha256": "73f9d0132b5818f7f3497257e8816e04a41409374bbf143d6cf32918aed2db1f"
+  },
+  "htmltools": {
+    "archive": "htmltools_0.5.9.tgz",
+    "sha256": "da0dc3613ead15982c5833088336ca87da4d46357293eab629e8550bbe4f196b"
+  },
+  "htmlwidgets": {
+    "archive": "htmlwidgets_1.6.4.tgz",
+    "sha256": "abe7fa9b13a349b06c2811d3f6aa76da33f77478115615ab4c2a5a7fbb879bc0"
+  },
+  "igraph": {
+    "archive": "igraph_2.3.1.tgz",
+    "sha256": "7abfc0d384d47d64a0d58d37a6b3d6af1b577c11acf8224feff4c686e858a806"
+  },
+  "isoband": {
+    "archive": "isoband_0.3.0.tgz",
+    "sha256": "bc7494f286084e8861331256df0f6ab27e519e1797e807ec100db1116d3e7a8e"
+  },
+  "jquerylib": {
+    "archive": "jquerylib_0.1.4.tgz",
+    "sha256": "e7ed09a45fb6cb210917829ce216ddee242b1299bab40a21d4a57d6cc11171a7"
+  },
+  "jsonlite": {
+    "archive": "jsonlite_2.0.0.tgz",
+    "sha256": "35df0622339690661adc69521caab76a7b54e3a2f39b4b0d53832d2be3ccd5ea"
+  },
+  "knitr": {
+    "archive": "knitr_1.52.tgz",
+    "sha256": "7d6a45ce61a39380eae654dbcf1cc79b9a4f4d3d06560e20c08fd017faaf80ac"
+  },
+  "labeling": {
+    "archive": "labeling_0.4.3.tgz",
+    "sha256": "1d89f92c8b15aee3b4f9c8c6c0e7697f79c515558c274279fddfd03a34a6d63d"
+  },
+  "lambda.r": {
+    "archive": "lambda.r_1.2.4.tgz",
+    "sha256": "58d6aaffe1181a6afa3d9d505480e61ba7bf71a5b510c170091ac536b3427d2f"
+  },
+  "lattice": {
+    "archive": "lattice_0.23-1.tgz",
+    "sha256": "b1f6c45be57330e13595bfeb87550c21e3b09d6ee2a58551c19911d345a72722"
+  },
+  "libcoin": {
+    "archive": "libcoin_1.0-13.tgz",
+    "sha256": "fb3b25fcdbb8adb18190850a6bfb8e2e8e4c77ca895b7e11c874b4889cf76171"
+  },
+  "lifecycle": {
+    "archive": "lifecycle_1.0.5.tgz",
+    "sha256": "c2f8c5905f58b4526c3b68c6163f891b9a12f81d7e50347ad49a70b1f6592527"
+  },
+  "lme4": {
+    "archive": "lme4_2.0-6.tgz",
+    "sha256": "b952a58300df9161b9ccc0d1cc42ee5a6365ffc565764140bf6ac682e8e857a1"
+  },
+  "lmtest": {
+    "archive": "lmtest_0.9-40.tgz",
+    "sha256": "ed0c0ff0caa1cab87b420102ea80cc515f35228c6e17d80ac515cbab8f62653e"
+  },
+  "lpSolveAPI": {
+    "archive": "lpSolveAPI_5.5.2.0-17.15.tgz",
+    "sha256": "c475d37be6513ea345ea548da1041c7bbad7f5307b39d5b55797231c2c416890"
+  },
+  "magrittr": {
+    "archive": "magrittr_2.0.5.tgz",
+    "sha256": "ff7c81a6839f611a9a7d16b2e03ba6e99859992128012f8e9d3d7a8ef1ad5588"
+  },
+  "matrixStats": {
+    "archive": "matrixStats_1.5.0.tgz",
+    "sha256": "37ada017bc761db8df0466d5f7e44e0e1b1fc1347f4bf17d50bec83ae080c0f6"
+  },
+  "memoise": {
+    "archive": "memoise_2.0.1.tgz",
+    "sha256": "7da9b51e86280589539d5e3f6962fb425c06a5e1e75b60c18204e327a15c09ba"
+  },
+  "mgcv": {
+    "archive": "mgcv_1.9-4.tgz",
+    "sha256": "719ca805aaf34eaf142990bc9d9b81862682950d3b19ed95475212ef8e02c8da"
+  },
+  "mime": {
+    "archive": "mime_0.13.tgz",
+    "sha256": "7f0a9a67eda4ee13464431c5f800571bae9207ab834bf42a1e576108339e1972"
+  },
+  "minqa": {
+    "archive": "minqa_1.2.8.tgz",
+    "sha256": "717a589602cd8600369631ed65de78421b693df66ace2dc1af8ed99607ee4639"
+  },
+  "mixOmics": {
+    "archive": "mixOmics_6.39.0.tgz",
+    "repo": "https://bioc.r-universe.dev/bin/emscripten/contrib/4.6/",
+    "sha256": "6dfc57a9647e4b60c37b4a288b7c66c9fb0bb3e723d6d17523de500b909012b8"
+  },
+  "mmrm": {
+    "archive": "mmrm_0.3.19.tgz",
+    "repo": "https://cran.r-universe.dev/bin/emscripten/contrib/4.6/",
+    "sha256": "5603ca209345cf30cc5d680fae59080a62e9fc530db80ae9332fd09e5ff1c673"
+  },
+  "modelr": {
+    "archive": "modelr_0.1.11.tgz",
+    "sha256": "467a9805adf9793a808cd5b0833f03ddfa77e86f096556014064f767b987e37c"
+  },
+  "modeltools": {
+    "archive": "modeltools_0.2-25.tgz",
+    "sha256": "e1d6bb4f5125517ad978e12e708adc411ec298fe71c532f9c8d0b55bfdfd9658"
+  },
+  "multcomp": {
+    "archive": "multcomp_1.4-32.tgz",
+    "sha256": "0f7cb696da1fc6e519f621efc90813bc2bab8d01a3f07ec3fea13e9153d09476"
+  },
+  "multcompView": {
+    "archive": "multcompView_0.1-12.tgz",
+    "sha256": "84fbd7c6ff05953413bf3f07397bf503f28d2339ac997ee14915f6a63afd565d"
+  },
+  "mvtnorm": {
+    "archive": "mvtnorm_1.2-4.tgz",
+    "sha256": "2ad91c5eacf59295585e8f627c4e99125d8c0ae9d13fe2fca97616975bcb27f1"
+  },
+  "nlme": {
+    "archive": "nlme_3.1-171.tgz",
+    "sha256": "367d4c9dc2fcff190a7762b0db9a1b694dc3199258934c0be7071449079c552d"
+  },
+  "nloptr": {
+    "archive": "nloptr_2.2.1.9000.tgz",
+    "sha256": "ff7eef53f2ae539a878b12b54ab06f01345b0313297284185c579d4fdb30efa3"
+  },
+  "nnet": {
+    "archive": "nnet_7.3-21.tgz",
+    "sha256": "9959de8cc6084c7bf8b29e8669203e4057bede66dbbe9e2e3b16352808bfe21f"
+  },
+  "numDeriv": {
+    "archive": "numDeriv_2016.8-1.1.tgz",
+    "sha256": "f5161c0658fcd60e45e70ffe83e2976b182128dcd5c9e4d0fb2a1466bf38a5c6"
+  },
+  "otel": {
+    "archive": "otel_0.2.0.tgz",
+    "sha256": "722eed201325be994c5ce729f0d016571b9987c51193e87134fd2fe65d6ce09b"
+  },
+  "patchwork": {
+    "archive": "patchwork_1.3.2.tgz",
+    "sha256": "729f2264553e2bf8d4ba035b3ef6fe80c500861bdf79e9ba06fdcbc846f3897f"
+  },
+  "pbkrtest": {
+    "archive": "pbkrtest_0.5.5.tgz",
+    "sha256": "ae1f74c8106bee2234cd4046cbe2e744322240ca2f1f258883ad130c9e56e8d6"
+  },
+  "pillar": {
+    "archive": "pillar_1.11.1.tgz",
+    "sha256": "40c9fcfbfd39a0aa3e7ea784b73abcd7a0a1d4677628bb394ab0c56a0aad9be6"
+  },
+  "pkgbuild": {
+    "archive": "pkgbuild_1.4.8.tgz",
+    "sha256": "0c3fcdc7578c7636676b749f13079c4fb512256e899ef78873d9501f4856ebaf"
+  },
+  "pkgconfig": {
+    "archive": "pkgconfig_2.0.3.tgz",
+    "sha256": "fc97bdb16f209e9e79fc8e64234a1bb1263035f5f244ea8b748885b28e3c5d97"
+  },
+  "pkgload": {
+    "archive": "pkgload_1.5.3.tgz",
+    "sha256": "2743133cddf03d4f31739d6780781a38126f857e0d266157c1ee5593129c2916"
+  },
+  "plyr": {
+    "archive": "plyr_1.8.9.tgz",
+    "sha256": "b93aa9ae9c9ec50447d15fbe43d1f22634aa40a7e0b750006fa7f2210860e5d9"
+  },
+  "prettyunits": {
+    "archive": "prettyunits_1.2.0.tgz",
+    "sha256": "695ebc59004c82e371e287dc0ed3c92eabb7a11205eb948f34625d2fda6265bf"
+  },
+  "processx": {
+    "archive": "processx_3.9.0.tgz",
+    "sha256": "c994d967a7daf02b3a1fc816cf7e2cc58520b7e887b1fa11d83f878ed79dccbc"
+  },
+  "progress": {
+    "archive": "progress_1.2.3.tgz",
+    "sha256": "498b4944ef51d00607f42fdd85f6cd51a0203b3a63fd63ff8e1271f6197b2a44"
+  },
+  "proto": {
+    "archive": "proto_1.0.0.tgz",
+    "sha256": "5df74bbbd3641be4b94a71e5104830c65f8043f17ef054d0c6107fdee8e04686"
+  },
+  "ps": {
+    "archive": "ps_1.9.3.tgz",
+    "sha256": "ec2e4d31b380325725ccc5618ff3335c8adb451eca347ede3e30d856b56b6614"
+  },
+  "purrr": {
+    "archive": "purrr_1.2.2.tgz",
+    "sha256": "bd87e3e08ace87d8d6be7a47f4d2620843f15beb2f6e54f28eb90b1bdbb731e0"
+  },
+  "quantreg": {
+    "archive": "quantreg_6.1.tgz",
+    "sha256": "9a767d236d7cf0d6f979ceb92b05d1b79bdbb19b732989b037872dbbca4150bd"
+  },
+  "rARPACK": {
+    "archive": "rARPACK_0.11-0.tgz",
+    "sha256": "ac58325be8704c8ae3e42640167000f9267fba94f1d209442c6048bb1101889f"
+  },
+  "rappdirs": {
+    "archive": "rappdirs_0.3.4.tgz",
+    "sha256": "4410b3b4815e111a668b7f4874b2c058e2bc8f3d7f3f2c3f2e3d9fc52c2881ee"
+  },
+  "rbibutils": {
+    "archive": "rbibutils_2.4.1.tgz",
+    "sha256": "f9be998342d3075d87254c78c968a45ea018bbf9c7d7c9de8b57d4554f0f0143"
+  },
+  "reformulas": {
+    "archive": "reformulas_0.4.4.tgz",
+    "sha256": "aec634511cc48030c90777fa5f04a1cb879a65f73a09f5f0d799fb9d907412dc"
+  },
+  "registry": {
+    "archive": "registry_0.5-1.tgz",
+    "sha256": "c039358c2654c37ec5d07b0352d013289569f4fb859972ea932fb3cbccfcee1d"
+  },
+  "reshape": {
+    "archive": "reshape_0.8.10.tgz",
+    "sha256": "fa6209fa2320324fdf93a00e2afefdb432c957e17e9fd7587c57380f9fd301c9"
+  },
+  "reshape2": {
+    "archive": "reshape2_1.4.5.tgz",
+    "sha256": "df72e0d424f32d9518b382a187da65d78394537eb4fb1fcb2f597429c0d9ea71"
+  },
+  "rgl": {
+    "archive": "rgl_1.3.1.tgz",
+    "sha256": "6b6b3f43a3d60214cef76305a0ae7dada79742e7926ccfd42c51c0bbe3997d60"
+  },
+  "rlang": {
+    "archive": "rlang_1.3.0.tgz",
+    "sha256": "c5562dc07b5d3c62fb85ee856a670b83105ba7793c778a30c1d9512d914e208a"
+  },
+  "rmarkdown": {
+    "archive": "rmarkdown_2.32.tgz",
+    "sha256": "22a92d75aab2b29dc3a8a9fd11d15ecf1dd08e26ee35b6254d5c00473a597322"
+  },
+  "rpart": {
+    "archive": "rpart_4.1.27.tgz",
+    "sha256": "e29a047a182e792ff20d02219c7956993605a289aa0360f574e44791b91c551e"
+  },
+  "rprojroot": {
+    "archive": "rprojroot_2.1.1.tgz",
+    "sha256": "ed74ec20e04afbc9ae96ac61b3503801f52e93adbe32f71b3122a63463190a0f"
+  },
+  "rstudioapi": {
+    "archive": "rstudioapi_0.19.0.tgz",
+    "sha256": "039ca736e048e6f53a80d4c8e6e3e0b3da61962bdf0fd9d2a596dc734918d77d"
+  },
+  "sandwich": {
+    "archive": "sandwich_3.1-3.tgz",
+    "sha256": "66d6f6797a6f7deea732ee7041ffe31c4e37151b5d960a92cbe803bfd1b88121"
+  },
+  "sass": {
+    "archive": "sass_0.4.10.9000.tgz",
+    "sha256": "3dc33e560c954539dc0f79fcbb9a047657de9f51e5e5281eda0e2f6e4ba1fc3a"
+  },
+  "scales": {
+    "archive": "scales_1.4.0.tgz",
+    "sha256": "1e3fd9c44c6bba3ea2911ee8a2ee9a8cf5a47013a2ca6db8862cb10a1512ba96"
+  },
+  "slam": {
+    "archive": "slam_0.1-56.tgz",
+    "sha256": "6dd6f6ad3490915c9d15a81b2e4f4b600051bc8243b85e1dc056b4b2f1c519b2"
+  },
+  "snow": {
+    "archive": "snow_0.4-4.tgz",
+    "sha256": "bbb2d831948fd139b2e568178a15a98132e474885375fc88b9fd58f492dd7807"
+  },
+  "stringi": {
+    "archive": "stringi_1.8.9.tgz",
+    "sha256": "9dbaf879802701c962215cea056873187e4034ea8aa4d9c3309871c3fa190a1c"
+  },
+  "stringr": {
+    "archive": "stringr_1.6.0.tgz",
+    "sha256": "be6e72ef1c8ddecbf44aa42a7ba7c7a333645e218ab57f92992a8a5b7a4030f3"
+  },
+  "survival": {
+    "archive": "survival_3.8-12.tgz",
+    "sha256": "a1e35add8cb37a3e7096ffc7a3f4484b1a8a3d0c9d7b59947095837a09bf3935"
+  },
+  "tibble": {
+    "archive": "tibble_3.3.1.tgz",
+    "sha256": "b7f65a179045923b66d9e749aac9c9183b32eef1c4b1a7242eb889f07b948578"
+  },
+  "tidyr": {
+    "archive": "tidyr_1.3.2.tgz",
+    "sha256": "78ce1111b32640d981f9e5ff92095c7b3d21fb7ef1a39238fb1643f3359ace95"
+  },
+  "tidyselect": {
+    "archive": "tidyselect_1.2.1.tgz",
+    "sha256": "df3668720dcce42a097cdef7e92d344dfd069a913647cbc1c0fa19ed0704285b"
+  },
+  "timeDate": {
+    "archive": "timeDate_4052.112.tgz",
+    "sha256": "0c4641d076a52df03bbd53b192080102b8668b3135f52c85b8ae20c32065c882"
+  },
+  "tinytex": {
+    "archive": "tinytex_0.61.tgz",
+    "sha256": "3ebec7f4d56559091a77ad768d6b5c6fa8efe5c093aa4a94bd13c7f9456193be"
+  },
+  "urca": {
+    "archive": "urca_1.3-4.tgz",
+    "sha256": "20d2cf77f431da64549fc3773aa4dd2d46abd5207ee24378c67b9257f497dead"
+  },
+  "utf8": {
+    "archive": "utf8_1.2.6.tgz",
+    "sha256": "51702a5960a8e85bca8a9064c37ec2f006f9f2655b1e8f35b7c6ef18362340c3"
+  },
+  "vctrs": {
+    "archive": "vctrs_0.7.3.tgz",
+    "sha256": "42cc19d325e7de2160490273d97099049f261e8b6c3e6736391d96e43923798d"
+  },
+  "viridisLite": {
+    "archive": "viridisLite_0.4.3.tgz",
+    "sha256": "cbb327d9e0efe61bfa40ba89c9af3dc05fc5bd76ea69fc485ef3f64fe1785983"
+  },
+  "withr": {
+    "archive": "withr_3.0.3.tgz",
+    "sha256": "65530833ac1e34d41a8e991aab69713aae1a24500af11257b637256af7cc2195"
+  },
+  "xfun": {
+    "archive": "xfun_0.61.tgz",
+    "sha256": "62e6499ecbf49a3a2fc7343ac836c91c80f4d6bab5edeaed97fc1450230ff686"
+  },
+  "yaml": {
+    "archive": "yaml_2.3.12.tgz",
+    "sha256": "027e4bd87fcd16d0ba744dd41c51e2eb711c07d873f6050e65c8daf454d74f13"
+  },
+  "zoo": {
+    "archive": "zoo_1.9-1.tgz",
+    "sha256": "c3dd43342691e817161b98de107c71b89b647af2a04d3b083f80c1c52bca949b"
+  }
+}

@@ -20,12 +20,17 @@ namespace SilveR.Controllers
 
         public IActionResult Index()
         {
+            ViewBag.WebRConfigured = appSettings.UseWebR;
+
             //check R installed
-            bool rInstalled = CheckRInstalled();
+            bool rInstalled = appSettings.UseWebR || CheckRInstalled();
 
             if (!rInstalled) //then error as R is not found
             {
-                StringBuilder stringBuilder = new StringBuilder("R is not installed or is misconfigured." + Environment.NewLine);
+                string message = appSettings.UseWebR
+                    ? "Native R is unavailable for analyses that require it."
+                    : "R is not installed or is misconfigured.";
+                StringBuilder stringBuilder = new StringBuilder(message + Environment.NewLine);
 
                 if (!String.IsNullOrEmpty(appSettings.CustomRScriptLocation) && !System.IO.File.Exists(appSettings.CustomRScriptLocation))
                 {

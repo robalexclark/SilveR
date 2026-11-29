@@ -43,6 +43,8 @@ namespace SilveR.Services
                 string workingDir = Path.GetTempPath();
                 string theArguments = null;
                 string rscriptPath = null;
+                bool useWebR = false;
+                DirectoryInfo webRJob = null;
 
                 try
                 {
@@ -54,6 +56,13 @@ namespace SilveR.Services
                     //load the analysis entity into the model so that arguments can be extracted
                     AnalysisModelBase analysisModel = AnalysisFactory.CreateAnalysisModel(analysis);
                     analysisModel.LoadArguments(analysis.Arguments);
+
+                    useWebR = appSettings.UseWebR;
+                    if (useWebR)
+                    {
+                        webRJob = Directory.CreateTempSubdirectory("silver-webr-");
+                        workingDir = webRJob.FullName;
+                    }
 
                     //save the useroptions to the working dir
                     UserOption userOptions = await silveRRepository.GetUserOptions();
@@ -83,98 +92,105 @@ namespace SilveR.Services
                         File.WriteAllLines(csvFileName, csvData, StrictUtf8);
                     }
 
-                    bool useBundledWindowsR = String.IsNullOrEmpty(appSettings.CustomRScriptLocation)
-                        && RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
-
-                    //if there is a custom R install setup then use that 
-                    if (!String.IsNullOrEmpty(appSettings.CustomRScriptLocation))
+                    theArguments = analysisModel.GetCommandLineArguments();
+                    StringBuilder output = new StringBuilder();
+                    if (useWebR)
                     {
-                        rscriptPath = appSettings.CustomRScriptLocation;
+                        string bundle = Path.GetFullPath(appSettings.WebRBundlePath);
+                        rscriptPath = Path.Combine(bundle, OperatingSystem.IsWindows() ? "node.exe" : "node");
+                        output.Append(await RunWebR(rscriptPath, bundle, workingDir, analysisGuid, theArguments));
                     }
-                    else //setup the r process (way of calling rscript.exe is slightly different for each OS)
+                    else
                     {
+                        bool useBundledWindowsR = String.IsNullOrEmpty(appSettings.CustomRScriptLocation)
+                            && RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
+
+                        //if there is a custom R install setup then use that
+                        if (!String.IsNullOrEmpty(appSettings.CustomRScriptLocation))
+                        {
+                            rscriptPath = appSettings.CustomRScriptLocation;
+                        }
+                        else //setup the r process (way of calling rscript.exe is slightly different for each OS)
+                        {
+                            if (useBundledWindowsR)
+                            {
+                                rscriptPath = Path.Combine(Startup.ContentRootPath, "R", "bin", "Rscript.exe");
+                            }
+                            else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
+                            {
+                                rscriptPath = "Rscript";
+                            }
+                            else if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
+                            {
+                                rscriptPath = "/usr/local/bin/Rscript";
+                            }
+                        }
+
+                        ProcessStartInfo psi = new ProcessStartInfo();
+                        psi.FileName = rscriptPath;
+                        psi.WorkingDirectory = workingDir;
+
+                        psi.Arguments = "--encoding=UTF-8 " + FormatPreArgument(scriptFileName) + " --vanilla --args " + FormatPreArgument(csvFileName) + " " + theArguments;
+
                         if (useBundledWindowsR)
                         {
-                            rscriptPath = Path.Combine(Startup.ContentRootPath, "R", "bin", "Rscript.exe");
+                            psi.Environment.Remove("RHOME");
+                            psi.Environment.Remove("R_LIBS");
+                            psi.Environment["R_LIBS_USER"] = "NULL";
+                            psi.Environment["R_LIBS_SITE"] = "NULL";
+                            // Keep the trailing placeholder because analyses read arguments by position.
+                            psi.Arguments = "--vanilla " + psi.Arguments;
                         }
-                        else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
+
+                        //Configure some options for the R process
+                        psi.UseShellExecute = false;
+                        psi.CreateNoWindow = true;
+                        psi.RedirectStandardOutput = true;
+                        psi.RedirectStandardError = true;
+                        psi.StandardOutputEncoding = StrictUtf8;
+                        psi.StandardErrorEncoding = StrictUtf8;
+
+                        //start rscript.exe
+                        Process R = Process.Start(psi);
+
+                        bool completedOK = R.WaitForExit(10 * 60 * 1000); //10 minutes!
+
+                        if (completedOK)
                         {
-                            rscriptPath = "Rscript";
-                        }
-                        else if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
-                        {
-                            rscriptPath = "/usr/local/bin/Rscript";
-                        }
-                    }
-
-                    ProcessStartInfo psi = new ProcessStartInfo();
-                    psi.FileName = rscriptPath;
-                    psi.WorkingDirectory = workingDir;
-
-                    theArguments = analysisModel.GetCommandLineArguments();
-                    psi.Arguments = "--encoding=UTF-8 " + FormatPreArgument(scriptFileName) + " --vanilla --args " + FormatPreArgument(csvFileName) + " " + theArguments;
-
-                    if (useBundledWindowsR)
-                    {
-                        psi.Environment.Remove("RHOME");
-                        psi.Environment.Remove("R_LIBS");
-                        psi.Environment["R_LIBS_USER"] = "NULL";
-                        psi.Environment["R_LIBS_SITE"] = "NULL";
-                        // Keep the trailing placeholder because analyses read arguments by position.
-                        psi.Arguments = "--vanilla " + psi.Arguments;
-                    }
-
-                    //Configure some options for the R process
-                    psi.UseShellExecute = false;
-                    psi.CreateNoWindow = true;
-                    psi.RedirectStandardOutput = true;
-                    psi.RedirectStandardError = true;
-                    psi.StandardOutputEncoding = StrictUtf8;
-                    psi.StandardErrorEncoding = StrictUtf8;
-
-                    //start rscript.exe
-                    Process R = Process.Start(psi);
-
-                    //create a stringbuilder to hold the output, and get the output line by line until R process finishes
-                    StringBuilder output = new StringBuilder();
-
-                    bool completedOK = R.WaitForExit(10 * 60 * 1000); //10 minutes!
-
-                    if (completedOK)
-                    {
-                        //need to make sure that we have got all the output so do a readtoend here
-                        output.AppendLine(R.StandardOutput.ReadToEnd());
-                        output.AppendLine();
-
-                        //output the errors from R
-                        string errorsFromR = R.StandardError.ReadToEnd().Trim();
-
-                        R.Close();
-                        R.Dispose();
-
-                        if (!String.IsNullOrEmpty(errorsFromR))
-                        {
+                            //need to make sure that we have got all the output so do a readtoend here
+                            output.AppendLine(R.StandardOutput.ReadToEnd());
                             output.AppendLine();
-                            output.Append(errorsFromR);
-                            output.AppendLine();
+
+                            //output the errors from R
+                            string errorsFromR = R.StandardError.ReadToEnd().Trim();
+
+                            R.Close();
+                            R.Dispose();
+
+                            if (!String.IsNullOrEmpty(errorsFromR))
+                            {
+                                output.AppendLine();
+                                output.Append(errorsFromR);
+                                output.AppendLine();
+                            }
                         }
-                    }
-                    else //timed out, try and kill it (but usually doesnt work)
-                    {
-                        output.AppendLine("WARNING! The R process timed out before the script could complete");
-                        output.AppendLine();
-
-                        //get the id so can really check if it has died
-                        int processID = R.Id;
-
-                        //try and kill it 
-                        R.Kill();
-                        R.WaitForExit(5000); //wait 5 seconds to exit, but this usually doesnt work
-                        R.Dispose();
-
-                        if (Process.GetProcesses().Any(x => x.Id == processID)) //then R failed to exit
+                        else //timed out, try and kill it (but usually doesnt work)
                         {
-                            throw new TimeoutException("R timed out and failed to exit gracefully, aborting analysis without reading results or log. You may need to manually kill the Rscript process. Partial results and log may be in the temp folder.");
+                            output.AppendLine("WARNING! The R process timed out before the script could complete");
+                            output.AppendLine();
+
+                            //get the id so can really check if it has died
+                            int processID = R.Id;
+
+                            //try and kill it
+                            R.Kill();
+                            R.WaitForExit(5000); //wait 5 seconds to exit, but this usually doesnt work
+                            R.Dispose();
+
+                            if (Process.GetProcesses().Any(x => x.Id == processID)) //then R failed to exit
+                            {
+                                throw new TimeoutException("R timed out and failed to exit gracefully, aborting analysis without reading results or log. You may need to manually kill the Rscript process. Partial results and log may be in the temp folder.");
+                            }
                         }
                     }
 
@@ -222,12 +238,15 @@ namespace SilveR.Services
                     }
 
 #if !DEBUG
-                    string[] filesToClean = Directory.GetFiles(workingDir, analysis.AnalysisGuid + "*");
-                    foreach (string file in filesToClean)
-                        File.Delete(file);
+                    if (!useWebR)
+                    {
+                        string[] filesToClean = Directory.GetFiles(workingDir, analysis.AnalysisGuid + "*");
+                        foreach (string file in filesToClean)
+                            File.Delete(file);
+                    }
 #endif
                 }
-                catch (System.ComponentModel.Win32Exception ex) when (ex.NativeErrorCode == 2)
+                catch (System.ComponentModel.Win32Exception ex) when (!useWebR && ex.NativeErrorCode == 2)
                 {
                     Analysis analysis = await silveRRepository.GetAnalysis(analysisGuid);
 
@@ -269,7 +288,56 @@ namespace SilveR.Services
                     analysis.RProcessOutput = message;
                     await silveRRepository.UpdateAnalysis(analysis);
                 }
+                finally
+                {
+                    webRJob?.Delete(recursive: true);
+                }
             }
+        }
+
+        private static async Task<string> RunWebR(string node, string bundle, string workingDir, string analysisGuid, string arguments)
+        {
+            string worker = Path.Combine(bundle, "analysis-worker.mjs");
+            if (!File.Exists(node) || !File.Exists(worker) || !Directory.Exists(Path.Combine(bundle, "library")))
+            {
+                throw new InvalidOperationException("The WebR bundle is incomplete. Check AppSettings__WebRBundlePath.");
+            }
+
+            ProcessStartInfo startInfo = new ProcessStartInfo(node)
+            {
+                WorkingDirectory = bundle,
+                Arguments = "analysis-worker.mjs " + arguments,
+                UseShellExecute = false,
+                RedirectStandardOutput = true,
+                RedirectStandardError = true,
+                StandardOutputEncoding = StrictUtf8,
+                StandardErrorEncoding = StrictUtf8
+            };
+            // Reuse .NET's native R command-line parsing for the model's positional arguments.
+            startInfo.Environment["SILVER_WEBR_JOB"] = workingDir;
+            startInfo.Environment["SILVER_WEBR_ID"] = analysisGuid;
+
+            using Process process = Process.Start(startInfo);
+            Task<string> stdout = process.StandardOutput.ReadToEndAsync();
+            Task<string> stderr = process.StandardError.ReadToEndAsync();
+            using var timeout = new System.Threading.CancellationTokenSource(TimeSpan.FromMinutes(10));
+            try
+            {
+                await process.WaitForExitAsync(timeout.Token);
+            }
+            catch (OperationCanceledException) when (timeout.IsCancellationRequested)
+            {
+                if (!process.HasExited)
+                    process.Kill(entireProcessTree: true);
+                await process.WaitForExitAsync();
+                throw new TimeoutException("The WebR worker exceeded the ten-minute timeout." + Environment.NewLine + await stderr);
+            }
+
+            string output = (await stdout + Environment.NewLine + await stderr).Trim();
+            if (process.ExitCode != 0)
+                throw new InvalidOperationException($"The WebR worker exited with code {process.ExitCode}.{Environment.NewLine}{output}");
+
+            return "Analysis engine: WebR" + Environment.NewLine + output;
         }
 
         private static string GetAnalysisOutputFileManifest(string workingDir, string analysisGuid)

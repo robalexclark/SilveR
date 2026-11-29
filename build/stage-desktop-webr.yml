@@ -1,0 +1,14 @@
+steps:
+- download: current
+  artifact: WebRLibrary
+- task: UsePythonVersion@0
+  inputs:
+    versionSpec: '3.12'
+- task: NodeTool@0
+  inputs:
+    versionSpec: '24.19.0'
+- script: python build/webr-poc/stage.py
+  displayName: Stage and verify desktop WebR
+  env:
+    SILVER_WEBR_LIBRARY: $(Pipeline.Workspace)/WebRLibrary/webr-library.tar.gz
+    SILVER_WEBR_STAGE_OUTPUT: $(SILVER_WEBR_PUBLISH)

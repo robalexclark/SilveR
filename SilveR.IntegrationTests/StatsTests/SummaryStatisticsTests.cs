@@ -1,6 +1,9 @@
 using SilveR.StatsModels;
+using Microsoft.Extensions.DependencyInjection;
+using System;
 using System.Collections.Generic;
 using System.IO;
+using System.IO.Compression;
 using System.Linq;
 using System.Net.Http;
 using System.Threading.Tasks;
@@ -17,6 +20,47 @@ namespace SilveR.IntegrationTests
             _factory = factory;
         }
 
+
+        [Theory]
+        [InlineData(false)]
+        [InlineData(true)]
+        public async Task WebRFailureDoesNotPublishResults(bool partialOutput)
+        {
+            if (!OperatingSystem.IsLinux() && !OperatingSystem.IsMacOS())
+                return;
+
+            DirectoryInfo bundle = Directory.CreateTempSubdirectory();
+            try
+            {
+                if (partialOutput)
+                {
+                    string node = Path.Combine(bundle.FullName, "node");
+                    File.WriteAllText(node, "#!/bin/sh\nprintf '<p>partial</p>' > \"$SILVER_WEBR_JOB/$SILVER_WEBR_ID.html\"\necho 'simulated R failure' >&2\nexit 1\n");
+                    File.SetUnixFileMode(node, UnixFileMode.UserRead | UnixFileMode.UserExecute);
+                    File.WriteAllText(Path.Combine(bundle.FullName, "analysis-worker.mjs"), "");
+                    bundle.CreateSubdirectory("library");
+                }
+
+                using var factory = _factory.WithWebHostBuilder(builder =>
+                    builder.ConfigureServices(services =>
+                        services.PostConfigure<AppSettings>(settings => settings.WebRBundlePath = bundle.FullName)));
+                using HttpClient client = factory.CreateClient();
+                SummaryStatisticsModel model = new SummaryStatisticsModel
+                {
+                    DatasetID = _factory.SheetNames.Single(x => x.Value == "Summary Statistics").Key,
+                    Responses = new[] { "Resp 2" }
+                };
+                StatsOutput result = await Helpers.SubmitAnalysis(client, "SummaryStatistics",
+                    new FormUrlEncodedContent(model.ToKeyValue()));
+
+                Assert.Null(result.HtmlResults);
+                Assert.Contains(partialOutput ? "simulated R failure" : "WebR bundle is incomplete", result.LogText);
+            }
+            finally
+            {
+                bundle.Delete(recursive: true);
+            }
+        }
 
         [Fact]
         public async Task SS1()
@@ -685,6 +729,24 @@ namespace SilveR.IntegrationTests
             //Assert
             string expectedHtml = File.ReadAllText(Path.Combine("ExpectedResults", "SummaryStatistics", testName + ".html"));
             Assert.Equal(Helpers.SanitizeHtml(expectedHtml), Helpers.SanitizeHtml(statsOutput.HtmlResults));
+
+            Assert.Contains("data:image/png;base64,", statsOutput.HtmlResults);
+            using Stream images = await client.GetStreamAsync("/Analyses/ExportImages?analysisGuid=" + statsOutput.AnalysisGuid);
+            using ZipArchive zip = new ZipArchive(images);
+            Assert.NotEmpty(zip.Entries);
+            foreach (ZipArchiveEntry entry in zip.Entries)
+            {
+                Assert.EndsWith(".png", entry.Name);
+                using Stream png = entry.Open();
+                byte[] signature = new byte[8];
+                png.ReadExactly(signature);
+                Assert.Equal(new byte[] { 137, 80, 78, 71, 13, 10, 26, 10 }, signature);
+            }
+            if ((OperatingSystem.IsWindows() || OperatingSystem.IsLinux() || OperatingSystem.IsMacOS())
+                && !String.IsNullOrWhiteSpace(Environment.GetEnvironmentVariable("AppSettings__WebRBundlePath")))
+            {
+                Assert.Contains("Analysis engine: WebR", statsOutput.LogText);
+            }
         }
 
         [Fact]

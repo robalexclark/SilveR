@@ -69,6 +69,16 @@ namespace SilveR
             services.AddSingleton<IBackgroundTaskQueue, BackgroundTaskQueue>();
 
             services.Configure<AppSettings>(configuration.GetSection("AppSettings"));
+            services.PostConfigure<AppSettings>(settings =>
+            {
+                settings.WebRBundlePath = Environment.GetEnvironmentVariable("AppSettings__WebRBundlePath")
+                    ?? settings.WebRBundlePath;
+                string bundledWorker = Path.Combine(AppContext.BaseDirectory, "WebR");
+                if (String.IsNullOrWhiteSpace(settings.WebRBundlePath) && Directory.Exists(bundledWorker))
+                {
+                    settings.WebRBundlePath = bundledWorker;
+                }
+            });
 
             services.AddControllersWithViews().AddNewtonsoftJson();
         }
@@ -284,5 +294,10 @@ namespace SilveR
     {
         public string CustomDbLocation { get; set; }
         public string CustomRScriptLocation { get; set; }
+        public string WebRBundlePath { get; set; }
+
+        internal bool UseWebR =>
+            (OperatingSystem.IsWindows() || OperatingSystem.IsLinux() || OperatingSystem.IsMacOS())
+            && !String.IsNullOrWhiteSpace(WebRBundlePath);
     }
 }
