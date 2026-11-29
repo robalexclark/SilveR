@@ -29,7 +29,7 @@ namespace SilveR.IntegrationTests
             HtmlNode errorsNode = htmlDocument.GetElementbyId("errorsList");
             if (errorsNode != null)
             {
-                IEnumerable<string> errors = errorsNode.InnerText.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
+                IEnumerable<string> errors = errorsNode.InnerText.ReplaceLineEndings("\n").Split('\n', StringSplitOptions.RemoveEmptyEntries);
                 foreach (string e in errors)
                 {
                     if (!String.IsNullOrWhiteSpace(e))
@@ -51,7 +51,7 @@ namespace SilveR.IntegrationTests
             HtmlNode warningsNode = htmlDocument.GetElementbyId("warningsList");
             if (warningsNode != null)
             {
-                IEnumerable<string> warnings = warningsNode.InnerText.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
+                IEnumerable<string> warnings = warningsNode.InnerText.ReplaceLineEndings("\n").Split('\n', StringSplitOptions.RemoveEmptyEntries);
                 foreach (string w in warnings)
                 {
                     if (!String.IsNullOrWhiteSpace(w))
@@ -197,8 +197,7 @@ namespace SilveR.IntegrationTests
 
             html = document.DocumentNode.OuterHtml;
 
-            //fix the carrige return codes
-            html = html.Replace("\r\n", Environment.NewLine);
+            html = html.ReplaceLineEndings("\n");
 
             //fix the quotes
             html = html.Replace("“", "\"");
@@ -210,7 +209,7 @@ namespace SilveR.IntegrationTests
             //always remove references as these change all the time
             if (html.Contains("R references"))
             {
-                string[] textLines = html.Split(new[] { Environment.NewLine }, StringSplitOptions.None);
+                string[] textLines = html.Split('\n');
                 StringBuilder linesToReturn = new StringBuilder();
 
                 foreach (string line in textLines)
@@ -218,7 +217,7 @@ namespace SilveR.IntegrationTests
                     if (line.Contains("R references"))
                         break;
 
-                    linesToReturn.AppendLine(line);
+                    linesToReturn.Append(line).Append('\n');
                 }
 
                 return linesToReturn.ToString();
