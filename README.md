@@ -18,34 +18,9 @@ Clone the project, open in Visual Studio, optionally run the tests, and then deb
 
 SilveR is a self-hosted web app written in .net core, running in an Electron shell, designed to run locally on Windows, Linux and macOS.
 
-#### [Windows](#windows)
+The Windows installer, Linux AppImage, and macOS DMG include WebR with the pinned R packages. Installed desktop builds run analyses offline without a separate R or Node installation.
 
-A stripped down install of R 4.4.1 for windows with the correct packages is included in the repository. It should run out of the box in visual studio. However if you are publishing for redistribution you will need to xcopy the R folder to the root of the publish output folder.
-
-#### [Linux](#linux)
-
-For linux (only tested on Ubuntu 19+ so far) you will need to provide an install of R. To do this:
-
-1) Download the setup script from https://raw.githubusercontent.com/robalexclark/SilveR/master/SilveR/setup/setup-linux.sh and R package install script from https://raw.githubusercontent.com/robalexclark/SilveR/master/SilveR/setup/RPackagesInstall.R into the same folder.
-
-2) Run the setup script from the terminal prompt using 'sudo ./setup-linux.sh'
-
-Note that we only support 19.x at this time. If you have a different Linux distro then as long as you can get R 4.2.x installed on your own and the subsequent R packages then you should be fine.
-
-#### [MacOS](#macos)
-
-For Mac you will need to install R and run a script to install the required R packages. To do this:
-
-1) Download and install R from https://cran.r-project.org/bin/macosx/base/R-4.4.1.pkg
-
-2) Download the R package install script from https://raw.githubusercontent.com/robalexclark/SilveR/master/SilveR/setup/RPackagesInstall.R. Open the R editor/IDE (that was installed in the previous step). Copy and paste the code (or open the RPackagesInstall.R file) into the R editor and run it. The second half of the R script checks that the libraries have been installed correctly.
-
-3) It seems that macOS Big Sur onwards has issues where a symlink to Rscript is missing or miconfigured after the R install (resulting in InVivoStat claiming that R is not installed). To resolve this run the following two lines in the terminal
-
-```
-sudo ln -s /Library/Frameworks/R.framework/Versions/4.4/Resources/bin/R/usr/local/bin
-sudo ln -s /Library/Frameworks/R.framework/Versions/4.4/Resources/bin/Rscript/usr/local/bin
-```
+For a source checkout, follow the [WebR staging instructions](docs/webr-packaging.md#summary-statistics-proof-of-concept). If you use native R for development, set `AppSettings:CustomRScriptLocation` to your Rscript executable and install the packages listed in `SilveR/setup/RPackagesInstall.R`.
 
 #### Running Locally
 
@@ -56,7 +31,7 @@ To run through an analysis:
 2) Click on the Statistics tab select an analysis
 3) Pick a dataset to analyse
 4) Select some column(s) from the data to produce results for and click Submit
-5) The dataset and selected columns will be passed to the R engine (via rscript.exe) and results produced
+5) The dataset and selected columns will be passed to the configured R engine and results produced
 
 You can open the Analysis tab to see your previous results, reanalyse to see the settings selected and re-submit your analysis.
 

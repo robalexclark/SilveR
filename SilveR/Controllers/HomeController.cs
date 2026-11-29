@@ -4,7 +4,6 @@ using SilveR.Models;
 using System;
 using System.Diagnostics;
 using System.IO;
-using System.Runtime.InteropServices;
 using System.Text;
 
 namespace SilveR.Controllers
@@ -27,10 +26,7 @@ namespace SilveR.Controllers
 
             if (!rInstalled) //then error as R is not found
             {
-                string message = appSettings.UseWebR
-                    ? "Native R is unavailable for analyses that require it."
-                    : "R is not installed or is misconfigured.";
-                StringBuilder stringBuilder = new StringBuilder(message + Environment.NewLine);
+                StringBuilder stringBuilder = new StringBuilder("R is not installed or is misconfigured." + Environment.NewLine);
 
                 if (!String.IsNullOrEmpty(appSettings.CustomRScriptLocation) && !System.IO.File.Exists(appSettings.CustomRScriptLocation))
                 {
@@ -38,18 +34,7 @@ namespace SilveR.Controllers
                 }
                 else
                 {
-                    if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-                    {
-                        stringBuilder.AppendLine("R should have been installed but is missing from the expected location. Please reinstall the application or check your custom location.");
-                    }
-                    else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
-                    {
-                        stringBuilder.AppendLine("To install R on linux see the setup instructions at <a href='https://github.com/robalexclark/SilveR#linux'>https://github.com/robalexclark/SilveR#linux</a>");
-                    }
-                    else if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
-                    {
-                        stringBuilder.AppendLine("To install R on mac see the setup instructions at <a href='https://github.com/robalexclark/SilveR#macos'>https://github.com/robalexclark/SilveR#macos</a>");
-                    }
+                    stringBuilder.AppendLine("Use a desktop installer with WebR or configure CustomRScriptLocation for an existing R installation.");
                 }
 
                 ViewBag.ErrorMessage = stringBuilder.ToString();
@@ -60,28 +45,7 @@ namespace SilveR.Controllers
 
         private bool CheckRInstalled()
         {
-            string rscriptPath = null;
-            if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
-            {
-                if (!String.IsNullOrEmpty(appSettings.CustomRScriptLocation))
-                    rscriptPath = appSettings.CustomRScriptLocation;
-                else
-                    rscriptPath = Path.Combine(Startup.ContentRootPath, "R", "bin", "Rscript.exe");
-            }
-            else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
-            {
-                if (!String.IsNullOrEmpty(appSettings.CustomRScriptLocation))
-                    rscriptPath = appSettings.CustomRScriptLocation;
-                else
-                    rscriptPath = "Rscript";
-            }
-            else if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
-            {
-                if (!String.IsNullOrEmpty(appSettings.CustomRScriptLocation))
-                    rscriptPath = appSettings.CustomRScriptLocation;
-                else
-                    rscriptPath = "/usr/local/bin/Rscript";
-            }
+            string rscriptPath = appSettings.NativeRScriptPath;
 
             ProcessStartInfo processStartInfo = new ProcessStartInfo(rscriptPath);
             processStartInfo.WorkingDirectory = Path.GetDirectoryName(rscriptPath);

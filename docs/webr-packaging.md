@@ -97,7 +97,7 @@ Area Under the Curve passed all 54 integration tests offline on Linux x64. The w
 
 ### Full bundle
 
-The full bundle uses pinned Wasm packages and loads every required namespace during staging. It uses the existing pure-R hassediagrams 2.1 package, mmrm 0.3.19 from R-universe, and two packages built with the pinned WebR compiler image:
+The full bundle uses pinned Wasm packages and loads every required namespace during staging. It uses mmrm 0.3.19 from R-universe, the pinned pure-R hassediagrams 2.1 package in `build/webr-poc/vendor`, and two packages built from pinned source archives with the WebR compiler image:
 
 - Exact 3.3 includes the unchanged `uniroot.all()` function from rootSolve 1.8.2.4. This is the only rootSolve function Exact uses. The published rootSolve Wasm binary failed to load.
 - cubature 1.4-1 supplies `hcubature()` for PowerTOST. It avoids the newer Cuba library whose Wasm build requires an unavailable jump symbol.

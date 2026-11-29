@@ -296,6 +296,11 @@ namespace SilveR
         public string CustomRScriptLocation { get; set; }
         public string WebRBundlePath { get; set; }
 
+        internal string NativeRScriptPath => !String.IsNullOrEmpty(CustomRScriptLocation)
+            ? CustomRScriptLocation
+            : OperatingSystem.IsMacOS() ? "/usr/local/bin/Rscript"
+            : OperatingSystem.IsWindows() ? "Rscript.exe" : "Rscript";
+
         internal bool UseWebR =>
             (OperatingSystem.IsWindows() || OperatingSystem.IsLinux() || OperatingSystem.IsMacOS())
             && !String.IsNullOrWhiteSpace(WebRBundlePath);

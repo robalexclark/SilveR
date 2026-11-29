@@ -102,45 +102,13 @@ namespace SilveR.Services
                     }
                     else
                     {
-                        bool useBundledWindowsR = String.IsNullOrEmpty(appSettings.CustomRScriptLocation)
-                            && RuntimeInformation.IsOSPlatform(OSPlatform.Windows);
-
-                        //if there is a custom R install setup then use that
-                        if (!String.IsNullOrEmpty(appSettings.CustomRScriptLocation))
-                        {
-                            rscriptPath = appSettings.CustomRScriptLocation;
-                        }
-                        else //setup the r process (way of calling rscript.exe is slightly different for each OS)
-                        {
-                            if (useBundledWindowsR)
-                            {
-                                rscriptPath = Path.Combine(Startup.ContentRootPath, "R", "bin", "Rscript.exe");
-                            }
-                            else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
-                            {
-                                rscriptPath = "Rscript";
-                            }
-                            else if (RuntimeInformation.IsOSPlatform(OSPlatform.OSX))
-                            {
-                                rscriptPath = "/usr/local/bin/Rscript";
-                            }
-                        }
+                        rscriptPath = appSettings.NativeRScriptPath;
 
                         ProcessStartInfo psi = new ProcessStartInfo();
                         psi.FileName = rscriptPath;
                         psi.WorkingDirectory = workingDir;
 
                         psi.Arguments = "--encoding=UTF-8 " + FormatPreArgument(scriptFileName) + " --vanilla --args " + FormatPreArgument(csvFileName) + " " + theArguments;
-
-                        if (useBundledWindowsR)
-                        {
-                            psi.Environment.Remove("RHOME");
-                            psi.Environment.Remove("R_LIBS");
-                            psi.Environment["R_LIBS_USER"] = "NULL";
-                            psi.Environment["R_LIBS_SITE"] = "NULL";
-                            // Keep the trailing placeholder because analyses read arguments by position.
-                            psi.Arguments = "--vanilla " + psi.Arguments;
-                        }
 
                         //Configure some options for the R process
                         psi.UseShellExecute = false;
@@ -253,7 +221,7 @@ namespace SilveR.Services
                     string message = "Rscript cannot be found, so no analysis was run." + Environment.NewLine;
                     if (RuntimeInformation.IsOSPlatform(OSPlatform.Windows))
                     {
-                        message = message + "Your R installation (specifically Rscript.exe) is missing - please reinstall this application.";
+                        message = message + "Use a desktop installer with WebR or configure CustomRScriptLocation for an existing R installation.";
                     }
                     else if (RuntimeInformation.IsOSPlatform(OSPlatform.Linux))
                     {

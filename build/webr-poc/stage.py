@@ -129,7 +129,8 @@ def build_compatible_packages(directory, library):
 
 def stage_library(library, scratch):
     library.mkdir()
-    shutil.copytree(HERE.parent.parent / "SilveR" / "R" / "library" / "hassediagrams", library / "hassediagrams")
+    shutil.copytree(HERE / "vendor" / "hassediagrams", library / "hassediagrams")
+
     def stage_package(entry):
         name, package = entry
         path = scratch / (name + ".tgz")
