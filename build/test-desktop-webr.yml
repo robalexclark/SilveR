@@ -5,19 +5,13 @@ parameters:
 steps:
 - pwsh: |
     $ErrorActionPreference = 'Stop'
-    $workers = @(Get-ChildItem -LiteralPath 'SilveR/bin/Desktop' -Recurse -File -Filter analysis-worker.mjs |
-        Where-Object { $_.Directory.Name -eq 'WebR' })
-    if ($workers.Count -ne 1) {
-        throw "Expected one WebR worker in the unpacked desktop build. Found $($workers.Count)."
-    }
-
-    $env:AppSettings__WebRBundlePath = $workers[0].Directory.FullName
     $results = '$(Agent.TempDirectory)/desktop-tests'
     dotnet test SilveR.sln --results-directory $results --logger trx --logger 'console;verbosity=normal' --blame-hang-timeout 15m --blame-hang-dump-type none
     exit $LASTEXITCODE
   displayName: Run ${{ parameters.platform }} tests with packaged WebR
   env:
     DOTNET_USE_POLLING_FILE_WATCHER: '1'
+    AppSettings__WebRBundlePath: $(Build.SourcesDirectory)/SilveR/bin/webr-desktop
 
 - task: PublishTestResults@2
   displayName: Publish ${{ parameters.platform }} test results

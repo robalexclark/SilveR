@@ -24,6 +24,39 @@ jobs:
   - publish: $(Build.ArtifactStagingDirectory)/webr-library.tar.gz
     artifact: WebRLibrary
 
+- job: WindowsTests
+  displayName: Test packaged WebR on Windows
+  dependsOn: WebRLibrary
+  pool:
+    vmImage: 'windows-latest'
+  steps:
+  - template: build/stage-desktop-webr.yml
+  - template: build/test-desktop-webr.yml
+    parameters:
+      platform: Windows
+
+- job: LinuxTests
+  displayName: Test packaged WebR on Linux
+  dependsOn: WebRLibrary
+  pool:
+    vmImage: 'ubuntu-latest'
+  steps:
+  - template: build/stage-desktop-webr.yml
+  - template: build/test-desktop-webr.yml
+    parameters:
+      platform: Linux
+
+- job: MacOSTests
+  displayName: Test packaged WebR on macOS
+  dependsOn: WebRLibrary
+  pool:
+    vmImage: 'macOS-15'
+  steps:
+  - template: build/stage-desktop-webr.yml
+  - template: build/test-desktop-webr.yml
+    parameters:
+      platform: MacOS
+
 - job: Windows
   dependsOn: WebRLibrary
   pool:
@@ -100,10 +133,6 @@ jobs:
       PathtoPublish: '$(Build.ArtifactStagingDirectory)/InVivoStat-win-x64-test-only.zip'
       ArtifactName: 'drop'
 
-  - template: build/test-desktop-webr.yml
-    parameters:
-      platform: Windows
-
   - task: GitHubRelease@1
     condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
     inputs:
@@ -163,6 +192,7 @@ jobs:
     displayName: Install Electron.Net CLI
 
   - script: |
+      set -euo pipefail
       electronize build /target linux /package-json electron-builder.package.json
       installer=''
       for attempt in $(seq 1 180); do
@@ -181,10 +211,6 @@ jobs:
     inputs:
       PathtoPublish: '$(Build.ArtifactStagingDirectory)/InVivoStat Setup 5.2.0.AppImage'
       ArtifactName: 'drop'
-
-  - template: build/test-desktop-webr.yml
-    parameters:
-      platform: Linux
 
   - task: GitHubRelease@1
     condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
@@ -230,6 +256,7 @@ jobs:
     displayName: Install Electron.Net CLI
 
   - script: |
+      set -euo pipefail
       electronize build /target osx /package-json electron-builder.package.json
       installer=''
       for attempt in $(seq 1 180); do
@@ -248,10 +275,6 @@ jobs:
     inputs:
       PathtoPublish: '$(Build.ArtifactStagingDirectory)/InVivoStat-5.2.0.dmg'
       ArtifactName: 'drop'
-
-  - template: build/test-desktop-webr.yml
-    parameters:
-      platform: MacOS
 
   - task: GitHubRelease@1
     condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
