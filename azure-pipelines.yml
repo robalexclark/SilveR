@@ -27,6 +27,7 @@ jobs:
 - job: WindowsTests
   displayName: Test packaged WebR on Windows
   dependsOn: WebRLibrary
+  timeoutInMinutes: 360
   pool:
     vmImage: 'windows-latest'
   steps:
@@ -38,6 +39,7 @@ jobs:
 - job: LinuxTests
   displayName: Test packaged WebR on Linux
   dependsOn: WebRLibrary
+  timeoutInMinutes: 360
   pool:
     vmImage: 'ubuntu-latest'
   steps:
@@ -49,6 +51,7 @@ jobs:
 - job: MacOSTests
   displayName: Test packaged WebR on macOS
   dependsOn: WebRLibrary
+  timeoutInMinutes: 360
   pool:
     vmImage: 'macOS-15'
   steps:
