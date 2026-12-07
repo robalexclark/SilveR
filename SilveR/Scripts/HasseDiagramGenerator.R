@@ -87,10 +87,10 @@ plotFilepdf2 <- sub(".html", "scatterPlotx.pdf", htmlFile)
 dev.control("enable")
 
 #===================================================================================================================
-# ⭐ NEW SECTION: Capture confounded DF error
+# Capture layout output and report layout errors in HTML
 #===================================================================================================================
 
-confound_output <- capture.output(
+confound_output <- tryCatch(capture.output(
   hassediagrams::hasselayout(
     datadesign = statdata,
     randomfacsid = as.integer(names(statdata) %in% random.factors),
@@ -108,7 +108,15 @@ confound_output <- capture.output(
     middle.fontlabelmultiplier = medium.font.size,
     smaller.fontlabelmultiplier = small.font.size
   )
-)
+), error = function(e) {
+  dev.off()
+  HTML.title("Error", HR = 2, align = "left")
+  error.message <- gsub("&", "&amp;", conditionMessage(e), fixed = TRUE)
+  error.message <- gsub("<", "&lt;", error.message, fixed = TRUE)
+  error.message <- gsub(">", "&gt;", error.message, fixed = TRUE)
+  HTML(error.message, align = "left")
+  stop(e)
+})
 
 confound_msg <- confound_output[
   grepl("confound", confound_output, ignore.case = TRUE)
