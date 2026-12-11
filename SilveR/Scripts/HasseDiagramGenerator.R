@@ -173,7 +173,7 @@ if (length(confound_block) > 0) {
   }))
   
   # Output to HTML
-  HTML.title("Confounded Degrees of Freedom Detected", HR = 2, align = "left")
+  HTML.title("Confounded degrees of freedom detected", HR = 2, align = "left")
   
   # Print headline statement
   HTML(paste("<b>", headline, "</b>", sep=""), align = "left")
@@ -192,7 +192,7 @@ if (length(confound_block) > 0) {
 
 
 #if (length(confound_block) > 0) {
-#  HTML.title("Confounded Degrees of Freedom Detected", HR = 2, align = "left")
+#  HTML.title("Confounded degrees of freedom detected", HR = 2, align = "left")
 #  HTML(paste(confound_block, collapse = "<br>"), align = "left")
 #}
 
