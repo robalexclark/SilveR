@@ -1,5 +1,4 @@
 ﻿using CsvHelper;
-using CsvHelper.Configuration;
 using System;
 using System.Collections.Generic;
 using System.ComponentModel.DataAnnotations;
@@ -48,45 +47,24 @@ namespace SilveR.Models
         {
             DataTable dataTable = new DataTable();
 
-            // convert string to stream
-            byte[] byteArray = Encoding.UTF8.GetBytes(this.TheData);
-
-            using (MemoryStream stream = new MemoryStream(byteArray))
+            using (TextReader textReader = new StringReader(this.TheData))
+            using (CsvReader csv = CsvReader.Create(textReader, new CsvReaderOptions { Separator = ',' , MissingField = CsvMissingFieldHandling.Throw }))
             {
-                using (TextReader textReader = new StreamReader(stream))
+                foreach (string header in csv.Headers)
                 {
-                    using (CsvParser parser = new CsvParser(textReader, CultureInfo.InvariantCulture))
-                    {
-                        parser.Read();
-                        string[] headerRow = parser.Record;
-                        foreach (string h in headerRow)
-                        {
-                            dataTable.Columns.Add(new DataColumn(h));
-                        }
-                    }
+                    dataTable.Columns.Add(new DataColumn(header));
                 }
-            }
 
-            using (MemoryStream stream = new MemoryStream(byteArray))
-            {
-                using (TextReader textReader = new StreamReader(stream))
+                while (csv.Read())
                 {
-                    using (CsvReader csv = new CsvReader(textReader, CultureInfo.InvariantCulture))
+                    if (csv.GetString("SilveRSelected") == "True")
                     {
-                        csv.Read();
-                        csv.ReadHeader();
-                        while (csv.Read())
+                        DataRow row = dataTable.NewRow();
+                        foreach (DataColumn column in dataTable.Columns)
                         {
-                            if (csv["SilveRSelected"].ToString() == "True")
-                            {
-                                DataRow row = dataTable.NewRow();
-                                foreach (DataColumn column in dataTable.Columns)
-                                {
-                                    row[column.ColumnName] = csv.GetField(column.DataType, column.ColumnName);
-                                }
-                                dataTable.Rows.Add(row);
-                            }
+                            row[column.ColumnName] = csv.GetString(column.ColumnName);
                         }
+                        dataTable.Rows.Add(row);
                     }
                 }
             }

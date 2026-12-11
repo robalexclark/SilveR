@@ -30,58 +30,30 @@ namespace SilveR.Helpers
 
             DataTable dataTable = new DataTable();
 
-            //use the csvreader to read in the csv data
-            TextReader textReader = new StreamReader(stream);
-            CsvParser parser = new CsvParser(textReader, cultureInfo);
-
-            parser.Read();
-            string[] headerRow = parser.Record;
-            for (int i = 0; i < headerRow.Length; i++)
+            using (TextReader textReader = new StreamReader(stream))
+            using (CsvReader csvReader = CsvReader.Create(textReader, new CsvReaderOptions
             {
-                DataColumn newCol;
-
-                if (headerRow[i] == "SilveRSelected")
+                Separator = cultureInfo.TextInfo.ListSeparator[0],
+                MissingField = CsvMissingFieldHandling.Throw
+            }))
+            {
+                foreach (string header in csvReader.Headers)
                 {
-                    newCol = new DataColumn(headerRow[i], System.Type.GetType("System.Boolean"));
-                }
-                else
-                {
-                    newCol = new DataColumn(headerRow[i], System.Type.GetType("System.String"));
+                    dataTable.Columns.Add(new DataColumn(header, header == "SilveRSelected" ? typeof(bool) : typeof(string)));
                 }
 
-                dataTable.Columns.Add(newCol);
-            }
-
-
-            stream.Seek(0, SeekOrigin.Begin);
-            textReader = new StreamReader(stream);
-
-            CsvReader csvReader = new CsvReader(textReader, cultureInfo);
-
-            csvReader.Read();
-            csvReader.ReadHeader();
-            while (csvReader.Read())
-            {
-                DataRow row = dataTable.NewRow();
-                foreach (DataColumn column in dataTable.Columns)
+                while (csvReader.Read())
                 {
-                    string fieldValue = csvReader.GetField(column.DataType, column.ColumnName).ToString().Trim();
-
-                    if (cultureInfo != null)
+                    DataRow row = dataTable.NewRow();
+                    foreach (DataColumn column in dataTable.Columns)
                     {
+                        string fieldValue = csvReader.GetString(column.ColumnName).Trim();
                         fieldValue = fieldValue.Replace(',', cultureInfo.NumberFormat.NumberDecimalSeparator.Single());
+                        row[column.ColumnName] = fieldValue;
                     }
-
-                    row[column.ColumnName] = fieldValue;
+                    dataTable.Rows.Add(row);
                 }
-
-                dataTable.Rows.Add(row);
             }
-
-            parser.Dispose();
-            csvReader.Dispose();
-            textReader.Dispose();
-            stream.Dispose();
 
             return dataTable;
         }
