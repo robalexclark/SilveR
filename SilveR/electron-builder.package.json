@@ -1,6 +1,6 @@
 {
   "name": "in-vivo-stat-electron-host",
-  "version": "5.2.0",
+  "version": "5.3.0",
   "description": "Electron.NET host dependencies used by the release build",
   "main": "main.js",
   "license": "MIT",

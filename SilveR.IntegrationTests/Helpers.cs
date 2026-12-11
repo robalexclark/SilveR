@@ -11,6 +11,7 @@ using System.Net.Http;
 using System.Reflection;
 using System.Runtime.InteropServices;
 using System.Text;
+using System.Text.RegularExpressions;
 using System.Threading;
 using System.Threading.Tasks;
 
@@ -186,6 +187,10 @@ namespace SilveR.IntegrationTests
 
             // Fix the pound signs
             html = html.Replace("Â£", "£");
+
+            // Compare the report content without treating a release-number change as a statistical regression.
+            if (stripImages)
+                html = Regex.Replace(html, @"(When referring to InVivoStat, please cite 'InVivoStat, version )[0-9]+\.[0-9]+\.[0-9]+('\.)", "$1{version}$2");
 
             //always remove references as these change all the time
             if (html.Contains("R references"))

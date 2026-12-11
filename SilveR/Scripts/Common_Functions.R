@@ -1,7 +1,7 @@
 #Software branding
 #branding <- "InVivoStat (beta version)"
 branding <- "InVivoStat"
-IVS_version <- "5.2.0"
+IVS_version <- "5.3.0"
 
 #Software update
 UpdateIVS <- "N"

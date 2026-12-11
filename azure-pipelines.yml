@@ -83,15 +83,15 @@ jobs:
       ArtifactName: 'drop'
 
   - task: GitHubRelease@1
-    condition: always()
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
     inputs:
       gitHubConnection: github
       repositoryName: robalexclark/SilveR
       action: edit
       target: 'master'
       tagSource: manual
-      tag: '5.2.0'
-      title: '5.2.0'
+      tag: '5.3.0'
+      title: '5.3.0'
       assetUploadMode: 'replace'
       assets: '$(Build.ArtifactStagingDirectory)/InVivoStat-win-x64-test-only.zip'
       isPreRelease: true
@@ -100,8 +100,7 @@ jobs:
       
 
 - job: Windows
-  # Removed dependsOn so Windows can start immediately
-  condition: always()
+  dependsOn: Test
   pool:
     vmImage: 'windows-latest'
 
@@ -147,33 +146,34 @@ jobs:
           throw 'electron-builder did not produce the Windows installer within 30 minutes.'
       }
       Write-Host "Copying installer from $($installer.FullName)"
-      Copy-Item -LiteralPath $installer.FullName -Destination '$(Build.ArtifactStagingDirectory)/InVivoStat Setup 5.2.0.exe' -Force
+      Copy-Item -LiteralPath $installer.FullName -Destination '$(Build.ArtifactStagingDirectory)/InVivoStat Setup 5.3.0.exe' -Force
     workingDirectory: ./SilveR
-    displayName: Build and copy InVivoStat Setup 5.2.0.exe
+    displayName: Build and copy InVivoStat Setup 5.3.0.exe
 
   - task: PublishBuildArtifacts@1
     inputs:
-      PathtoPublish: '$(Build.ArtifactStagingDirectory)/InVivoStat Setup 5.2.0.exe'
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)/InVivoStat Setup 5.3.0.exe'
       ArtifactName: 'drop'
 
   - task: GitHubRelease@1
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
     inputs:
       gitHubConnection: github
       repositoryName: robalexclark/SilveR
       action: edit
       target: 'master'
       tagSource: manual
-      tag: '5.2.0'
-      title: '5.2.0'
+      tag: '5.3.0'
+      title: '5.3.0'
       assetUploadMode: 'replace'
-      assets: '$(Build.ArtifactStagingDirectory)/InVivoStat Setup 5.2.0.exe'
+      assets: '$(Build.ArtifactStagingDirectory)/InVivoStat Setup 5.3.0.exe'
       isPreRelease: true
       isDraft: false
 
 
 
 - job: Linux
-  condition: always()
+  dependsOn: Test
   pool:
     vmImage: 'ubuntu-latest'
 
@@ -207,33 +207,34 @@ jobs:
       done
       test -n "$installer" || { echo 'electron-builder did not produce the Linux AppImage within 30 minutes.' >&2; exit 1; }
       echo "Copying installer from $installer"
-      cp "$installer" "$(Build.ArtifactStagingDirectory)/InVivoStat Setup 5.2.0.AppImage"
+      cp "$installer" "$(Build.ArtifactStagingDirectory)/InVivoStat Setup 5.3.0.AppImage"
     workingDirectory: ./SilveR
-    displayName: Build and copy InVivoStat Setup 5.2.0.AppImage
+    displayName: Build and copy InVivoStat Setup 5.3.0.AppImage
 
   - task: PublishBuildArtifacts@1
     inputs:
-      PathtoPublish: '$(Build.ArtifactStagingDirectory)/InVivoStat Setup 5.2.0.AppImage'
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)/InVivoStat Setup 5.3.0.AppImage'
       ArtifactName: 'drop'
 
   - task: GitHubRelease@1
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
     inputs:
       gitHubConnection: github
       repositoryName: robalexclark/SilveR
       action: edit
       target: 'master'
       tagSource: manual
-      tag: '5.2.0'
-      title: '5.2.0'
+      tag: '5.3.0'
+      title: '5.3.0'
       assetUploadMode: 'replace'
-      assets: '$(Build.ArtifactStagingDirectory)/InVivoStat Setup 5.2.0.AppImage'
+      assets: '$(Build.ArtifactStagingDirectory)/InVivoStat Setup 5.3.0.AppImage'
       isPreRelease: true
       isDraft: false
 
 
 
 - job: MacOS
-  condition: always()
+  dependsOn: Test
   pool:
     vmImage: 'macOS-latest'
 
@@ -267,25 +268,26 @@ jobs:
       done
       test -n "$installer" || { echo 'electron-builder did not produce the macOS disk image within 30 minutes.' >&2; exit 1; }
       echo "Copying installer from $installer"
-      cp "$installer" "$(Build.ArtifactStagingDirectory)/InVivoStat-5.2.0.dmg"
+      cp "$installer" "$(Build.ArtifactStagingDirectory)/InVivoStat-5.3.0.dmg"
     workingDirectory: ./SilveR
-    displayName: Build and copy InVivoStat Setup 5.2.0.dmg
+    displayName: Build and copy InVivoStat Setup 5.3.0.dmg
 
   - task: PublishBuildArtifacts@1
     inputs:
-      PathtoPublish: '$(Build.ArtifactStagingDirectory)/InVivoStat-5.2.0.dmg'
+      PathtoPublish: '$(Build.ArtifactStagingDirectory)/InVivoStat-5.3.0.dmg'
       ArtifactName: 'drop'
 
   - task: GitHubRelease@1
+    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
     inputs:
       gitHubConnection: github
       repositoryName: robalexclark/SilveR
       action: edit
       target: 'master'
       tagSource: manual
-      tag: '5.2.0'
-      title: '5.2.0'
+      tag: '5.3.0'
+      title: '5.3.0'
       assetUploadMode: 'replace'
-      assets: '$(Build.ArtifactStagingDirectory)/InVivoStat-5.2.0.dmg'
+      assets: '$(Build.ArtifactStagingDirectory)/InVivoStat-5.3.0.dmg'
       isPreRelease: true
       isDraft: false

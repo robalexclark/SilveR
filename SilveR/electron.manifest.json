@@ -9,7 +9,7 @@
     "productName": "InVivoStat",
     "artifactName": "InVivoStat Setup ${version}.${ext}",
     "copyright": "Copyright 2026",
-    "buildVersion": "5.2.0",
+    "buildVersion": "5.3.0",
     "compression": "maximum",
     "directories": {
       "output": "../../../bin/Desktop"
