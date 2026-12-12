@@ -92,21 +92,21 @@ dev.control("enable")
 
 confound_output <- tryCatch(capture.output(
   hassediagrams::hasselayout(
-    datadesign = statdata,
-    randomfacsid = as.integer(names(statdata) %in% random.factors),
-    showpartialLS = show.partial.crossing,
-    showdfLS = show.degrees.of.freedom,
-    check.confound.df = check.confounded.df,
-    maxlevels.df = show.maximum.levels,
-    structural.colour = line.colour,
-    structural.width = line.width,
-    partial.colour = partial.crossing.line.colour,
-    partial.width = partial.crossing.line.width,
-    objects.colour = object.colour,
-    df.colour = font.colour,
-    larger.fontlabelmultiplier = large.font.size,
-    middle.fontlabelmultiplier = medium.font.size,
-    smaller.fontlabelmultiplier = small.font.size
+    design = statdata,
+    facs_id = as.integer(names(statdata) %in% random.factors),
+    partial_ls = show.partial.crossing,
+    df_ls = show.degrees.of.freedom,
+    conf_df = check.confounded.df,
+    maxlevels_df = show.maximum.levels,
+    structural_col = line.colour,
+    structural_width = line.width,
+    partial_col = partial.crossing.line.colour,
+    partial_width = partial.crossing.line.width,
+    objects_col = object.colour,
+    df_col = font.colour,
+    large_font = large.font.size,
+    middle_font = medium.font.size,
+    small_font = small.font.size
   )
 ), error = function(e) {
   dev.off()
