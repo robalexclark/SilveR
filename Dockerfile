@@ -20,7 +20,7 @@ RUN apt-get update \
 
 FROM base-deps AS r-build
 
-RUN apt-get update     && apt-get install -y --no-install-recommends         r-base-dev=4.6.1-1.2404.1         cmake         libcurl4-openssl-dev         libxml2-dev         libssl-dev         libjpeg-dev         libpng-dev         libtiff-dev         libharfbuzz-dev         libfribidi-dev         libfontconfig1-dev         libudunits2-dev         libpq-dev         libnode-dev         liblapack-dev         libblas-dev         gfortran     && rm -rf /var/lib/apt/lists/*
+RUN apt-get update     && apt-get install -y --no-install-recommends         r-base-dev=4.6.2-2.2404.0         cmake         libcurl4-openssl-dev         libxml2-dev         libssl-dev         libjpeg-dev         libpng-dev         libtiff-dev         libharfbuzz-dev         libfribidi-dev         libfontconfig1-dev         libudunits2-dev         libpq-dev         libnode-dev         liblapack-dev         libblas-dev         gfortran     && rm -rf /var/lib/apt/lists/*
 
 COPY ./SilveR/setup/RPackagesInstallDocker.R /tmp/RPackagesInstallDocker.R
 RUN perl -0pi -e 's/^\x{feff}//; s/\r\n/\n/g' /tmp/RPackagesInstallDocker.R
@@ -29,7 +29,7 @@ RUN TMPDIR=/tmp/R/tmp R_LIBS_SITE=/opt/R/site-library Rscript /tmp/RPackagesInst
 
 FROM base-deps AS base
 
-RUN apt-get update     && apt-get install -y --no-install-recommends         r-base=4.6.1-1.2404.1         libcurl4t64         libssl3t64         libxml2         libjpeg-turbo8         libpng16-16t64         libtiff6         libharfbuzz0b         libfribidi0         libfontconfig1         libudunits2-0         libpq5         libnode109         liblapack3         libblas3     && rm -rf /var/lib/apt/lists/*
+RUN apt-get update     && apt-get install -y --no-install-recommends         r-base=4.6.2-2.2404.0         libcurl4t64         libssl3t64         libxml2         libjpeg-turbo8         libpng16-16t64         libtiff6         libharfbuzz0b         libfribidi0         libfontconfig1         libudunits2-0         libpq5         libnode109         liblapack3         libblas3     && rm -rf /var/lib/apt/lists/*
 
 ENV R_LIBS_SITE=/opt/R/site-library
 

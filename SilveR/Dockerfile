@@ -33,7 +33,7 @@ FROM base-deps AS r-build
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        r-base-dev=4.6.1-1.2404.1 \
+        r-base-dev=4.6.2-2.2404.0 \
         cmake \
         libcurl4-openssl-dev \
         libxml2-dev \
@@ -63,7 +63,7 @@ FROM base-deps AS base
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends \
-        r-base=4.6.1-1.2404.1 \
+        r-base=4.6.2-2.2404.0 \
         libcurl4t64 \
         libssl3t64 \
         libxml2 \
