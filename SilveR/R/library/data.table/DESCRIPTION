@@ -1,5 +1,5 @@
 Package: data.table
-Version: 1.18.4
+Version: 1.18.6.1
 Title: Extension of `data.frame`
 Depends: R (>= 3.4.0)
 Imports: methods
@@ -84,7 +84,7 @@ Authors@R: c(
   person("Boniface Christian","Kamgang", role="ctb"),
   person("Olivier","Delmarcell",   role="ctb"),
   person("Josh","O'Brien",         role="ctb"),
-  person("Dereck","de Mezquita",   role="ctb"),
+  person("Dereck","Mezquita",      role="ctb", comment = c(ORCID="0000-0002-9307-6762")),
   person("Michael","Czekanski",    role="ctb"),
   person("Dmitry", "Shemetov",     role="ctb"),
   person("Nitish", "Jha",          role="ctb"),
@@ -109,10 +109,12 @@ Authors@R: c(
   person("Mukul", "Kumar",         role="ctb"),
   person("Ildikó", "Czeller",      role="ctb"),
   person("Manmita", "Das",         role="ctb"),
-  person("Tarun", "Thammisetty",   role="ctb")
+  person("Tarun", "Thammisetty",   role="ctb"),
+  person("Marco", "Colombo",       role="ctb", comment = c(ORCID = "0000-0001-6672-0623")),
+  person("Tim", "Taylor",          role="ctb", comment = c(ORCID = "0000-0002-8587-7113"))
   )
 NeedsCompilation: yes
-Packaged: 2026-05-05 05:46:53 UTC; a00932230
+Packaged: 2026-08-22 18:37:47 UTC; a00932230
 Author: Tyson Barrett [aut, cre] (ORCID:
     <https://orcid.org/0000-0002-2137-1391>),
   Matt Dowle [aut],
@@ -185,7 +187,7 @@ Author: Tyson Barrett [aut, cre] (ORCID:
   Boniface Christian Kamgang [ctb],
   Olivier Delmarcell [ctb],
   Josh O'Brien [ctb],
-  Dereck de Mezquita [ctb],
+  Dereck Mezquita [ctb] (ORCID: <https://orcid.org/0000-0002-9307-6762>),
   Michael Czekanski [ctb],
   Dmitry Shemetov [ctb],
   Nitish Jha [ctb],
@@ -210,9 +212,11 @@ Author: Tyson Barrett [aut, cre] (ORCID:
   Mukul Kumar [ctb],
   Ildikó Czeller [ctb],
   Manmita Das [ctb],
-  Tarun Thammisetty [ctb]
+  Tarun Thammisetty [ctb],
+  Marco Colombo [ctb] (ORCID: <https://orcid.org/0000-0001-6672-0623>),
+  Tim Taylor [ctb] (ORCID: <https://orcid.org/0000-0002-8587-7113>)
 Maintainer: Tyson Barrett <t.barrett88@gmail.com>
 Repository: CRAN
-Date/Publication: 2026-05-06 05:10:20 UTC
-Built: R 4.5.3; x86_64-w64-mingw32; 2026-07-28 13:37:23 UTC; windows
+Date/Publication: 2026-08-24 08:40:13 UTC
+Built: R 4.6.2; x86_64-w64-mingw32; 2026-12-10 02:26:44 UTC; windows
 Archs: x64

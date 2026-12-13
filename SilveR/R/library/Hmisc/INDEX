@@ -118,6 +118,7 @@ latexTabular            Convert a Data Frame or Matrix to a LaTeX
 latexTherm              Create LaTeX Thermometers and Colored Needles
 legendfunctions         Legend Creation Functions
 list.tree               Pretty-print the Structure of a Data Object
+loess.surv              Loess/Lowess Smoother for Censored Data
 mApply                  Apply a Function to Rows of a Matrix or Vector
 mChoice                 Methods for Storing and Analyzing Multiple
                         Choice Variables
@@ -152,6 +153,9 @@ plotCorrM               plotCorrM
 plotCorrPrecision       Plot Precision of Estimate of Pearson
                         Correlation Coefficient
 plotlyM                 plotly Multiple
+plotlyParm              Parameters for Plotly Graphics
+plotlySave              Save a Plotly Graphic to PNG
+plotp                   Generic Method for Making Plotly Graphics
 plsmo                   Plot smoothed estimates
 popower                 Power and Sample Size for Ordinal Response
 princmp                 princmp
@@ -241,6 +245,12 @@ transcan                Transformations/Imputations using Canonical
 translate               Translate Vector or Matrix of Text Strings
 truncPOSIXt             Return the floor, ceiling, or rounded value of
                         date or time to specified unit.
+typstAsis               Emit Raw Typst Markup Without Requiring
+                        'results='asis"
+typstDotchart           Enhanced Dot Chart Rendered as Typst Markup
+typstTranslate          Translate a Character String for Typst Markup
+unicodeSN               Format Numbers in Scientific Notation Using
+                        Unicode Superscripts
 units                   Units Attribute of a Vector
 upData                  Update a Data Frame or Cleanup a Data Frame
                         after Importing
@@ -248,6 +258,7 @@ upFirst                 Change First Letters to Upper Case
 valueTags               Store Descriptive Information About an Object
 varclus                 Variable Clustering
 vlab                    vlab
+warn_once               Issue a Warning Only Once Per Session
 wtd.mean                Weighted Statistical Estimates
 xYplot                  xyplot and dotplot with Matrix Variables to
                         Plot Error Bars and Bands

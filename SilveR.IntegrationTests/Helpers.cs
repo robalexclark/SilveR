@@ -19,6 +19,8 @@ namespace SilveR.IntegrationTests
 {
     public static class Helpers
     {
+        private static readonly Encoding Utf8WithoutBom = new UTF8Encoding(encoderShouldEmitUTF8Identifier: false);
+
         public static async Task<IEnumerable<string>> ExtractErrors(HttpResponseMessage response)
         {
             string html = await response.Content.ReadAsStringAsync();
@@ -30,7 +32,7 @@ namespace SilveR.IntegrationTests
             HtmlNode errorsNode = htmlDocument.GetElementbyId("errorsList");
             if (errorsNode != null)
             {
-                IEnumerable<string> errors = errorsNode.InnerText.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
+                IEnumerable<string> errors = errorsNode.InnerText.Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries);
                 foreach (string e in errors)
                 {
                     if (!String.IsNullOrWhiteSpace(e))
@@ -52,7 +54,7 @@ namespace SilveR.IntegrationTests
             HtmlNode warningsNode = htmlDocument.GetElementbyId("warningsList");
             if (warningsNode != null)
             {
-                IEnumerable<string> warnings = warningsNode.InnerText.Split(Environment.NewLine, StringSplitOptions.RemoveEmptyEntries);
+                IEnumerable<string> warnings = warningsNode.InnerText.Split(new[] { "\r\n", "\n" }, StringSplitOptions.RemoveEmptyEntries);
                 foreach (string w in warnings)
                 {
                     if (!String.IsNullOrWhiteSpace(w))
@@ -76,7 +78,7 @@ namespace SilveR.IntegrationTests
             Directory.CreateDirectory("ActualResults");
             Directory.CreateDirectory(Path.Combine("ActualResults", moduleName));
 
-            File.WriteAllLines(Path.Combine("ActualResults", moduleName, testName + ".txt"), message);
+            WriteUnixLines(Path.Combine("ActualResults", moduleName, testName + ".txt"), message);
         }
 
         public static void SaveTestOutput(string moduleName, AnalysisModelBase analysisModel, string testName, StatsOutput statsOutput)
@@ -90,13 +92,26 @@ namespace SilveR.IntegrationTests
             logOutput.Add("------------------------------------------------------------------------------------------------------------------");
             logOutput.Add(statsOutput.LogText);
 
-            File.WriteAllLines(Path.Combine("ActualResults", moduleName, testName + ".log"), logOutput);
+            WriteUnixLines(Path.Combine("ActualResults", moduleName, testName + ".log"), logOutput);
 
             //write the results if it exists
             if (statsOutput.HtmlResults == null)
                 throw new Exception("No results output!");
 
-            File.WriteAllText(Path.Combine("ActualResults", moduleName, testName + ".html"), Helpers.SanitizeHtml(statsOutput.HtmlResults, false));
+            File.WriteAllText(Path.Combine("ActualResults", moduleName, testName + ".html"), Helpers.SanitizeHtml(statsOutput.HtmlResults, false), Utf8WithoutBom);
+        }
+
+        private static void WriteUnixLines(string path, IEnumerable<string> lines)
+        {
+            string[] lineArray = lines.ToArray();
+            string contents = String.Join("\n", lineArray)
+                .Replace("\r\n", "\n")
+                .Replace("\r", "\n");
+
+            if (lineArray.Length > 0)
+                contents += "\n";
+
+            File.WriteAllText(path, contents, Utf8WithoutBom);
         }
 
         public static async Task<StatsOutput> SubmitAnalysis(HttpClient client, string analysisName, FormUrlEncodedContent content)
@@ -178,8 +193,8 @@ namespace SilveR.IntegrationTests
 
             html = document.DocumentNode.OuterHtml;
 
-            //fix the carrige return codes
-            html = html.Replace("\r\n", Environment.NewLine);
+            // Keep fixture comparisons and generated output independent of the host OS.
+            html = html.Replace("\r\n", "\n").Replace("\r", "\n");
 
             //fix the quotes
             html = html.Replace("“", "\"");
@@ -195,7 +210,7 @@ namespace SilveR.IntegrationTests
             //always remove references as these change all the time
             if (html.Contains("R references"))
             {
-                string[] textLines = html.Split(new[] { Environment.NewLine }, StringSplitOptions.None);
+                string[] textLines = html.Split('\n');
                 StringBuilder linesToReturn = new StringBuilder();
 
                 foreach (string line in textLines)
@@ -203,7 +218,7 @@ namespace SilveR.IntegrationTests
                     if (line.Contains("R references"))
                         break;
 
-                    linesToReturn.AppendLine(line);
+                    linesToReturn.Append(line).Append('\n');
                 }
 
                 return linesToReturn.ToString();

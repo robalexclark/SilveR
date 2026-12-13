@@ -27,7 +27,6 @@ list_drop_empty         Drop empty elements from a list
 list_of                 Construct a list of homogenous vectors
 list_of_transpose       Transpose a list of homogenous vectors
 missing                 Missing values
-name_spec               Name specifications
 new_data_frame          Assemble attributes for data frame construction
 obj_is_list             List checks
 parallel-operators      Parallel 'any()' and 'all()'

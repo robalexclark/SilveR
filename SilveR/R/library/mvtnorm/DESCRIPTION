@@ -1,6 +1,6 @@
 Package: mvtnorm
 Title: Multivariate Normal and t Distributions
-Version: 1.4-2
+Version: 1.5-0
 Authors@R: c(person("Alan", "Genz", role = "aut"),
              person("Frank", "Bretz", role = "aut"),
              person("Tetsuhisa", "Miwa", role = "aut"),
@@ -9,6 +9,7 @@ Authors@R: c(person("Alan", "Genz", role = "aut"),
              person("Fabian", "Scheipl", role = "ctb"),
              person("Bjoern", "Bornkamp", role = "ctb", comment = c(ORCID = "0000-0002-6294-8185")),
              person("Martin", "Maechler", role = "ctb", comment = c(ORCID = "0000-0002-8685-9910")),
+             person("Lukas", "Graz", role = "ctb", comment = c(ORCID = "0009-0003-5147-8370")),
              person("Torsten", "Hothorn", role = c("aut", "cre"),
                     email = "Torsten.Hothorn@R-project.org", comment = c(ORCID = "0000-0001-8301-0471")))
 Description: Computes multivariate normal and t probabilities, quantiles, random deviates, 
@@ -23,7 +24,7 @@ Suggests: qrng, numDeriv, bibtex
 License: GPL-2
 URL: https://codeberg.org/thothorn/mvtnorm
 NeedsCompilation: yes
-Packaged: 2026-07-10 10:41:15 UTC; hothorn
+Packaged: 2026-11-24 12:09:45 UTC; hothorn
 Author: Alan Genz [aut],
   Frank Bretz [aut],
   Tetsuhisa Miwa [aut],
@@ -32,10 +33,11 @@ Author: Alan Genz [aut],
   Fabian Scheipl [ctb],
   Bjoern Bornkamp [ctb] (ORCID: <https://orcid.org/0000-0002-6294-8185>),
   Martin Maechler [ctb] (ORCID: <https://orcid.org/0000-0002-8685-9910>),
+  Lukas Graz [ctb] (ORCID: <https://orcid.org/0009-0003-5147-8370>),
   Torsten Hothorn [aut, cre] (ORCID:
     <https://orcid.org/0000-0001-8301-0471>)
 Maintainer: Torsten Hothorn <Torsten.Hothorn@R-project.org>
 Repository: CRAN
-Date/Publication: 2026-07-12 08:10:02 UTC
-Built: R 4.5.3; x86_64-w64-mingw32; 2026-07-28 13:37:16 UTC; windows
+Date/Publication: 2026-11-24 19:00:02 UTC
+Built: R 4.6.2; x86_64-w64-mingw32; 2026-12-10 02:26:42 UTC; windows
 Archs: x64

@@ -21,7 +21,7 @@ bam                     Generalized additive models for very large
                         datasets
 bam.update              Update a strictly additive bam model for new
                         data.
-bandchol                Choleski decomposition of a band diagonal
+bandchol                Cholesky decomposition of a band diagonal
                         matrix
 bcg                     Censored Box-Cox Gaussian family
 betar                   GAM beta regression family
@@ -146,6 +146,7 @@ null.space.dimension    The basis of the space of un-penalized
                         functions for a TPRS
 ocat                    GAM ordered categorical family
 one.se.rule             The one standard error rule for smoother models
+options.mgcv            Options in mgcv
 pcls                    Penalized Constrained Least Squares Fitting
 pdIdnot                 Overflow proof pdMat class for multiples of the
                         identity matrix
@@ -173,6 +174,7 @@ s                       Defining smooths in GAM formulae
 scasm                   Shape constrained additive smooth models
 scat                    GAM scaled t family for heavy tailed data
 sdiag                   Extract or modify diagonals of a matrix
+set.mgcv.options        Set mgcv options
 shash                   Sinh-arcsinh location scale and shape model
                         family
 single.index            Single index models with mgcv
@@ -183,6 +185,9 @@ smooth.construct.ad.smooth.spec
                         Adaptive smooths in GAMs
 smooth.construct.bs.smooth.spec
                         Penalized B-splines in GAMs
+smooth.construct.bt.smooth.spec
+                        B-spline tensor product smooths with general
+                        penalties
 smooth.construct.cr.smooth.spec
                         Penalized Cubic regression splines in GAMs
 smooth.construct.ds.smooth.spec

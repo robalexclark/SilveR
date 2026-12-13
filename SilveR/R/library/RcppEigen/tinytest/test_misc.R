@@ -1,6 +1,6 @@
 #!/usr/bin/r -t
 #
-# Copyright (C) 2021  Dirk Eddelbuettel
+# Copyright (C) 2021-2025  Dirk Eddelbuettel
 #
 # This file is part of RcppEigen
 #
@@ -26,7 +26,11 @@ expect_equal(names(eig), c("major","minor","patch"))
 eig <- RcppEigen:::eigen_version(TRUE)
 expect_equal(class(eig), "integer")
 expect_equal(length(eig), 1L)
+eigt <- RcppEigen:::eigen_version_typed()
+expect_true(inherits(eigt, "package_version"))
 expect_equal(class(RcppEigen:::Eigen_SSE()), "logical")
+nt <- RcppEigen::EigenNbThreads()
+expect_true(nt >= 0)
 
 ## -- R/flags.R
 cxxflags <- RcppEigen:::RcppEigenCxxFlags()

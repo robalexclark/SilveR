@@ -21,6 +21,7 @@ semat                   Evaluate Kriging Standard Error of Prediction
 surf.gls                Fits a Trend Surface by Generalized
                         Least-squares
 surf.ls                 Fits a Trend Surface by Least-squares
+topo                    Spatial Topographic Data
 trls.influence          Regression diagnostics for trend surfaces
 trmat                   Evaluate Trend Surface over a Grid
 variogram               Compute Spatial Variogram

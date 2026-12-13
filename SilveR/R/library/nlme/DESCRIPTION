@@ -1,6 +1,6 @@
 Package: nlme
-Version: 3.1-170
-Date: 2026-07-15
+Version: 3.1-173
+Date: 2026-12-07
 Priority: recommended
 Title: Linear and Nonlinear Mixed Effects Models
 Authors@R: c(person("José", "Pinheiro", role = "aut", comment = "S version"),
@@ -25,7 +25,7 @@ BugReports: https://bugs.r-project.org
 MailingList: R-help@r-project.org
 URL: https://svn.r-project.org/R-packages/trunk/nlme/
 NeedsCompilation: yes
-Packaged: 2026-07-15 08:43:50 UTC; hornik
+Packaged: 2026-12-08 10:05:33 UTC; hornik
 Author: José Pinheiro [aut] (S version),
   Douglas Bates [aut] (up to 2007),
   Saikat DebRoy [ctb] (up to 2002),
@@ -37,6 +37,6 @@ Author: José Pinheiro [aut] (S version),
   R Core Team [aut, cre] (ROR: <https://ror.org/02zz1nj61>)
 Maintainer: R Core Team <R-core@R-project.org>
 Repository: CRAN
-Date/Publication: 2026-07-15 12:14:44 UTC
-Built: R 4.5.3; x86_64-w64-mingw32; 2026-07-28 14:29:50 UTC; windows
+Date/Publication: 2026-12-08 12:08:47 UTC
+Built: R 4.6.2; x86_64-w64-mingw32; 2026-12-10 00:51:34 UTC; windows
 Archs: x64

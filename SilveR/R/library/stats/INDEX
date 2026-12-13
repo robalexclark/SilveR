@@ -9,7 +9,7 @@ Box.test                Box-Pierce and Ljung-Box Tests
 C                       Sets Contrasts for a Factor
 Cauchy                  The Cauchy Distribution
 Chisquare               The (non-central) Chi-Squared Distribution
-Distributions           Distributions in the stats package
+Distributions           Distributions in the 'stats' Package
 Exponential             The Exponential Distribution
 FDist                   The F Distribution
 GammaDist               The Gamma Distribution
@@ -19,7 +19,7 @@ Hypergeometric          The Hypergeometric Distribution
 IQR                     The Interquartile Range
 KalmanLike              Kalman Filtering
 Logistic                The Logistic Distribution
-Lognormal               The Log Normal Distribution
+Lognormal               The Log-Normal Distribution
 Multinomial             The Multinomial Distribution
 NLSstAsymptotic         Fit the Asymptotic Regression Model
 NLSstClosestX           Inverse Interpolation
@@ -144,6 +144,8 @@ fligner.test            Fligner-Killeen Test of Homogeneity of
                         Variances
 formula                 Model Formulae
 formula.nls             Extract Model Formula from 'nls' Object
+free1way                Distribution-free Inference in a Stratified
+                        One-Way Layout
 friedman.test           Friedman Rank Sum Test
 ftable                  Flat Contingency Tables
 ftable.formula          Formula Notation for Flat Contingency Tables
@@ -226,7 +228,7 @@ pairwise.prop.test      Pairwise comparisons for proportions
 pairwise.t.test         Pairwise t tests
 pairwise.table          Tabulate p values for pairwise comparisons
 pairwise.wilcox.test    Pairwise Wilcoxon Rank Sum Tests
-plot.HoltWinters        Plot function for '"HoltWinters"' objects
+plot.HoltWinters        Plotting '"HoltWinters"' Objects
 plot.acf                Plot Autocovariance and Autocorrelation
                         Functions
 plot.density            Plot Method for Kernel Density Estimation
@@ -245,11 +247,14 @@ poly                    Compute Orthogonal Polynomials
 power                   Create a Power Link Object
 power.anova.test        Power Calculations for Balanced One-Way
                         Analysis of Variance Tests
+power.free1way.test     Power Calculations in Distribution-free
+                        Stratified One-Way Layouts
 power.prop.test         Power Calculations for Two-Sample Test for
                         Proportions
 power.t.test            Power calculations for one and two sample t
                         tests
 ppoints                 Ordinates for Probability Plotting
+ppplot                  Probability-probability Plots
 ppr                     Projection Pursuit Regression
 prcomp                  Principal Components Analysis
 predict                 Model Predictions
@@ -338,7 +343,7 @@ ts.plot                 Plot Multiple Time Series
 ts.union                Bind Two or More Time Series
 tsSmooth                Use Fixed-Interval Smoothing on Time Series
 tsdiag                  Diagnostic Plots for Time-Series Fits
-tsp                     Tsp Attribute of Time-Series-like Objects
+tsp                     'tsp' Attribute of Time-Series-Like Objects
 uniroot                 One Dimensional Root (Zero) Finding
 update                  Update and Re-fit a Model Call
 update.formula          Model Updating

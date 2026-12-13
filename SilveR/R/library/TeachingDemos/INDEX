@@ -4,6 +4,33 @@ HWidentify              Show label for point being Hovered over.
 Pvalue.norm.sim         Simulate P-values
 SensSpec.demo           Demonstrate Sensitivity, Specificity, PPV, and
                         NPV
+ShinyBoxplotBuild       Interactively Step Through the Construction of
+                        a Boxplot
+ShinyCLTExamp           Interactively Demonstrate the Central Limit
+                        Theorem
+ShinyConfIntExamp       Interactively Demonstrate Confidence Intervals
+ShinyCorExamp           Interactively Demonstrate Correlation with a
+                        Shiny App
+ShinyCorExamp2          Interactively Demonstrate Correlation and
+                        R-squared with a Shiny App
+ShinyHistogramBuild     Interactively Step Through the Construction of
+                        a Histogram
+ShinyHistogramExamp     Explore How Bin Width and Origin Affect a
+                        Histogram's Shape
+ShinyNormal             Interactively Explore the Normal Distribution
+ShinyPowerExamp         Interactively Demonstrate Statistical Power
+ShinyPutPoints          Interactively Build a Scatterplot and Explore
+                        Correlation and Regression
+ShinyPvalueBinomSim     Interactively Simulate P-values for a Binomial
+                        Test
+ShinyPvalueNormSim      Interactively Simulate P-values for a
+                        Normal-Based Test
+ShinySamplingDistMean   Interactively Demonstrate the Sampling
+                        Distribution of the Mean
+ShinySamplingDistProp   Interactively Demonstrate the Sampling
+                        Distribution of a Proportion
+ShinyStemBuild          Interactively Step Through the Construction of
+                        a Stem-and-Leaf Plot
 SnowsCorrectlySizedButOtherwiseUselessTestOfAnything
                         Snow's Correctly Sized But Otherwise Useless
                         Test of Anything

@@ -66,6 +66,7 @@ tidy_avg_slopes         Marginal Slopes / Effects with
                         'marginaleffects::avg_slopes()'
 tidy_broom              Tidy with 'broom::tidy()' and checks that all
                         arguments are used
+tidy_coxphms            Tidy a multi-state survival model
 tidy_disambiguate_terms
                         Disambiguate terms
 tidy_ggpredict          Marginal Predictions with

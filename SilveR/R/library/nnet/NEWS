@@ -24,3 +24,5 @@ This file documents software changes since the third edition.
   one-category responses.
 - the loglik() method for multinom() returns an "nobs" attribute. 
 - vcov() on a "multinom" object works for fits with na.action = "na.exclude".
+
+- package MASS has been moved to Suggests prior to the removal of MASS from CRAN.

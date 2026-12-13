@@ -28,8 +28,7 @@ bats                    BATS model (Exponential smoothing state space
                         model with Box-Cox transformation, ARMA errors,
                         Trend and Seasonal components)
 bizdays                 Number of trading days in each season
-bld.mbb.bootstrap       Box-Cox and Loess-based decomposition
-                        bootstrap.
+bld.mbb.bootstrap       Box-Cox and Loess-based decomposition bootstrap
 checkresiduals          Check that residuals from a time series model
                         look like white noise
 croston_model           Croston forecast model
@@ -39,7 +38,7 @@ easter                  Easter holidays in each season
 ets                     Exponential smoothing state space model
 findfrequency           Find dominant frequency of a time series
 fitted.ARFIMA           h-step in-sample forecasts for time series
-                        models.
+                        models
 forecast.HoltWinters    Forecasting using Holt-Winters objects
 forecast.StructTS       Forecasting using Structural Time Series models
 forecast.baggedModel    Forecasting using a bagged model
@@ -58,15 +57,13 @@ forecast.modelAR        Forecasting using user-defined model
 forecast.mts            Forecasting time series
 forecast.nnetar         Forecasting using neural network models
 forecast.rw_model       Naive and Random Walk Forecasts
-forecast.spline_model   Returns local linear forecasts and prediction
-                        intervals using cubic smoothing splines
-                        estimated with 'spline_model()'.
+forecast.spline_model   Cubic spline forecasts
 forecast.stl            Forecasting using stl objects
-forecast.theta_model    Theta method forecasts.
+forecast.theta_model    Theta method forecasts
 forecast.ts             Forecasting time series
 fourier                 Fourier terms for modelling seasonality
 gas                     Australian monthly gas production
-getResponse             Get response variable from time series model.
+getResponse             Get response variable from time series model
 gghistogram             Histogram with optional normal and kernel
                         density functions
 gglagplot               Time series lag ggplots

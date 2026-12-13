@@ -21,12 +21,13 @@ bibstyle                Select or Define a Bibliography Style
 buildVignette           Build One Vignette
 buildVignettes          List and Build Package Vignettes
 checkFF                 Check Foreign Function Calls
-checkMD5sums            Check and Create MD5 Checksum Files
+checkMD5sums            Check and Create 'MD5' Checksum Files
 checkPoFiles            Check Translation Files for Inconsistent Format
                         Strings
 checkRd                 Check an Rd Object
 checkRdaFiles           Report on Details of Saved Images or Re-saves
                         them
+checkSHA256sums         Check and Create 'SHA256' Checksum Files
 checkTnF                Check R Packages or Code for T/F
 checkVignettes          Check Package Vignettes
 check_package_dois      Check Package DOIs

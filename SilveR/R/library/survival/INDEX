@@ -20,7 +20,7 @@ cgd0                    Chronic Granulotomous Disease data
 cipoisson               Confidence limits for the Poisson
 clogit                  Conditional logistic regression
 cluster                 Identify clusters.
-colon                   Chemotherapy for Stage B/C colon cancer
+colon                   Chemotherapy for Stage C colon cancer
 concordance             Compute the concordance statistic for data or a
                         model
 concordancefit          Compute the concordance

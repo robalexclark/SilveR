@@ -13,10 +13,11 @@ Rconsole                R for Windows Configuration
 Rprof                   Enable Profiling of R's Execution
 Rprofmem                Enable Profiling of R's Memory Use
 Rscript                 Scripting Front-End for R
-Rtangle                 R Driver for 'Stangle'
+Rtangle                 R Driver for Stangle
 RweaveLatex             R/LaTeX Driver for Sweave
 SHLIB                   Build Shared Object/DLL for Dynamic Loading
 Sweave                  Automatic Generation of Reports
+SweaveGetSourceName     File Processed by Sweave or Stangle
 SweaveSyntConv          Convert Sweave Syntax
 URLencode               Encode or Decode (partial) URLs
 View                    Invoke a Data Viewer
@@ -32,6 +33,7 @@ aspell-utils            Spell Check Utilities
 available.packages      List Available Packages at CRAN-like
                         Repositories
 bibentry                Bibliography Entries
+bitstring               Bit-level representation of R atomic vectors
 browseEnv               Browse Objects in Environment
 browseURL               Load URL into an HTML Browser
 browseVignettes         List Vignettes in an HTML Browser
@@ -165,7 +167,8 @@ upgrade                 Upgrade
 url.show                Display a Text URL
 utils-deprecated        Deprecated Functions in Package 'utils'
 utils-package           The R Utils Package
-vignette                View, List or Get R Source of Package Vignettes
+vignette                View or List Package Vignettes or Edit their R
+                        Code Files
 warnErrList             Collect and Summarize Errors From List
 win.version             Get Windows Version
 winDialog               Dialog Boxes under Windows

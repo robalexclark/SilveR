@@ -1,6 +1,6 @@
 Package: ggplot2
 Title: Create Elegant Data Visualisations Using the Grammar of Graphics
-Version: 4.0.3
+Version: 4.0.5
 Authors@R: c(
     person("Hadley", "Wickham", , "hadley@posit.co", role = "aut",
            comment = c(ORCID = "0000-0003-4757-117X")),
@@ -113,7 +113,7 @@ Collate: 'ggproto.R' 'ggplot-global.R' 'aaa-.R'
         'utilities-patterns.R' 'utilities-resolution.R'
         'utilities-tidy-eval.R' 'zxx.R' 'zzz.R'
 NeedsCompilation: no
-Packaged: 2026-04-21 12:47:29 UTC; thomas
+Packaged: 2026-12-02 08:50:17 UTC; thomas
 Author: Hadley Wickham [aut] (ORCID: <https://orcid.org/0000-0003-4757-117X>),
   Winston Chang [aut] (ORCID: <https://orcid.org/0000-0002-1576-2126>),
   Lionel Henry [aut],
@@ -129,5 +129,5 @@ Author: Hadley Wickham [aut] (ORCID: <https://orcid.org/0000-0003-4757-117X>),
   Posit, PBC [cph, fnd] (ROR: <https://ror.org/03wc8by49>)
 Maintainer: Thomas Lin Pedersen <thomas.pedersen@posit.co>
 Repository: CRAN
-Date/Publication: 2026-04-22 09:10:03 UTC
-Built: R 4.5.3; ; 2026-07-28 15:26:20 UTC; windows
+Date/Publication: 2026-12-03 13:50:12 UTC
+Built: R 4.6.2; ; 2026-12-10 04:26:20 UTC; windows

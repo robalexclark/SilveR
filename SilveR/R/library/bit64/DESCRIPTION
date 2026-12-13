@@ -1,6 +1,6 @@
 Package: bit64
 Title: A S3 Class for Vectors of 64bit Integers
-Version: 4.8.2
+Version: 4.8.6
 Authors@R: c(
     person("Michael", "Chirico", email="michaelchirico4@gmail.com", role=c("aut", "cre")),
     person("Jens", "Oehlschlägel", role="aut"),
@@ -30,9 +30,9 @@ Suggests: patrick (>= 0.3.0), testthat (>= 3.3.0), withr
 Config/testthat/edition: 3
 Config/Needs/development: patrick, testthat
 Config/Needs/website: tidyverse/tidytemplate
-RoxygenNote: 7.3.3
+Config/roxygen2/version: 8.0.0
 NeedsCompilation: yes
-Packaged: 2026-05-19 05:37:05 UTC; chiricom
+Packaged: 2026-09-01 05:45:08 UTC; chiricom
 Author: Michael Chirico [aut, cre],
   Jens Oehlschlägel [aut],
   Leonardo Silvestri [ctb],
@@ -40,6 +40,6 @@ Author: Michael Chirico [aut, cre],
   Christian Ullerich [ctb]
 Maintainer: Michael Chirico <michaelchirico4@gmail.com>
 Repository: CRAN
-Date/Publication: 2026-05-19 09:40:02 UTC
-Built: R 4.5.3; x86_64-w64-mingw32; 2026-07-28 14:29:54 UTC; windows
+Date/Publication: 2026-09-01 09:30:09 UTC
+Built: R 4.6.2; x86_64-w64-mingw32; 2026-12-10 03:39:15 UTC; windows
 Archs: x64

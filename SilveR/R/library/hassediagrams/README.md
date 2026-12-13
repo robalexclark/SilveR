@@ -44,21 +44,7 @@ the function are the dataset consisting of the experimental factors, a
 vector that defines the randomisation objects and a matrix that defines
 the randomisation arrows.
 
-## Installation
-
-### Install from GitHub (Development Version)
-
-The development version of `hassediagrams` can be installed with:
-
-``` r
-# Install devtools (if not already installed)
-install.packages("devtools")
-
-# Install hassediagrams from GitHub
-devtools::install_github("GSK-Biostatistics/hassediagrams")
-```
-
-### Install from CRAN (when made available)
+## Installation from CRAN
 
 ``` r
 install.packages("hassediagrams")
@@ -79,23 +65,20 @@ library(hassediagrams)
 #### Generate the Hasse diagram of the layout structure
 
 ``` r
-ls_concrete <- hasselayout(datadesign=concrete, 
-                           larger.fontlabelmultiplier=1.6, 
-                           smaller.fontlabelmultiplier=1.3)
+ls_concrete <- hasselayout(design = concrete, 
+                           large_font = 1.6, 
+                           small_font = 1.3)
 ```
 
 #### Generate the Hasse diagram of the restricted layout structure
 
 ``` r
-ls_concrete$str_objects
-rand_spec <- ls_concrete$rand_template
-rand_spec[] <- ls_concrete$str_objects       
-rand_spec[length(rand_spec)] <- "AC^AG^CC^CoT^CuT --> Run"
-
-hasserls(datadesign = concrete,
-         rand.objects = rand_spec,
-         larger.fontlabelmultiplier = 1.6,
-         smaller.fontlabelmultiplier = 1.3)
+hasserls(design = concrete,
+         randomisation = c("AC^AG^CC^CoT^CuT --> Run"),
+         facs_id = rep(0, 6),
+         large_font = 1.6,
+         small_font = 1.3, 
+         partial_rls = FALSE)
 ```
 
 ## Documentation

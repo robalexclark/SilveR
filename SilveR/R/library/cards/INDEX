@@ -27,6 +27,7 @@ check_ard_structure     Check ARD Structure
 compare_ard             Compare ARDs
 default_stat_labels     Defaults for Statistical Arguments
 deprecated              Deprecated functions
+diff_ard_hierarchical   Rate Differences for Stacked Hierarchical ARDs
 eval_capture_conditions
                         Evaluate and Capture Conditions
 filter_ard_hierarchical

@@ -1,18 +1,21 @@
 Package: TeachingDemos
 Title: Demonstrations for Teaching and Learning
-Version: 2.13
-Author: Greg Snow
+Version: 2.14
+Authors@R: person(given = "Greg", family = "Snow", role = c("aut", "cre"),
+                   email = "538280@gmail.com")
 Description: Demonstration functions that can be used in a classroom to demonstrate statistical concepts, or on your own to better understand the concepts or the programming.
-Maintainer: Greg Snow <538280@gmail.com>
 License: Artistic-2.0
-Date: 2024-02-13
+Date: 2026-11-25
 Suggests: tkrplot, lattice, MASS, rgl, tcltk, tcltk2, png, ggplot2,
-        logspline, spData, sf
+        logspline, spData, sf, shiny, splines
 Enhances: manipulate, R2wd
 LazyData: true
 KeepSource: true
+URL: https://github.com/glsnow/TeachingDemos
 NeedsCompilation: no
-Packaged: 2024-02-16 21:07:53 UTC; gls33
+Packaged: 2026-11-27 19:35:11 UTC; gls33
+Author: Greg Snow [aut, cre]
+Maintainer: Greg Snow <538280@gmail.com>
 Repository: CRAN
-Date/Publication: 2024-02-16 23:10:11 UTC
-Built: R 4.3.3; ; 2024-11-24 01:30:54 UTC; windows
+Date/Publication: 2026-11-28 11:40:14 UTC
+Built: R 4.6.2; ; 2026-12-10 02:28:28 UTC; windows

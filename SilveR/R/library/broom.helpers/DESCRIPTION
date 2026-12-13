@@ -1,6 +1,6 @@
 Package: broom.helpers
 Title: Helpers for Model Coefficients Tibbles
-Version: 1.22.0
+Version: 1.23.0
 Authors@R: c(
     person("Joseph", "Larmarange", , "joseph@larmarange.net", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0001-7097-700X")),
@@ -34,15 +34,15 @@ RdMacros: lifecycle
 Encoding: UTF-8
 Language: en-US
 LazyData: true
-RoxygenNote: 7.3.3
 Config/testthat/edition: 3
+Config/roxygen2/version: 8.1.0
 NeedsCompilation: no
-Packaged: 2025-09-17 09:06:13 UTC; josep
+Packaged: 2026-08-20 07:53:16 UTC; josep
 Author: Joseph Larmarange [aut, cre] (ORCID:
     <https://orcid.org/0000-0001-7097-700X>),
   Daniel D. Sjoberg [aut] (ORCID:
     <https://orcid.org/0000-0003-0862-2018>)
 Maintainer: Joseph Larmarange <joseph@larmarange.net>
 Repository: CRAN
-Date/Publication: 2025-09-17 10:00:02 UTC
-Built: R 4.5.2; ; 2025-12-03 05:51:53 UTC; windows
+Date/Publication: 2026-08-20 14:42:17 UTC
+Built: R 4.6.2; ; 2026-12-10 05:54:19 UTC; windows

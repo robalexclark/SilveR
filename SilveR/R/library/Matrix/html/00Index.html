@@ -12,17 +12,18 @@
 <div style="text-align: center;">
 <a href="../../../doc/html/packages.html"><img class="arrow" src="../../../doc/html/left.jpg" alt="[Up]"></a>
 <a href="../../../doc/html/index.html"><img class="arrow" src="../../../doc/html/up.jpg" alt="[Top]"></a>
-</div><h2>Documentation for package &lsquo;Matrix&rsquo; version 1.7-6</h2>
+</div><h2>Documentation for package &lsquo;Matrix&rsquo; version 1.7-7</h2>
 
-<ul><li><a href="../DESCRIPTION" type="text/plain; charset=utf-8">DESCRIPTION file</a>.</li>
-<li><a href="../doc/index.html">User guides, package vignettes and other documentation.</a></li>
-<li><a href="../NEWS.Rd">Package NEWS</a>.</li>
+<ul><li><a href="../DESCRIPTION" type="text/plain; charset=utf-8">DESCRIPTION file</a></li>
+<li><a href="../doc/index.html">User guides, package vignettes and other documentation</a></li>
+<li><a href="../NEWS.Rd">Package NEWS</a></li>
 </ul>
 
 <h2>Help Pages</h2>
 
 
 <p style="text-align: center;">
+<a href="# "> </a>
 <a href="#A">A</a>
 <a href="#B">B</a>
 <a href="#C">C</a>
@@ -48,6 +49,10 @@
 <a href="#misc">misc</a>
 </p>
 
+<table style="width: 100%;">
+<tr><td style="width: 25%;"><a href="Matrix-package.html">Matrix-package</a></td>
+<td>R Package 'Matrix'</td></tr>
+</table>
 
 <h2><a id="A">-- A --</a></h2>
 
@@ -188,8 +193,8 @@
 <td>Sequence Generation of "abIndex", Abstract Index Vectors</td></tr>
 <tr><td style="width: 25%;"><a href="Matrix-class.html">c.Matrix</a></td>
 <td>Virtual Class "Matrix" of Matrices</td></tr>
-<tr><td style="width: 25%;"><a href="sparseVector-class.html">c.sparseVector</a></td>
-<td>Sparse Vector Classes</td></tr>
+<tr><td style="width: 25%;"><a href="c.Matrix.html">c.sparseVector</a></td>
+<td>Concatenate Vectors</td></tr>
 <tr><td style="width: 25%;"><a href="CAex.html">CAex</a></td>
 <td>Albers' example Matrix with "Difficult" Eigen Factorization</td></tr>
 <tr><td style="width: 25%;"><a href="cbind2-methods.html">cbind2</a></td>
@@ -359,8 +364,6 @@
 <td>Dense LU Factorizations</td></tr>
 <tr><td style="width: 25%;"><a href="denseMatrix-class.html">denseMatrix-class</a></td>
 <td>Virtual Class "denseMatrix" of All Dense Matrices</td></tr>
-<tr><td style="width: 25%;"><a href="Matrix-class.html">det</a></td>
-<td>Virtual Class "Matrix" of Matrices</td></tr>
 <tr><td style="width: 25%;"><a href="BunchKaufman-class.html">determinant-method</a></td>
 <td>Dense Bunch-Kaufman Factorizations</td></tr>
 <tr><td style="width: 25%;"><a href="CHMfactor-class.html">determinant-method</a></td>
@@ -805,8 +808,8 @@
 <td>Virtual Class "Matrix" of Matrices</td></tr>
 <tr><td style="width: 25%;"><a href="Matrix-notyet.html">Matrix-notyet</a></td>
 <td>Virtual Classes Not Yet Really Implemented and Used</td></tr>
-<tr><td style="width: 25%;"><a href="Matrix-class.html">Matrix.Version</a></td>
-<td>Virtual Class "Matrix" of Matrices</td></tr>
+<tr><td style="width: 25%;"><a href="Matrix.Version.html">Matrix.Version</a></td>
+<td>Version Information</td></tr>
 <tr><td style="width: 25%;"><a href="MatrixClass.html">MatrixClass</a></td>
 <td>The Matrix (Super-) Class of a Class</td></tr>
 <tr><td style="width: 25%;"><a href="MatrixFactorization-class.html">MatrixFactorization-class</a></td>
@@ -1177,8 +1180,6 @@
 <h2><a id="U">-- U --</a></h2>
 
 <table style="width: 100%;">
-<tr><td style="width: 25%;"><a href="asUniqueT.html">uniqTsparse</a></td>
-<td>Standardize a Sparse Matrix in Triplet Format</td></tr>
 <tr><td style="width: 25%;"><a href="Matrix-class.html">unname-method</a></td>
 <td>Virtual Class "Matrix" of Matrices</td></tr>
 <tr><td style="width: 25%;"><a href="MatrixFactorization-class.html">unname-method</a></td>
@@ -1328,19 +1329,7 @@
 <td>Sparse Vector Classes</td></tr>
 <tr><td style="width: 25%;"><a href="bdiag.html">.bdiag</a></td>
 <td>Construct a Block Diagonal Matrix</td></tr>
-<tr><td style="width: 25%;"><a href="fastMisc.html">.CR2RC</a></td>
-<td>"Low Level" Coercions and Methods</td></tr>
-<tr><td style="width: 25%;"><a href="fastMisc.html">.CR2T</a></td>
-<td>"Low Level" Coercions and Methods</td></tr>
-<tr><td style="width: 25%;"><a href="fastMisc.html">.dense2g</a></td>
-<td>"Low Level" Coercions and Methods</td></tr>
-<tr><td style="width: 25%;"><a href="fastMisc.html">.dense2kind</a></td>
-<td>"Low Level" Coercions and Methods</td></tr>
-<tr><td style="width: 25%;"><a href="fastMisc.html">.dense2m</a></td>
-<td>"Low Level" Coercions and Methods</td></tr>
 <tr><td style="width: 25%;"><a href="fastMisc.html">.dense2sparse</a></td>
-<td>"Low Level" Coercions and Methods</td></tr>
-<tr><td style="width: 25%;"><a href="fastMisc.html">.dense2v</a></td>
 <td>"Low Level" Coercions and Methods</td></tr>
 <tr><td style="width: 25%;"><a href="fastMisc.html">.diag.dsC</a></td>
 <td>"Low Level" Coercions and Methods</td></tr>
@@ -1398,30 +1387,16 @@
 <td>"Low Level" Coercions and Methods</td></tr>
 <tr><td style="width: 25%;"><a href="fastMisc.html">.sparse2dense</a></td>
 <td>"Low Level" Coercions and Methods</td></tr>
-<tr><td style="width: 25%;"><a href="fastMisc.html">.sparse2g</a></td>
-<td>"Low Level" Coercions and Methods</td></tr>
-<tr><td style="width: 25%;"><a href="fastMisc.html">.sparse2kind</a></td>
-<td>"Low Level" Coercions and Methods</td></tr>
-<tr><td style="width: 25%;"><a href="fastMisc.html">.sparse2m</a></td>
-<td>"Low Level" Coercions and Methods</td></tr>
-<tr><td style="width: 25%;"><a href="fastMisc.html">.sparse2v</a></td>
-<td>"Low Level" Coercions and Methods</td></tr>
 <tr><td style="width: 25%;"><a href="Diagonal.html">.sparseDiagonal</a></td>
 <td>Construct a Diagonal Matrix</td></tr>
 <tr><td style="width: 25%;"><a href="Diagonal.html">.symDiagonal</a></td>
 <td>Construct a Diagonal Matrix</td></tr>
-<tr><td style="width: 25%;"><a href="fastMisc.html">.T2CR</a></td>
-<td>"Low Level" Coercions and Methods</td></tr>
-<tr><td style="width: 25%;"><a href="fastMisc.html">.tCR2RC</a></td>
-<td>"Low Level" Coercions and Methods</td></tr>
 <tr><td style="width: 25%;"><a href="fastMisc.html">.tCRT</a></td>
 <td>"Low Level" Coercions and Methods</td></tr>
 <tr><td style="width: 25%;"><a href="Diagonal.html">.trDiagonal</a></td>
 <td>Construct a Diagonal Matrix</td></tr>
 <tr><td style="width: 25%;"><a href="fastMisc.html">.updateCHMfactor</a></td>
 <td>"Low Level" Coercions and Methods</td></tr>
-<tr><td style="width: 25%;"><a href="CsparseMatrix-class.html">.validateCsparse</a></td>
-<td>Class "CsparseMatrix" of Sparse Matrices in Column-compressed Form</td></tr>
 <tr><td style="width: 25%;"><a href="ddiMatrix-class.html">/-method</a></td>
 <td>Class "ddiMatrix" of Diagonal Numeric Matrices</td></tr>
 <tr><td style="width: 25%;"><a href="ldiMatrix-class.html">/-method</a></td>

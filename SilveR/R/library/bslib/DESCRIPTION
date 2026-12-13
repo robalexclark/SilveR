@@ -1,6 +1,6 @@
 Package: bslib
 Title: Custom 'Bootstrap' 'Sass' Themes for 'shiny' and 'rmarkdown'
-Version: 0.11.0
+Version: 0.12.0
 Authors@R: c(
     person("Carson", "Sievert", , "carson@posit.co", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-4958-2844")),
@@ -58,13 +58,13 @@ Collate: 'accordion.R' 'breakpoints.R' 'bs-current-theme.R'
         'card.R' 'deprecated.R' 'files.R' 'fill.R' 'imports.R'
         'input-code-editor.R' 'input-dark-mode.R' 'input-submit.R'
         'input-switch.R' 'layout.R' 'nav-items.R' 'nav-update.R'
-        'navbar_options.R' 'navs-legacy.R' 'navs.R' 'onLoad.R' 'page.R'
-        'popover.R' 'precompiled.R' 'print.R' 'shiny-devmode.R'
-        'sidebar.R' 'staticimports.R' 'toast.R' 'toolbar.R' 'tooltip.R'
-        'utils-deps.R' 'utils-shiny.R' 'utils-tags.R' 'value-box.R'
-        'version-default.R' 'versions.R'
+        'navbar_options.R' 'navs-legacy.R' 'navs.R' 'offcanvas.R'
+        'onLoad.R' 'page.R' 'popover.R' 'precompiled.R' 'print.R'
+        'shiny-devmode.R' 'sidebar.R' 'staticimports.R' 'toast.R'
+        'toolbar.R' 'tooltip.R' 'utils-deps.R' 'utils-shiny.R'
+        'utils-tags.R' 'value-box.R' 'version-default.R' 'versions.R'
 NeedsCompilation: no
-Packaged: 2026-05-15 15:16:19 UTC; cpsievert
+Packaged: 2026-08-03 22:55:38 UTC; cpsievert
 Author: Carson Sievert [aut, cre] (ORCID:
     <https://orcid.org/0000-0002-4958-2844>),
   Joe Cheng [aut],
@@ -78,5 +78,5 @@ Author: Carson Sievert [aut, cre] (ORCID:
   PayPal [ctb, cph] (Bootstrap accessibility plugin)
 Maintainer: Carson Sievert <carson@posit.co>
 Repository: CRAN
-Date/Publication: 2026-05-16 08:10:07 UTC
-Built: R 4.5.3; ; 2026-07-28 15:26:20 UTC; windows
+Date/Publication: 2026-08-04 00:40:02 UTC
+Built: R 4.6.2; ; 2026-12-10 04:26:27 UTC; windows

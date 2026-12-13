@@ -12,6 +12,7 @@ broken_packages         Find out broken packages and reinstall them
 browser_dom             Execute JavaScript on an HTML page via a
                         headless browser and dump the DOM
 browser_print           Print a web page to PDF/PNG/JPEG
+browser_session         A persistent headless browser session
 bump_version            Bump version numbers
 cache_exec              Cache the execution of an expression in memory
                         or on disk
@@ -89,6 +90,8 @@ prose_index             Find the indices of lines in Markdown that are
                         prose (not code blocks)
 protect_math            Protect math expressions in pairs of backticks
                         in Markdown
+radix_id                Mixed-radix codes and group indices for row
+                        combinations
 rand_unit               Pseudo-random numbers on [0, 1) based on a
                         linear congruential generator
 random_port             Find a random available TCP port

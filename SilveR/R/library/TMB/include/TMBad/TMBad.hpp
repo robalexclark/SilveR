@@ -14,8 +14,6 @@ struct Decomp2;
 template <class ADFun>
 struct Decomp3;
 
-namespace {
-
 template <class I>
 std::vector<I> cumsum0(const std::vector<bool> &x) {
   std::vector<I> y(x.size(), 0);
@@ -24,7 +22,6 @@ std::vector<I> cumsum0(const std::vector<bool> &x) {
   }
   return y;
 }
-}  // namespace
 
 /** \brief Interoperability with other vector classes
 
@@ -966,13 +963,14 @@ struct ADFun {
   }
   /** \brief Integrate using sequential reduction */
   ADFun marginal_sr(const std::vector<Index> &random, std::vector<sr_grid> grid,
-                    const std::vector<Index> &random2grid, bool perm = true) {
+                    const std::vector<Index> &random2grid, bool perm = true,
+                    bool debug = false) {
     ADFun ans;
     old_state os(this->glob);
     aggregate(this->glob, -1);
     global glob_split = accumulation_tree_split(this->glob);
     os.restore();
-    sequential_reduction SR(glob_split, random, grid, random2grid, perm);
+    sequential_reduction SR(glob_split, random, grid, random2grid, perm, debug);
     ans.glob = SR.marginal();
     aggregate(ans.glob, -1);
     return ans;

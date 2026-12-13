@@ -16,6 +16,8 @@ Matrix                  Construct a Classed Matrix
 Matrix-class            Virtual Class "Matrix" of Matrices
 Matrix-notyet           Virtual Classes Not Yet Really Implemented and
                         Used
+Matrix-package          R Package 'Matrix'
+Matrix.Version          Version Information
 MatrixClass             The Matrix (Super-) Class of a Class
 MatrixFactorization-class
                         Virtual Class "MatrixFactorization" of Matrix
@@ -38,6 +40,7 @@ bandSparse              Construct Sparse Banded Matrix from
 bdiag                   Construct a Block Diagonal Matrix
 boolmatmult-methods     Boolean Arithmetic Matrix Products: '%&%' and
                         Methods
+c.sparseVector          Concatenate Vectors
 cbind2-methods          'cbind()' and 'rbind()' recursively built on
                         cbind2/rbind2
 chol-methods            Compute the Cholesky Factor of a Matrix

@@ -1,7 +1,7 @@
 Package: KernSmooth
 Priority: recommended
-Version: 2.23-26
-Date: 2024-12-10
+Version: 2.23-27
+Date: 2026-08-11
 Title: Functions for Kernel Smoothing Supporting Wand & Jones (1995)
 Authors@R: c(person("Matt", "Wand", role = "aut",
 	             email = "Matt.Wand@uts.edu.au"),
@@ -20,12 +20,12 @@ Description: Functions for kernel smoothing (and density estimation)
 License: Unlimited
 ByteCompile: yes
 NeedsCompilation: yes
-Packaged: 2024-12-10 15:33:25 UTC; ripley
+Packaged: 2026-08-11 18:25:17 UTC; ripley
 Author: Matt Wand [aut],
   Cleve Moler [ctb] (LINPACK routines in src/d*),
   Brian Ripley [trl, cre, ctb] (R port and updates)
 Maintainer: Brian Ripley <Brian.Ripley@R-project.org>
 Repository: CRAN
-Date/Publication: 2025-01-01 10:25:36 UTC
-Built: R 4.5.1; x86_64-w64-mingw32; 2025-06-13 07:58:22 UTC; windows
+Date/Publication: 2026-08-12 06:40:09 UTC
+Built: R 4.6.2; x86_64-w64-mingw32; 2026-12-10 02:26:42 UTC; windows
 Archs: x64

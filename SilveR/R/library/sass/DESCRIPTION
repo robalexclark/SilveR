@@ -1,24 +1,20 @@
 Type: Package
 Package: sass
-Version: 0.4.10
 Title: Syntactically Awesome Style Sheets ('Sass')
-Description: An 'SCSS' compiler, powered by the 'LibSass' library. With this,
-    R developers can use variables, inheritance, and functions to generate
-    dynamic style sheets. The package uses the 'Sass CSS' extension language,
-    which is stable, powerful, and CSS compatible.
+Version: 0.5.0
 Authors@R: c(
-    person("Joe", "Cheng", , "joe@rstudio.com", "aut"),
-    person("Timothy", "Mastny", , "tim.mastny@gmail.com", "aut"),
-    person("Richard", "Iannone", , "rich@rstudio.com", "aut",
-       comment = c(ORCID = "0000-0003-3925-190X")),
-    person("Barret", "Schloerke", , "barret@rstudio.com", "aut",
+    person("Joe", "Cheng", , "joe@posit.co", role = "aut"),
+    person("Timothy", "Mastny", , "tim.mastny@gmail.com", role = "aut"),
+    person("Richard", "Iannone", , "rich@posit.co", role = "aut",
+           comment = c(ORCID = "0000-0003-3925-190X")),
+    person("Barret", "Schloerke", , "barret@posit.co", role = "aut",
            comment = c(ORCID = "0000-0001-9986-114X")),
-    person("Carson", "Sievert", , "carson@rstudio.com", c("aut", "cre"),
+    person("Carson", "Sievert", , "carson@posit.co", role = c("aut", "cre"),
            comment = c(ORCID = "0000-0002-4958-2844")),
-    person("Christophe", "Dervieux", , "cderv@rstudio.com", c("ctb"),
+    person("Christophe", "Dervieux", , "cderv@posit.co", role = "ctb",
            comment = c(ORCID = "0000-0003-4474-2498")),
-    person(family = "RStudio", role = c("cph", "fnd")),
-    person(family = "Sass Open Source Foundation", role = c("ctb", "cph"),
+    person(, "RStudio", role = c("cph", "fnd")),
+    person(, "Sass Open Source Foundation", role = c("ctb", "cph"),
            comment = "LibSass library"),
     person("Greter", "Marcel", role = c("ctb", "cph"),
            comment = "LibSass library"),
@@ -34,26 +30,32 @@ Authors@R: c(
            comment = "json.cpp"),
     person("Trifunovic", "Nemanja", role = c("ctb", "cph"),
            comment = "utf8.h")
-    )
+  )
+Description: An 'SCSS' compiler, powered by the 'LibSass' library. With
+    this, R developers can use variables, inheritance, and functions to
+    generate dynamic style sheets. The package uses the 'Sass CSS'
+    extension language, which is stable, powerful, and CSS compatible.
 License: MIT + file LICENSE
 URL: https://rstudio.github.io/sass/, https://github.com/rstudio/sass
 BugReports: https://github.com/rstudio/sass/issues
-Encoding: UTF-8
-RoxygenNote: 7.3.2
-SystemRequirements: GNU make
-Imports: fs (>= 1.2.4), rlang (>= 0.4.10), htmltools (>= 0.5.1), R6,
-        rappdirs
-Suggests: testthat, knitr, rmarkdown, withr, shiny, curl
+Imports: fs (>= 1.2.4), htmltools (>= 0.5.1), R6, rappdirs, rlang (>=
+        0.4.10)
+Suggests: curl, knitr, rmarkdown, shiny, testthat, withr
 VignetteBuilder: knitr
+Config/roxygen2/version: 8.1.1
 Config/testthat/edition: 3
+Encoding: UTF-8
+SystemRequirements: GNU make
 NeedsCompilation: yes
-Packaged: 2025-04-11 18:34:19 UTC; cpsievert
+Packaged: 2026-11-18 22:44:24 UTC; cpsievert
 Author: Joe Cheng [aut],
   Timothy Mastny [aut],
-  Richard Iannone [aut] (<https://orcid.org/0000-0003-3925-190X>),
-  Barret Schloerke [aut] (<https://orcid.org/0000-0001-9986-114X>),
-  Carson Sievert [aut, cre] (<https://orcid.org/0000-0002-4958-2844>),
-  Christophe Dervieux [ctb] (<https://orcid.org/0000-0003-4474-2498>),
+  Richard Iannone [aut] (ORCID: <https://orcid.org/0000-0003-3925-190X>),
+  Barret Schloerke [aut] (ORCID: <https://orcid.org/0000-0001-9986-114X>),
+  Carson Sievert [aut, cre] (ORCID:
+    <https://orcid.org/0000-0002-4958-2844>),
+  Christophe Dervieux [ctb] (ORCID:
+    <https://orcid.org/0000-0003-4474-2498>),
   RStudio [cph, fnd],
   Sass Open Source Foundation [ctb, cph] (LibSass library),
   Greter Marcel [ctb, cph] (LibSass library),
@@ -63,8 +65,8 @@ Author: Joe Cheng [aut],
   Chris Eppstein [ctb, cph] (LibSass library),
   Adams Joseph [ctb, cph] (json.cpp),
   Trifunovic Nemanja [ctb, cph] (utf8.h)
-Maintainer: Carson Sievert <carson@rstudio.com>
+Maintainer: Carson Sievert <carson@posit.co>
 Repository: CRAN
-Date/Publication: 2025-04-11 19:50:02 UTC
-Built: R 4.5.1; x86_64-w64-mingw32; 2025-08-04 01:20:20 UTC; windows
+Date/Publication: 2026-11-20 08:50:18 UTC
+Built: R 4.6.2; x86_64-w64-mingw32; 2026-12-10 04:06:53 UTC; windows
 Archs: x64

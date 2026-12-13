@@ -1,3 +1,4 @@
+EigenNbThreads          Throttle (or Reset) (Rcpp)Eigen Core Usage
 RcppEigen-package       Rcpp/Eigen bridge
 RcppEigen.package.skeleton
                         Create a skeleton for a new package that

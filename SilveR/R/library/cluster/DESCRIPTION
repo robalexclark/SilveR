@@ -62,5 +62,5 @@ Author: Martin Maechler [aut, cre] (ORCID:
   Keefe Murphy [ctb] (volume.ellipsoid({d >= 3}))
 Repository: CRAN
 Date/Publication: 2026-07-30 15:30:09 UTC
-Built: R 4.5.3; x86_64-w64-mingw32; 2026-07-31 10:48:17 UTC; windows
+Built: R 4.6.2; x86_64-w64-mingw32; 2026-12-10 02:27:00 UTC; windows
 Archs: x64

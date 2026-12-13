@@ -35,5 +35,5 @@ Author: Brian Ripley [aut, cre, cph],
 Maintainer: Brian Ripley <Brian.Ripley@R-project.org>
 Repository: CRAN
 Date/Publication: 2026-07-15 10:58:26 UTC
-Built: R 4.5.3; x86_64-w64-mingw32; 2026-07-28 13:37:14 UTC; windows
+Built: R 4.6.2; x86_64-w64-mingw32; 2026-12-10 02:26:43 UTC; windows
 Archs: x64

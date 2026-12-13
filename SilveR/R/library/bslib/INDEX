@@ -33,13 +33,17 @@ nav-items               Navigation items
 nav_select              Dynamically update nav containers
 navbar_options          Create a set of navbar options
 navset                  Navigation containers
+offcanvas               Offcanvas panels
 page                    Modern Bootstrap page layouts
 page_fillable           A screen-filling page layout
 page_navbar             Multi-page app with a top navigation bar
 page_sidebar            A sidebar page (i.e., dashboard)
 popover                 Add a popover to a UI element
 run_with_themer         Theme customization UI
+show_offcanvas          Show, hide, or toggle an offcanvas from the
+                        server
 show_toast              Show or hide a toast notification
+showcase_left_center    Custom layouts to use in other functions
 sidebar                 Sidebar layouts
 theme_bootswatch        Obtain a theme's Bootswatch theme name
 theme_version           Obtain a theme's Bootstrap version

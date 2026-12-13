@@ -1,20 +1,24 @@
 Package: Formula
-Version: 1.2-5
-Date: 2023-02-23
+Version: 1.2-6
+Date: 2026-08-01
 Title: Extended Model Formulas
 Description: Infrastructure for extended formulas with multiple parts on the
              right-hand side and/or multiple responses on the left-hand side
 	     (see <doi:10.18637/jss.v034.i01>).
-Authors@R: c(person(given = "Achim", family = "Zeileis", role = c("aut", "cre"), email = "Achim.Zeileis@R-project.org",
-             comment = c(ORCID = "0000-0003-0918-3766")),
-             person(given = "Yves", family = "Croissant", role = "aut", email = "Yves.Croissant@univ-reunion.fr"))
+Authors@R: c(person(given = "Achim", family = "Zeileis", role = c("aut", "cre"), email = "Achim.Zeileis@R-project.org", comment = c(ORCID = "0000-0003-0918-3766")),
+             person(given = "Yves", family = "Croissant", role = "aut", email = "Yves.Croissant@univ-reunion.fr", comment = c(ORCID = "0000-0002-4857-7736")))
 Depends: R (>= 2.0.0), stats
+Suggests: knitr, rmarkdown
 License: GPL-2 | GPL-3
+VignetteBuilder: knitr
+URL: https://zeileis.codeberg.page/Formula/
+BugReports: https://codeberg.org/zeileis/Formula/issues
 NeedsCompilation: no
-Packaged: 2023-02-23 22:47:03 UTC; zeileis
-Author: Achim Zeileis [aut, cre] (<https://orcid.org/0000-0003-0918-3766>),
-  Yves Croissant [aut]
+Packaged: 2026-08-01 00:31:51 UTC; zeileis
+Author: Achim Zeileis [aut, cre] (ORCID:
+    <https://orcid.org/0000-0003-0918-3766>),
+  Yves Croissant [aut] (ORCID: <https://orcid.org/0000-0002-4857-7736>)
 Maintainer: Achim Zeileis <Achim.Zeileis@R-project.org>
 Repository: CRAN
-Date/Publication: 2023-02-24 08:52:30 UTC
-Built: R 4.5.0; ; 2025-04-08 00:42:55 UTC; windows
+Date/Publication: 2026-08-03 05:10:28 UTC
+Built: R 4.6.2; ; 2026-12-10 02:26:39 UTC; windows

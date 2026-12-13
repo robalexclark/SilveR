@@ -1,21 +1,21 @@
 <!DOCTYPE html>
 <html>
 <head><title>R: The R Stats Package</title>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-<link rel="stylesheet" type="text/css" href="R.css" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" type="text/css" href="R.css">
 </head><body><div class="container">
 <h1> The R Stats Package
-<img class="toplogo" src="../../../doc/html/Rlogo.svg" alt="[R logo]" />
+<img class="toplogo" src="../../../doc/html/Rlogo.svg" alt="[R logo]">
 </h1>
-<hr/>
+<hr>
 <div style="text-align: center;">
-<a href="../../../doc/html/packages.html"><img class="arrow" src="../../../doc/html/left.jpg" alt="[Up]" /></a>
-<a href="../../../doc/html/index.html"><img class="arrow" src="../../../doc/html/up.jpg" alt="[Top]" /></a>
-</div><h2>Documentation for package &lsquo;stats&rsquo; version 4.5.1</h2>
+<a href="../../../doc/html/packages.html"><img class="arrow" src="../../../doc/html/left.jpg" alt="[Up]"></a>
+<a href="../../../doc/html/index.html"><img class="arrow" src="../../../doc/html/up.jpg" alt="[Top]"></a>
+</div><h2>Documentation for package &lsquo;stats&rsquo; version 4.6.2</h2>
 
-<ul><li><a href="../DESCRIPTION" type="text/plain; charset=utf-8">DESCRIPTION file</a>.</li>
-<li><a href="../doc/index.html">User guides, package vignettes and other documentation.</a></li>
+<ul><li><a href="../DESCRIPTION" type="text/plain; charset=utf-8">DESCRIPTION file</a></li>
+<li><a href="../doc/index.html">User guides, package vignettes and other documentation</a></li>
 <li><a href="../demo">Code demos</a>.  Use <a href="../../utils/help/demo">demo()</a> to run them.</li>
 </ul>
 
@@ -128,6 +128,8 @@
 <td>Distance Matrix Computation</td></tr>
 <tr><td style="width: 25%;"><a href="stepfun.html">as.stepfun</a></td>
 <td>Step Functions - Creation and Class</td></tr>
+<tr><td style="width: 25%;"><a href="ftable.html">as.table.ftable</a></td>
+<td>Flat Contingency Tables</td></tr>
 <tr><td style="width: 25%;"><a href="ts.html">as.ts</a></td>
 <td>Time-Series Objects</td></tr>
 <tr><td style="width: 25%;"><a href="asOneSidedFormula.html">asOneSidedFormula</a></td>
@@ -198,12 +200,18 @@
 <td>Extract Model Coefficients</td></tr>
 <tr><td style="width: 25%;"><a href="coef.html">coef.default</a></td>
 <td>Extract Model Coefficients</td></tr>
+<tr><td style="width: 25%;"><a href="free1way.html">coef.free1way</a></td>
+<td>Distribution-free Inference in a Stratified One-Way Layout</td></tr>
 <tr><td style="width: 25%;"><a href="coef.html">coefficients</a></td>
 <td>Extract Model Coefficients</td></tr>
 <tr><td style="width: 25%;"><a href="complete.cases.html">complete.cases</a></td>
 <td>Find Complete Cases</td></tr>
 <tr><td style="width: 25%;"><a href="confint.html">confint</a></td>
 <td>Confidence Intervals for Model Parameters</td></tr>
+<tr><td style="width: 25%;"><a href="free1way.html">confint.free1way</a></td>
+<td>Distribution-free Inference in a Stratified One-Way Layout</td></tr>
+<tr><td style="width: 25%;"><a href="free1way.html">confint.MPLfree1way</a></td>
+<td>Distribution-free Inference in a Stratified One-Way Layout</td></tr>
 <tr><td style="width: 25%;"><a href="constrOptim.html">constrOptim</a></td>
 <td>Linearly Constrained Optimization</td></tr>
 <tr><td style="width: 25%;"><a href="contrast.html">contr.helmert</a></td>
@@ -308,13 +316,13 @@
 <tr><td style="width: 25%;"><a href="dist.html">dist</a></td>
 <td>Distance Matrix Computation</td></tr>
 <tr><td style="width: 25%;"><a href="Distributions.html">distribution</a></td>
-<td>Distributions in the stats package</td></tr>
+<td>Distributions in the 'stats' Package</td></tr>
 <tr><td style="width: 25%;"><a href="Distributions.html">Distributions</a></td>
-<td>Distributions in the stats package</td></tr>
+<td>Distributions in the 'stats' Package</td></tr>
 <tr><td style="width: 25%;"><a href="Distributions.html">distributions</a></td>
-<td>Distributions in the stats package</td></tr>
+<td>Distributions in the 'stats' Package</td></tr>
 <tr><td style="width: 25%;"><a href="Lognormal.html">dlnorm</a></td>
-<td>The Log Normal Distribution</td></tr>
+<td>The Log-Normal Distribution</td></tr>
 <tr><td style="width: 25%;"><a href="Logistic.html">dlogis</a></td>
 <td>The Logistic Distribution</td></tr>
 <tr><td style="width: 25%;"><a href="Multinom.html">dmultinom</a></td>
@@ -411,6 +419,8 @@
 <td>Accessing Linear Model Fits</td></tr>
 <tr><td style="width: 25%;"><a href="formula.nls.html">formula.nls</a></td>
 <td>Extract Model Formula from 'nls' Object</td></tr>
+<tr><td style="width: 25%;"><a href="free1way.html">free1way</a></td>
+<td>Distribution-free Inference in a Stratified One-Way Layout</td></tr>
 <tr><td style="width: 25%;"><a href="time.html">frequency</a></td>
 <td>Sampling Times of Time Series</td></tr>
 <tr><td style="width: 25%;"><a href="friedman.test.html">friedman.test</a></td>
@@ -448,7 +458,7 @@
 
 <table style="width: 100%;">
 <tr><td style="width: 25%;"><a href="tsp.html">hasTsp</a></td>
-<td>Tsp Attribute of Time-Series-like Objects</td></tr>
+<td>'tsp' Attribute of Time-Series-Like Objects</td></tr>
 <tr><td style="width: 25%;"><a href="influence.measures.html">hat</a></td>
 <td>Regression Deletion Diagnostics</td></tr>
 <tr><td style="width: 25%;"><a href="influence.measures.html">hatvalues</a></td>
@@ -570,10 +580,12 @@
 <td>The Logistic Distribution</td></tr>
 <tr><td style="width: 25%;"><a href="logLik.html">logLik</a></td>
 <td>Extract Log-Likelihood</td></tr>
+<tr><td style="width: 25%;"><a href="free1way.html">logLik.free1way</a></td>
+<td>Distribution-free Inference in a Stratified One-Way Layout</td></tr>
 <tr><td style="width: 25%;"><a href="loglin.html">loglin</a></td>
 <td>Fitting Log-Linear Models</td></tr>
 <tr><td style="width: 25%;"><a href="Lognormal.html">Lognormal</a></td>
-<td>The Log Normal Distribution</td></tr>
+<td>The Log-Normal Distribution</td></tr>
 <tr><td style="width: 25%;"><a href="lowess.html">lowess</a></td>
 <td>Scatter Plot Smoothing</td></tr>
 <tr><td style="width: 25%;"><a href="ls.diag.html">ls.diag</a></td>
@@ -753,7 +765,7 @@
 <tr><td style="width: 25%;"><a href="Hypergeometric.html">phyper</a></td>
 <td>The Hypergeometric Distribution</td></tr>
 <tr><td style="width: 25%;"><a href="Lognormal.html">plnorm</a></td>
-<td>The Log Normal Distribution</td></tr>
+<td>The Log-Normal Distribution</td></tr>
 <tr><td style="width: 25%;"><a href="Logistic.html">plogis</a></td>
 <td>The Logistic Distribution</td></tr>
 <tr><td style="width: 25%;"><a href="plot.acf.html">plot.acf</a></td>
@@ -769,7 +781,7 @@
 <tr><td style="width: 25%;"><a href="hclust.html">plot.hclust</a></td>
 <td>Hierarchical Clustering</td></tr>
 <tr><td style="width: 25%;"><a href="plot.HoltWinters.html">plot.HoltWinters</a></td>
-<td>Plot function for '"HoltWinters"' objects</td></tr>
+<td>Plotting '"HoltWinters"' Objects</td></tr>
 <tr><td style="width: 25%;"><a href="plot.isoreg.html">plot.isoreg</a></td>
 <td>Plot Method for 'isoreg' Objects</td></tr>
 <tr><td style="width: 25%;"><a href="plot.lm.html">plot.lm</a></td>
@@ -814,6 +826,8 @@
 <td>Create a Power Link Object</td></tr>
 <tr><td style="width: 25%;"><a href="power.anova.test.html">power.anova.test</a></td>
 <td>Power Calculations for Balanced One-Way Analysis of Variance Tests</td></tr>
+<tr><td style="width: 25%;"><a href="power.free1way.test.html">power.free1way.test</a></td>
+<td>Power Calculations in Distribution-free Stratified One-Way Layouts</td></tr>
 <tr><td style="width: 25%;"><a href="power.prop.test.html">power.prop.test</a></td>
 <td>Power Calculations for Two-Sample Test for Proportions</td></tr>
 <tr><td style="width: 25%;"><a href="power.t.test.html">power.t.test</a></td>
@@ -824,6 +838,8 @@
 <td>Ordinates for Probability Plotting</td></tr>
 <tr><td style="width: 25%;"><a href="Poisson.html">ppois</a></td>
 <td>The Poisson Distribution</td></tr>
+<tr><td style="width: 25%;"><a href="ppplot.html">ppplot</a></td>
+<td>Probability-probability Plots</td></tr>
 <tr><td style="width: 25%;"><a href="ppr.html">ppr</a></td>
 <td>Projection Pursuit Regression</td></tr>
 <tr><td style="width: 25%;"><a href="prcomp.html">prcomp</a></td>
@@ -874,6 +890,8 @@
 <td>Empirical Cumulative Distribution Function</td></tr>
 <tr><td style="width: 25%;"><a href="formula.html">print.formula</a></td>
 <td>Model Formulae</td></tr>
+<tr><td style="width: 25%;"><a href="free1way.html">print.free1way</a></td>
+<td>Distribution-free Inference in a Stratified One-Way Layout</td></tr>
 <tr><td style="width: 25%;"><a href="read.ftable.html">print.ftable</a></td>
 <td>Manipulate Flat Contingency Tables</td></tr>
 <tr><td style="width: 25%;"><a href="hclust.html">print.hclust</a></td>
@@ -974,7 +992,7 @@
 <tr><td style="width: 25%;"><a href="Hypergeometric.html">qhyper</a></td>
 <td>The Hypergeometric Distribution</td></tr>
 <tr><td style="width: 25%;"><a href="Lognormal.html">qlnorm</a></td>
-<td>The Log Normal Distribution</td></tr>
+<td>The Log-Normal Distribution</td></tr>
 <tr><td style="width: 25%;"><a href="Logistic.html">qlogis</a></td>
 <td>The Logistic Distribution</td></tr>
 <tr><td style="width: 25%;"><a href="NegBinomial.html">qnbinom</a></td>
@@ -1068,6 +1086,8 @@
 <td>The Exponential Distribution</td></tr>
 <tr><td style="width: 25%;"><a href="Fdist.html">rf</a></td>
 <td>The F Distribution</td></tr>
+<tr><td style="width: 25%;"><a href="power.free1way.test.html">rfree1way</a></td>
+<td>Power Calculations in Distribution-free Stratified One-Way Layouts</td></tr>
 <tr><td style="width: 25%;"><a href="GammaDist.html">rgamma</a></td>
 <td>The Gamma Distribution</td></tr>
 <tr><td style="width: 25%;"><a href="Geometric.html">rgeom</a></td>
@@ -1075,7 +1095,7 @@
 <tr><td style="width: 25%;"><a href="Hypergeometric.html">rhyper</a></td>
 <td>The Hypergeometric Distribution</td></tr>
 <tr><td style="width: 25%;"><a href="Lognormal.html">rlnorm</a></td>
-<td>The Log Normal Distribution</td></tr>
+<td>The Log-Normal Distribution</td></tr>
 <tr><td style="width: 25%;"><a href="Logistic.html">rlogis</a></td>
 <td>The Logistic Distribution</td></tr>
 <tr><td style="width: 25%;"><a href="Multinom.html">rmultinom</a></td>
@@ -1205,12 +1225,16 @@
 <td>Summarize an Analysis of Variance Model</td></tr>
 <tr><td style="width: 25%;"><a href="ecdf.html">summary.ecdf</a></td>
 <td>Empirical Cumulative Distribution Function</td></tr>
+<tr><td style="width: 25%;"><a href="free1way.html">summary.free1way</a></td>
+<td>Distribution-free Inference in a Stratified One-Way Layout</td></tr>
 <tr><td style="width: 25%;"><a href="summary.glm.html">summary.glm</a></td>
 <td>Summarizing Generalized Linear Model Fits</td></tr>
 <tr><td style="width: 25%;"><a href="summary.lm.html">summary.lm</a></td>
 <td>Summarizing Linear Model Fits</td></tr>
 <tr><td style="width: 25%;"><a href="summary.manova.html">summary.manova</a></td>
 <td>Summary Method for Multivariate Analysis of Variance</td></tr>
+<tr><td style="width: 25%;"><a href="free1way.html">summary.MPLfree1way</a></td>
+<td>Distribution-free Inference in a Stratified One-Way Layout</td></tr>
 <tr><td style="width: 25%;"><a href="summary.nls.html">summary.nls</a></td>
 <td>Summarizing Non-Linear Least-Squares Model Fits</td></tr>
 <tr><td style="width: 25%;"><a href="prcomp.html">summary.prcomp</a></td>
@@ -1265,7 +1289,7 @@
 <tr><td style="width: 25%;"><a href="tsdiag.html">tsdiag</a></td>
 <td>Diagnostic Plots for Time-Series Fits</td></tr>
 <tr><td style="width: 25%;"><a href="tsp.html">tsp</a></td>
-<td>Tsp Attribute of Time-Series-like Objects</td></tr>
+<td>'tsp' Attribute of Time-Series-Like Objects</td></tr>
 <tr><td style="width: 25%;"><a href="tsSmooth.html">tsSmooth</a></td>
 <td>Use Fixed-Interval Smoothing on Time Series</td></tr>
 <tr><td style="width: 25%;"><a href="Tukey.html">Tukey</a></td>
@@ -1302,6 +1326,8 @@
 <td>Rotation Methods for Factor Analysis</td></tr>
 <tr><td style="width: 25%;"><a href="vcov.html">vcov</a></td>
 <td>Calculate Variance-Covariance Matrix for a Fitted Model Object</td></tr>
+<tr><td style="width: 25%;"><a href="free1way.html">vcov.free1way</a></td>
+<td>Distribution-free Inference in a Stratified One-Way Layout</td></tr>
 <tr><td style="width: 25%;"><a href="vcov.html">vcov.lme</a></td>
 <td>Calculate Variance-Covariance Matrix for a Fitted Model Object</td></tr>
 <tr><td style="width: 25%;"><a href="vcov.html">vcov.summary.lm</a></td>

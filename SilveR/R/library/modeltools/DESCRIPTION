@@ -1,7 +1,6 @@
 Package: modeltools
 Title: Tools and Classes for Statistical Models
-Date: 2025-05-02
-Version: 0.2-24
+Version: 0.2-25
 Authors@R: c(person(given = "Torsten",
                         family = "Hothorn",
                         role = c("aut", "cre"),
@@ -26,12 +25,14 @@ Imports: methods
 LazyLoad: yes
 License: GPL-2
 NeedsCompilation: no
-Packaged: 2025-05-02 09:58:16 UTC; hothorn
+URL: https://codeberg.org/thothorn/modeltools
+BugReports: https://codeberg.org/thothorn/modeltools/issues
+Packaged: 2026-09-29 12:09:44 UTC; hothorn
 Author: Torsten Hothorn [aut, cre] (ORCID:
     <https://orcid.org/0000-0001-8301-0471>),
   Friedrich Leisch [aut] (ORCID: <https://orcid.org/0000-0001-7278-1983>),
   Achim Zeileis [aut] (ORCID: <https://orcid.org/0000-0003-0918-3766>)
 Maintainer: Torsten Hothorn <Torsten.Hothorn@R-project.org>
 Repository: CRAN
-Date/Publication: 2025-05-02 14:30:07 UTC
-Built: R 4.5.0; ; 2025-05-02 23:50:36 UTC; windows
+Date/Publication: 2026-09-30 20:00:08 UTC
+Built: R 4.5.3; ; 2026-10-02 18:07:40 UTC; windows

@@ -31,7 +31,10 @@ bootcov                 Bootstrap Covariance and Distribution for
 bplot                   3-D Plots Showing Effects of Two Continuous
                         Predictors in a Regression Model Fit
 calibrate               Resampling Model Calibration
+cluster                 cluster
 contrast.rms            General Contrasts of Regression Coefficients
+corFloorExp             Floor-plus-exponential-decay correlation
+                        structure for 'nlme'
 cph                     Cox Proportional Hazards Model and Extensions
 cr.setup                Continuation Ratio Ordinal Logistic Setup
 datadist                Distribution Summaries for Predictor Variables
@@ -58,6 +61,7 @@ lrm                     Logistic Regression Model
 lrm.fit                 lrm.fit
 matinv                  Total and Partial Matrix Inversion using
                         Gauss-Jordan Sweep Operator
+mix_re                  mix_re
 nomogram                Draw a Nomogram Representing a Regression Fit
 npsurv                  Nonparametric Survival Estimates for Censored
                         Data
@@ -68,6 +72,8 @@ ordParallel             Check Parallelism Assumption of Ordinal
                         Semiparametric Models
 orm                     Ordinal Regression Model
 orm.fit                 Ordinal Regression Model Fitter
+ormIdx                  Precompute Intercept Subscripts for Ordinal
+                        Regression Likelihoods
 pentrace                Trace AIC and BIC vs. Penalty
 plot.Predict            Plot Effects of Variables Estimated by a
                         Regression Model Fit

@@ -1,8 +1,7 @@
-// -*- mode: C++; c-indent-level: 4; c-basic-offset: 4; tab-width: 4 -*-
-//
+
 // RcppEigenWrap.h: Rcpp wrap methods for Eigen matrices, vectors and arrays
 //
-// Copyright (C) 2011 - 2022   Douglas Bates, Dirk Eddelbuettel and Romain Francois
+// Copyright (C) 2011 - 2025   Douglas Bates, Dirk Eddelbuettel and Romain Francois
 //
 // This file is part of RcppEigen.
 //
@@ -39,7 +38,7 @@ namespace Rcpp{
             bool needs_dim = T::ColsAtCompileTime != 1;
             R_xlen_t m = obj.rows(), n = obj.cols();
             if (needs_dim && (m > INT_MAX || n > INT_MAX)) {
-                Rcpp::stop("array dimensions cannot exceed INT_MAX");
+                Rcpp::stop("array dimensions cannot exceed INT_MAX");   // #nocov
             }
             R_xlen_t size = m * n;
             typename Eigen::internal::conditional<
@@ -50,13 +49,13 @@ namespace Rcpp{
                 const T&>::type objCopy(obj);
             SEXP ans = PROTECT(::Rcpp::wrap(objCopy.data(),
                                             objCopy.data() + size));
-            if (needs_dim) {
+            if (needs_dim) {    		// #nocov start
                 SEXP dd = PROTECT(::Rf_allocVector(INTSXP, 2));
                 int *d = INTEGER(dd);
                 d[0] = m;
                 d[1] = n;
                 ::Rf_setAttrib(ans, R_DimSymbol, dd);
-                UNPROTECT(1);
+                UNPROTECT(1);			// #nocov end
             }
             UNPROTECT(1);
             return ans;
@@ -311,24 +310,24 @@ namespace Rcpp{
             IntegerVector d_dims, d_i, d_p;
             Vector<RTYPE> xx ;
         };
-        // Deprecated
-        template<typename T>
-        class Exporter<Eigen::MappedSparseMatrix<T> > {
-        public:
-            const static int RTYPE = ::Rcpp::traits::r_sexptype_traits<T>::rtype ;
-            Exporter(SEXP x) : d_x(x), d_dims(d_x.slot("Dim")), d_i(d_x.slot("i")), d_p(d_x.slot("p")), xx( d_x.slot("x") ) {
-                if (!d_x.is("dgCMatrix"))
-                    throw std::invalid_argument("Need S4 class dgCMatrix for a mapped sparse matrix");
-            }
-            Eigen::MappedSparseMatrix<T> get() {
-                return Eigen::MappedSparseMatrix<T>(d_dims[0], d_dims[1], d_p[d_dims[1]],
-                                                    d_p.begin(), d_i.begin(), xx.begin() );
-            }
-        protected:
-            S4            d_x;
-            IntegerVector d_dims, d_i, d_p;
-            Vector<RTYPE> xx ;
-        };
+        // // Deprecated
+        // template<typename T>
+        // class Exporter<Eigen::MappedSparseMatrix<T> > {
+        // public:
+        //     const static int RTYPE = ::Rcpp::traits::r_sexptype_traits<T>::rtype ;
+        //     Exporter(SEXP x) : d_x(x), d_dims(d_x.slot("Dim")), d_i(d_x.slot("i")), d_p(d_x.slot("p")), xx( d_x.slot("x") ) {
+        //         if (!d_x.is("dgCMatrix"))
+        //             throw std::invalid_argument("Need S4 class dgCMatrix for a mapped sparse matrix");
+        //     }
+        //     Eigen::MappedSparseMatrix<T> get() {
+        //         return Eigen::MappedSparseMatrix<T>(d_dims[0], d_dims[1], d_p[d_dims[1]],
+        //                                             d_p.begin(), d_i.begin(), xx.begin() );
+        //     }
+        // protected:
+        //     S4            d_x;
+        //     IntegerVector d_dims, d_i, d_p;
+        //     Vector<RTYPE> xx ;
+        // };
 
         // Starting from Eigen 3.3 MappedSparseMatrix was deprecated.
         // The new type is Map<SparseMatrix>.
@@ -349,24 +348,24 @@ namespace Rcpp{
             IntegerVector d_dims, d_j, d_p;
             Vector<RTYPE> xx ;
         };
-        // Deprecated
-        template<typename T>
-        class Exporter<Eigen::MappedSparseMatrix<T, Eigen::RowMajor> > {
-        public:
-            const static int RTYPE = ::Rcpp::traits::r_sexptype_traits<T>::rtype ;
-            Exporter(SEXP x) : d_x(x), d_dims(d_x.slot("Dim")), d_j(d_x.slot("j")), d_p(d_x.slot("p")), xx( d_x.slot("x") ) {
-                if (!d_x.is("dgRMatrix"))
-                    throw std::invalid_argument("Need S4 class dgRMatrix for a mapped sparse matrix");
-            }
-            Eigen::MappedSparseMatrix<T, Eigen::RowMajor> get() {
-                return Eigen::MappedSparseMatrix<T, Eigen::RowMajor>(d_dims[0], d_dims[1], d_p[d_dims[1]],
-                                                                     d_p.begin(), d_j.begin(), xx.begin() );
-            }
-        protected:
-            S4            d_x;
-            IntegerVector d_dims, d_j, d_p;
-            Vector<RTYPE> xx ;
-        };
+        // // Deprecated
+        // template<typename T>
+        // class Exporter<Eigen::MappedSparseMatrix<T, Eigen::RowMajor> > {
+        // public:
+        //     const static int RTYPE = ::Rcpp::traits::r_sexptype_traits<T>::rtype ;
+        //     Exporter(SEXP x) : d_x(x), d_dims(d_x.slot("Dim")), d_j(d_x.slot("j")), d_p(d_x.slot("p")), xx( d_x.slot("x") ) {
+        //         if (!d_x.is("dgRMatrix"))
+        //             throw std::invalid_argument("Need S4 class dgRMatrix for a mapped sparse matrix");
+        //     }
+        //     Eigen::MappedSparseMatrix<T, Eigen::RowMajor> get() {
+        //         return Eigen::MappedSparseMatrix<T, Eigen::RowMajor>(d_dims[0], d_dims[1], d_p[d_dims[1]],
+        //                                                              d_p.begin(), d_j.begin(), xx.begin() );
+        //     }
+        // protected:
+        //     S4            d_x;
+        //     IntegerVector d_dims, d_j, d_p;
+        //     Vector<RTYPE> xx ;
+        // };
 
         template<typename T>
         class Exporter<Eigen::SparseMatrix<T> > {

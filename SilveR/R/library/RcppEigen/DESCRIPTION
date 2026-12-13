@@ -2,8 +2,8 @@ Package: RcppEigen
 Type: Package
 Title: 'Rcpp' Integration for the 'Eigen' Templated Linear Algebra
         Library
-Version: 0.3.4.0.2
-Date: 2024-08-23
+Version: 0.5.0.1-1
+Date: 2026-11-23
 Authors@R: c(person("Doug", "Bates", role = "aut",
                     comment = c(ORCID = "0000-0001-8316-9503")),
              person("Dirk", "Eddelbuettel", role = c("aut", "cre"), email = "edd@debian.org",
@@ -37,16 +37,19 @@ Suggests: Matrix, inline, tinytest, pkgKitten, microbenchmark
 URL: https://github.com/RcppCore/RcppEigen,
         https://dirk.eddelbuettel.com/code/rcpp.eigen.html
 BugReports: https://github.com/RcppCore/RcppEigen/issues
+RoxygenNote: 6.0.1
+VignetteBuilder: Rcpp
 NeedsCompilation: yes
-Packaged: 2024-08-23 18:11:22 UTC; edd
-Author: Doug Bates [aut] (<https://orcid.org/0000-0001-8316-9503>),
-  Dirk Eddelbuettel [aut, cre] (<https://orcid.org/0000-0001-6419-907X>),
-  Romain Francois [aut] (<https://orcid.org/0000-0002-2444-4226>),
-  Yixuan Qiu [aut] (<https://orcid.org/0000-0003-0109-6692>),
+Packaged: 2026-11-24 01:39:34 UTC; edd
+Author: Doug Bates [aut] (ORCID: <https://orcid.org/0000-0001-8316-9503>),
+  Dirk Eddelbuettel [aut, cre] (ORCID:
+    <https://orcid.org/0000-0001-6419-907X>),
+  Romain Francois [aut] (ORCID: <https://orcid.org/0000-0002-2444-4226>),
+  Yixuan Qiu [aut] (ORCID: <https://orcid.org/0000-0003-0109-6692>),
   Authors of Eigen [cph] (Authorship and copyright in included Eigen
     library as detailed in inst/COPYRIGHTS)
 Maintainer: Dirk Eddelbuettel <edd@debian.org>
 Repository: CRAN
-Date/Publication: 2024-08-24 06:30:02 UTC
-Built: R 4.5.1; x86_64-w64-mingw32; 2025-08-04 01:05:29 UTC; windows
+Date/Publication: 2026-12-03 20:20:02 UTC
+Built: R 4.6.2; x86_64-w64-mingw32; 2026-12-10 03:39:18 UTC; windows
 Archs: x64

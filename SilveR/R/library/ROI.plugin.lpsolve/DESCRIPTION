@@ -1,19 +1,19 @@
 Package: ROI.plugin.lpsolve
-Version: 1.0-2
+Version: 1.0-3
 Title: 'lp_solve' Plugin for the 'R' Optimization Infrastructure
 Authors@R: person("Florian", "Schwendinger", role = c("aut", "cre"), email = "FlorianSchwendinger@gmx.at")
 Description: Enhances the 'R' Optimization Infrastructure ('ROI') package
              with the 'lp_solve' solver.
-Imports: stats, methods, utils, ROI (>= 0.3-0), lpSolveAPI (>=
-        5.5.2.0-1)
+Imports: stats, methods, utils, checkmate, ROI (>= 0.3-0), lpSolveAPI
+        (>= 5.5.2.0-1)
 Suggests: slam
 License: GPL-3
 URL: https://roigrp.gitlab.io,
         https://gitlab.com/roigrp/solver/ROI.plugin.lpsolve
 NeedsCompilation: no
-Packaged: 2023-07-06 15:54:22 UTC; f
+Packaged: 2026-11-30 22:22:43 UTC; f
 Author: Florian Schwendinger [aut, cre]
 Maintainer: Florian Schwendinger <FlorianSchwendinger@gmx.at>
 Repository: CRAN
-Date/Publication: 2023-07-07 11:50:05 UTC
-Built: R 4.5.1; ; 2025-08-04 00:24:59 UTC; windows
+Date/Publication: 2026-12-01 08:20:27 UTC
+Built: R 4.6.2; ; 2026-12-10 02:32:39 UTC; windows

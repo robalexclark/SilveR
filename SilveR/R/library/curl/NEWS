@@ -1,3 +1,21 @@
+8.3.0
+ - New curl_ready() to poll non-blocking connections opened with mode 's' (#462)
+ - Fix leak of unreferenced curl() connections which were never destroyed by the GC
+ - Win/MacOS: update to libcurl 8.14.20261209 (2 new CVE backports)
+
+8.2.0
+ - Non blocking connections return immediately after headers are received (#460)
+
+8.1.0
+ - Win/MacOS: update to libcurl 8.14.20261014 (mainly CVE backports)
+ - Sanitize sensitive URLs from the call embedded in libcurl error conditions
+   so that it is no longer exposed via traceback()/sys.calls() (#454)
+
+8.0.0
+ - Package now exports constants for ENUM and bitmask values so we no longer
+   need to lookup symbols manually. See ?curl_options
+ - Fix -Wdiscarded-qualifiers warning on gcc-16
+
 7.1.0
  - Everything now works out of the box under emscripten (webR) by automatically
    bootstrapping a ws gateway.

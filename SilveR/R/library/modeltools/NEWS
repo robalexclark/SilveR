@@ -1,4 +1,12 @@
 
+CHANGES IN `modeltools' VERSION 0.2-25
+
+  o  In survReg observations with zero weights were dropped, leading to
+     inconsistent number of observations between the fitted model and
+     the pre-processed model frame. Instead tiny positive weights 
+     (around 2.2e-308 = .Machine$double.xmin) are used temporarily
+     for fitting the model.
+
 CHANGES IN `modeltools' VERSION 0.2-24
 
   o  Authors@R

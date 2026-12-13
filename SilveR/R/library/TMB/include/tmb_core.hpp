@@ -6,14 +6,14 @@
 */
 
 /*
-  Call to external C++ code can potentially result in exeptions that
+  Call to external C++ code can potentially result in exceptions that
   will crash R. However, we do not want R to crash on failed memory
   allocations. Therefore:
 
   * All interface functions (those called with .Call from R) must have
     TMB_TRY wrapped around CppAD/Eigen code that allocates memory.
 
-  * Special attention must be payed to parallel code, as each thread
+  * Special attention must be paid to parallel code, as each thread
     is responsible for catching its own exceptions.
 */
 
@@ -210,10 +210,14 @@ this
 
 /** \brief Get parameter matrix from R and declare it as matrix<Type>
     \ingroup macros */
-#define PARAMETER_MATRIX(name)                                          \
-tmbutils::matrix<Type> name(TMB_OBJECTIVE_PTR -> fillShape(             \
-asMatrix<Type> ( TMB_OBJECTIVE_PTR -> getShape( #name, &Rf_isMatrix) ), \
-#name) );
+#define PARAMETER_MATRIX(name)                                  \
+tmbutils::matrix<Type> name(TMB_OBJECTIVE_PTR -> fillShape(     \
+asMatrix<Type> ( PROTECT(                                       \
+TMB_OBJECTIVE_PTR -> getShape( #name, &Rf_isMatrix) ) ),        \
+#name) );                                                       \
+UNPROTECT(1);
+// NOTE: PROTECT/UNPROTECT not necessary;
+// it's included to suppress a false-positive error from CRAN's rchk tests
 
 /** \brief Get parameter vector from R and declare it as vector<Type> 
     \ingroup macros*/
@@ -522,13 +526,16 @@ struct data_indicator : VT{
 #define DATA_ARRAY_INDICATOR(name, obs)                                 \
 data_indicator<tmbutils::array<Type> > name(obs, true);                 \
 if (!Rf_isNull(getListElement(TMB_OBJECTIVE_PTR -> parameters,#name))){ \
-  name.fill( TMB_OBJECTIVE_PTR -> fillShape(asVector<Type>(             \
-             TMB_OBJECTIVE_PTR -> getShape(#name, &Rf_isReal   )),      \
-                                           #name),                      \
-             Rf_getAttrib(                                              \
-                TMB_OBJECTIVE_PTR -> getShape(#name, &Rf_isReal   ),    \
-                Rf_install("ord")) );                                   \
+  SEXP _TMB_shape_sexp_;                                                \
+  PROTECT(_TMB_shape_sexp_ =                                            \
+            TMB_OBJECTIVE_PTR -> getShape(#name, &Rf_isReal));          \
+  name.fill( TMB_OBJECTIVE_PTR -> fillShape(                            \
+               asVector<Type>(_TMB_shape_sexp_), #name),                \
+             Rf_getAttrib(_TMB_shape_sexp_, Rf_install("ord")) );       \
+  UNPROTECT(1);                                                         \
 }
+// NOTE: PROTECT/UNPROTECT not necessary;
+// it's included to suppress a false-positive error from CRAN's rchk tests
 
 /** \brief Declare an indicator vector 'name' of same shape as 'obs'. By default, the indicator vector is filled with ones indicating that all observations are enabled.
     \details
@@ -538,13 +545,16 @@ if (!Rf_isNull(getListElement(TMB_OBJECTIVE_PTR -> parameters,#name))){ \
 #define DATA_VECTOR_INDICATOR(name, obs)                                \
 data_indicator<tmbutils::vector<Type> > name(obs, true);                \
 if (!Rf_isNull(getListElement(TMB_OBJECTIVE_PTR -> parameters,#name))){ \
-  name.fill( TMB_OBJECTIVE_PTR -> fillShape(asVector<Type>(             \
-             TMB_OBJECTIVE_PTR -> getShape(#name, &Rf_isReal   )),      \
-                                           #name),                      \
-             Rf_getAttrib(                                              \
-                TMB_OBJECTIVE_PTR -> getShape(#name, &Rf_isReal   ),    \
-                Rf_install("ord")) );                                   \
+  SEXP _TMB_shape_sexp_;                                                \
+  PROTECT(_TMB_shape_sexp_ =                                            \
+            TMB_OBJECTIVE_PTR -> getShape(#name, &Rf_isReal));          \
+  name.fill( TMB_OBJECTIVE_PTR -> fillShape(                            \
+               asVector<Type>(_TMB_shape_sexp_), #name),                \
+             Rf_getAttrib(_TMB_shape_sexp_, Rf_install("ord")) );       \
+  UNPROTECT(1);                                                         \
 }
+// NOTE: PROTECT/UNPROTECT not necessary;
+// it's included to suppress a false-positive error from CRAN's rchk tests
 
 // kasper: Not sure used anywhere
 /** \internal \brief Get the hessian sparsity pattern of ADFun object pointer
@@ -1604,7 +1614,11 @@ SEXP TransformADFunObjectTemplate(TMBad::ADFun<TMBad::ad_aug>* pf, SEXP control)
                                     INTEGER(random2grid) + LENGTH(random2grid));
       for (size_t i=0; i<r2g.size(); i++)
         r2g[i] -= 1 ; // R index -> C index
-      *pf = pf -> marginal_sr(random, grids, r2g, true);
+      SEXP control_debug = getListElement(VECTOR_ELT(grid, 0), "debug");
+      SEXP control_perm = getListElement(VECTOR_ELT(grid, 0), "perm");
+      bool debug = (control_debug != R_NilValue) && INTEGER(control_debug)[0];
+      bool perm = (control_perm == R_NilValue) || INTEGER(control_perm)[0];
+      *pf = pf -> marginal_sr(random, grids, r2g, perm, debug);
     }
     else if (method == "parallelize")
       *pf = pf -> parallelize(2);

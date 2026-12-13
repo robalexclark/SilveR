@@ -39,7 +39,7 @@ panel.identify          Functions to Interact with Lattice Plots
 panel.levelplot         Panel Functions for levelplot and contourplot
 panel.loess             Panel Function to Add a LOESS Smooth
 panel.pairs             Default Superpanel Function for splom
-panel.parallel          Default Panel Function for parallel
+panel.parallel          Default Panel Function for parallelplot
 panel.qqmath            Default Panel Function for qqmath
 panel.qqmathline        Useful panel function with qqmath
 panel.smoothScatter     Lattice panel function analogous to

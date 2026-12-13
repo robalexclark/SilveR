@@ -50,7 +50,7 @@
 /*-- Mathlib as part of R --  define this for standalone : */
 /* #undef MATHLIB_STANDALONE */
 
-#define R_VERSION_STRING "4.5.1"
+#define R_VERSION_STRING "4.6.2"
 
 // Legacy defines -- C99 functions which R >= 3.5.0 requires
 #ifndef HAVE_EXPM1
@@ -540,9 +540,17 @@ double	rlogis(double, double);
 double	dnbeta(double, double, double, double, int);
 double	pnbeta(double, double, double, double, int, int);
 double	qnbeta(double, double, double, double, int, int);
-double	rnbeta(double, double, double);
-
-	/* Non-central F Distribution */
+#if defined(COMPILING_RCPP)
+# if RCPP_VERSION <= Rcpp_Version(1,1,0)
+    // Rcpp 1.1.0 relies on this declaration existing
+    double rnbeta(double, double, double);
+# endif
+#elif defined(RcppCommon_h) || defined(Rcpp_Rmath_h) || defined(__cplusplus)
+    // Rcpp revdeps may also need this declaration to exist for now
+    double rnbeta(double, double, double);
+# endif
+    
+    /* Non-central F Distribution */
 
 double  dnf(double, double, double, double, int);
 double	pnf(double, double, double, double, int, int);
@@ -601,6 +609,13 @@ double	bessel_i_ex(double, double, double, double *);
 double	bessel_j_ex(double, double, double *);
 double	bessel_k_ex(double, double, double, double *);
 double	bessel_y_ex(double, double, double *);
+// both for ../main/arithmetic.c _and_ ../nmath/bessel_{i,j,k,y}.c :
+// must be <= INT_MAX - 1 ~= 2.147e9 {allocation of vector of length ~= alpha, for now!}
+// math_2B() -- for J_nu() and Y_nu()
+#define M_bessel_j_max_alpha 1e9
+#define M_bessel_y_max_alpha 1e7
+// math_3B() -- for I_nu() and K_nu()  -- new in R 4.7.0
+#define M_bessel_ik_max_alpha 1e9
 
 
 	/* General Support Functions */

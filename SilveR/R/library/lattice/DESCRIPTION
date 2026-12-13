@@ -1,6 +1,6 @@
 Package: lattice
-Version: 0.22-9
-Date: 2026-02-03
+Version: 0.23-1
+Date: 2026-08-08
 Priority: recommended
 Title: Trellis Graphics for R
 Authors@R: c(person("Deepayan", "Sarkar", role = c("aut", "cre"),
@@ -14,7 +14,8 @@ Authors@R: c(person("Deepayan", "Sarkar", role = c("aut", "cre"),
               person("Paul", "Murrell", role = "ctb", email = "paul@stat.auckland.ac.nz"),
 	      person("Stefan", "Eng", role = "ctb", comment = "violin plot improvements"),
 	      person("Achim", "Zeileis", role = "ctb", comment = "modern colors"),
-              person("Alexandre", "Courtiol", role = "ctb", comment = "generics for larrows, lpolygon, lrect and lsegments")
+              person("Alexandre", "Courtiol", role = "ctb",
+                     comment = "generics for larrows, lpolygon, lrect and lsegments")
 	      )
 Description: A powerful and elegant high-level data visualization
   system inspired by Trellis graphics, with an emphasis on
@@ -31,7 +32,7 @@ License: GPL (>= 2)
 URL: https://lattice.r-forge.r-project.org/
 BugReports: https://github.com/deepayan/lattice/issues
 NeedsCompilation: yes
-Packaged: 2026-02-08 19:21:28 UTC; deepayan
+Packaged: 2026-08-12 08:02:41 UTC; deepayan
 Author: Deepayan Sarkar [aut, cre] (ORCID:
     <https://orcid.org/0000-0003-4107-1553>),
   Felix Andrews [ctb],
@@ -46,6 +47,6 @@ Author: Deepayan Sarkar [aut, cre] (ORCID:
     lsegments)
 Maintainer: Deepayan Sarkar <deepayan.sarkar@r-project.org>
 Repository: CRAN
-Date/Publication: 2026-02-09 06:10:13 UTC
-Built: R 4.5.3; x86_64-w64-mingw32; 2026-07-28 13:37:12 UTC; windows
+Date/Publication: 2026-08-12 14:43:29 UTC
+Built: R 4.6.2; x86_64-w64-mingw32; 2026-12-10 02:26:41 UTC; windows
 Archs: x64

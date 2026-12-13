@@ -1,21 +1,21 @@
 <!DOCTYPE html>
 <html>
 <head><title>R: The R Utils Package</title>
-<meta http-equiv="Content-Type" content="text/html; charset=utf-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes" />
-<link rel="stylesheet" type="text/css" href="R.css" />
+<meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+<link rel="stylesheet" type="text/css" href="R.css">
 </head><body><div class="container">
 <h1> The R Utils Package
-<img class="toplogo" src="../../../doc/html/Rlogo.svg" alt="[R logo]" />
+<img class="toplogo" src="../../../doc/html/Rlogo.svg" alt="[R logo]">
 </h1>
-<hr/>
+<hr>
 <div style="text-align: center;">
-<a href="../../../doc/html/packages.html"><img class="arrow" src="../../../doc/html/left.jpg" alt="[Up]" /></a>
-<a href="../../../doc/html/index.html"><img class="arrow" src="../../../doc/html/up.jpg" alt="[Top]" /></a>
-</div><h2>Documentation for package &lsquo;utils&rsquo; version 4.5.1</h2>
+<a href="../../../doc/html/packages.html"><img class="arrow" src="../../../doc/html/left.jpg" alt="[Up]"></a>
+<a href="../../../doc/html/index.html"><img class="arrow" src="../../../doc/html/up.jpg" alt="[Top]"></a>
+</div><h2>Documentation for package &lsquo;utils&rsquo; version 4.6.2</h2>
 
-<ul><li><a href="../DESCRIPTION" type="text/plain">DESCRIPTION file</a>.</li>
-<li><a href="../doc/index.html">User guides, package vignettes and other documentation.</a></li>
+<ul><li><a href="../DESCRIPTION" type="text/plain; charset=utf-8">DESCRIPTION file</a></li>
+<li><a href="../doc/index.html">User guides, package vignettes and other documentation</a></li>
 </ul>
 
 <h2>Help Pages</h2>
@@ -112,6 +112,8 @@
 <td>Batch Execution of R</td></tr>
 <tr><td style="width: 25%;"><a href="bibentry.html">bibentry</a></td>
 <td>Bibliography Entries</td></tr>
+<tr><td style="width: 25%;"><a href="bitstring.html">bitstring</a></td>
+<td>Bit-level representation of R atomic vectors</td></tr>
 <tr><td style="width: 25%;"><a href="browseEnv.html">browseEnv</a></td>
 <td>Browse Objects in Environment</td></tr>
 <tr><td style="width: 25%;"><a href="browseURL.html">browseURL</a></td>
@@ -222,7 +224,7 @@
 <tr><td style="width: 25%;"><a href="edit.data.frame.html">edit.data.frame</a></td>
 <td>Edit Data Frames and Matrices</td></tr>
 <tr><td style="width: 25%;"><a href="vignette.html">edit.vignette</a></td>
-<td>View, List or Get R Source of Package Vignettes</td></tr>
+<td>View or List Package Vignettes or Edit their R Code Files</td></tr>
 <tr><td style="width: 25%;"><a href="edit.html">emacs</a></td>
 <td>Invoke a Text Editor</td></tr>
 <tr><td style="width: 25%;"><a href="example.html">example</a></td>
@@ -256,6 +258,8 @@
 <td>Flush Output to a Console</td></tr>
 <tr><td style="width: 25%;"><a href="bibentry.html">format.bibentry</a></td>
 <td>Bibliography Entries</td></tr>
+<tr><td style="width: 25%;"><a href="bitstring.html">format.bitstring</a></td>
+<td>Bit-level representation of R atomic vectors</td></tr>
 <tr><td style="width: 25%;"><a href="bibentry.html">format.citation</a></td>
 <td>Bibliography Entries</td></tr>
 <tr><td style="width: 25%;"><a href="hashtab.html">format.hashtab</a></td>
@@ -395,6 +399,8 @@
 <td>Update HTML Package List</td></tr>
 <tr><td style="width: 25%;"><a href="make.socket.html">make.socket</a></td>
 <td>Create a Socket Connection</td></tr>
+<tr><td style="width: 25%;"><a href="RweaveLatex.html">makeRweaveLatexCodeRunner</a></td>
+<td>R/LaTeX Driver for Sweave</td></tr>
 <tr><td style="width: 25%;"><a href="hashtab.html">maphash</a></td>
 <td>Hash Tables (Experimental)</td></tr>
 <tr><td style="width: 25%;"><a href="menu.html">menu</a></td>
@@ -462,6 +468,8 @@
 <td>Bibliography Entries</td></tr>
 <tr><td style="width: 25%;"><a href="toLatex.html">print.Bibtex</a></td>
 <td>Converting R Objects to BibTeX or LaTeX</td></tr>
+<tr><td style="width: 25%;"><a href="bitstring.html">print.bitstring</a></td>
+<td>Bit-level representation of R atomic vectors</td></tr>
 <tr><td style="width: 25%;"><a href="browseVignettes.html">print.browseVignettes</a></td>
 <td>List Vignettes in an HTML Browser</td></tr>
 <tr><td style="width: 25%;"><a href="changedFiles.html">print.changedFiles</a></td>
@@ -497,7 +505,7 @@
 <tr><td style="width: 25%;"><a href="make.socket.html">print.socket</a></td>
 <td>Create a Socket Connection</td></tr>
 <tr><td style="width: 25%;"><a href="vignette.html">print.vignette</a></td>
-<td>View, List or Get R Source of Package Vignettes</td></tr>
+<td>View or List Package Vignettes or Edit their R Code Files</td></tr>
 <tr><td style="width: 25%;"><a href="process.events.html">process.events</a></td>
 <td>Trigger Event Handling</td></tr>
 <tr><td style="width: 25%;"><a href="prompt.html">prompt</a></td>
@@ -571,12 +579,26 @@
 <tr><td style="width: 25%;"><a href="rtags.html">rtags</a></td>
 <td>An Etags-like Tagging Utility for R</td></tr>
 <tr><td style="width: 25%;"><a href="Rtangle.html">Rtangle</a></td>
-<td>R Driver for 'Stangle'</td></tr>
+<td>R Driver for Stangle</td></tr>
+<tr><td style="width: 25%;"><a href="Rtangle.html">RtangleFinish</a></td>
+<td>R Driver for Stangle</td></tr>
+<tr><td style="width: 25%;"><a href="Rtangle.html">RtangleOptions</a></td>
+<td>R Driver for Stangle</td></tr>
+<tr><td style="width: 25%;"><a href="Rtangle.html">RtangleRuncode</a></td>
+<td>R Driver for Stangle</td></tr>
 <tr><td style="width: 25%;"><a href="Rtangle.html">RtangleSetup</a></td>
-<td>R Driver for 'Stangle'</td></tr>
+<td>R Driver for Stangle</td></tr>
+<tr><td style="width: 25%;"><a href="Rtangle.html">RtangleWritedoc</a></td>
+<td>R Driver for Stangle</td></tr>
 <tr><td style="width: 25%;"><a href="RweaveLatex.html">RweaveLatex</a></td>
 <td>R/LaTeX Driver for Sweave</td></tr>
+<tr><td style="width: 25%;"><a href="RweaveLatex.html">RweaveLatexFinish</a></td>
+<td>R/LaTeX Driver for Sweave</td></tr>
+<tr><td style="width: 25%;"><a href="RweaveLatex.html">RweaveLatexOptions</a></td>
+<td>R/LaTeX Driver for Sweave</td></tr>
 <tr><td style="width: 25%;"><a href="RweaveLatex.html">RweaveLatexSetup</a></td>
+<td>R/LaTeX Driver for Sweave</td></tr>
+<tr><td style="width: 25%;"><a href="RweaveLatex.html">RweaveLatexWritedoc</a></td>
 <td>R/LaTeX Driver for Sweave</td></tr>
 <tr><td style="width: 25%;"><a href="available.packages.html">R_AVAILABLE_PACKAGES_CACHE_CONTROL_MAX_AGE</a></td>
 <td>List Available Packages at CRAN-like Repositories</td></tr>
@@ -641,6 +663,8 @@
 <td>Declarations Used in Checking a Package</td></tr>
 <tr><td style="width: 25%;"><a href="Sweave.html">Sweave</a></td>
 <td>Automatic Generation of Reports</td></tr>
+<tr><td style="width: 25%;"><a href="SweaveGetSourceName.html">SweaveGetSourceName</a></td>
+<td>File Processed by Sweave or Stangle</td></tr>
 <tr><td style="width: 25%;"><a href="Sweave.html">SweaveSyntaxLatex</a></td>
 <td>Automatic Generation of Reports</td></tr>
 <tr><td style="width: 25%;"><a href="Sweave.html">SweaveSyntaxNoweb</a></td>
@@ -719,9 +743,9 @@
 <tr><td style="width: 25%;"><a href="View.html">View</a></td>
 <td>Invoke a Data Viewer</td></tr>
 <tr><td style="width: 25%;"><a href="vignette.html">vignette</a></td>
-<td>View, List or Get R Source of Package Vignettes</td></tr>
+<td>View or List Package Vignettes or Edit their R Code Files</td></tr>
 <tr><td style="width: 25%;"><a href="vignette.html">vignettes</a></td>
-<td>View, List or Get R Source of Package Vignettes</td></tr>
+<td>View or List Package Vignettes or Edit their R Code Files</td></tr>
 </table>
 
 <h2><a id="W">-- W --</a></h2>

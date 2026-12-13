@@ -1,8 +1,8 @@
 Package: caTools
 Type: Package
 Title: Tools: Moving Window Statistics, GIF, Base64, ROC AUC, etc
-Version: 1.18.4
-Date: 2026-07-20
+Version: 1.18.5
+Date: 2026-12-03
 Authors@R: c(person(given = "Jarek",
                       family = "Tuszynski",
                       role = "aut",
@@ -23,9 +23,9 @@ Description: Contains several basic utility functions including: moving
 License: GPL-3
 NeedsCompilation: yes
 Repository: CRAN
-Packaged: 2026-07-20 10:11:13 UTC; mdietze
+Packaged: 2026-12-03 18:22:28 UTC; mdietze
 Author: Jarek Tuszynski [aut],
   Michael Dietze [cre]
-Date/Publication: 2026-07-20 12:50:02 UTC
-Built: R 4.5.3; x86_64-w64-mingw32; 2026-07-28 13:38:16 UTC; windows
+Date/Publication: 2026-12-03 19:10:02 UTC
+Built: R 4.6.2; x86_64-w64-mingw32; 2026-12-10 02:27:36 UTC; windows
 Archs: x64

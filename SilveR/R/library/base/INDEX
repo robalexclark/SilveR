@@ -363,7 +363,8 @@ reg.finalizer           Finalization of Objects
 regex                   Regular Expressions as used in R
 regmatches              Extract or Replace Matched Substrings
 remove                  Remove Objects from a Specified Environment
-rep                     Replicate Elements of Vectors and Lists
+rep                     Replicate Elements of Vectors and Vector-Like
+                        Objects
 replace                 Replace Values in a Vector
 rev                     Reverse Elements
 rle                     Run Length Encoding

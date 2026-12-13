@@ -2,8 +2,8 @@ Package: hassediagrams
 Type: Package
 Title: Hasse Diagram of the Layout Structure and Restricted Layout
         Structure
-Version: 2.1
-Date: 2026-07-22
+Version: 3.0
+Date: 2026-09-12
 Authors@R: 
     c(person(given = "Damianos", family = "Michaelides", role = c("aut", "cre"), email = "dm3g15@soton.ac.uk"),
       person(given = "Simon", family = "Bate", role = c("aut"), email = "simon.t.bate@gsk.com"),
@@ -16,15 +16,17 @@ URL: https://github.com/GSK-Biostatistics/hassediagrams
 BugReports: https://github.com/GSK-Biostatistics/hassediagrams/issues
 Imports: igraph, methods, MASS, grDevices, graphics, stats, utils
 Depends: R (>= 3.5.0)
-Suggests: dae, knitr, rmarkdown, jsonlite, kableExtra
+Suggests: dae, knitr, rmarkdown, jsonlite, kableExtra, testthat (>=
+        3.0.0)
 LazyData: true
 RoxygenNote: 7.3.2
 VignetteBuilder: knitr
+Config/testthat/edition: 3
 NeedsCompilation: no
-Packaged: 2026-07-22 08:57:48 UTC; damianosmichaelides
+Packaged: 2026-09-09 12:58:22 UTC; damianosmichaelides
 Author: Damianos Michaelides [aut, cre],
   Simon Bate [aut],
   Marion Chatfield [aut]
 Repository: CRAN
-Date/Publication: 2026-07-22 10:20:02 UTC
-Built: R 4.6.1; ; 2026-07-22 23:52:00 UTC; windows
+Date/Publication: 2026-09-15 09:20:09 UTC
+Built: R 4.6.2; ; 2026-12-10 04:41:23 UTC; windows
