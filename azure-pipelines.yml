@@ -1,7 +1,8 @@
 # ASP.NET Core
 
-trigger:
-- master
+# GitHub Actions owns prerelease publishing.
+trigger: none
+pr: none
 
 jobs:
 - job: Test
@@ -82,20 +83,6 @@ jobs:
     inputs:
       ArtifactName: 'drop'
 
-  - task: GitHubRelease@1
-    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
-    inputs:
-      gitHubConnection: github
-      repositoryName: robalexclark/SilveR
-      action: edit
-      target: 'master'
-      tagSource: manual
-      tag: '5.3.0'
-      title: '5.3.0'
-      assetUploadMode: 'replace'
-      assets: '$(Build.ArtifactStagingDirectory)/InVivoStat-win-x64-test-only.zip'
-      isPreRelease: true
-      isDraft: false
       
       
 
@@ -155,20 +142,6 @@ jobs:
       PathtoPublish: '$(Build.ArtifactStagingDirectory)/InVivoStat Setup 5.3.0.exe'
       ArtifactName: 'drop'
 
-  - task: GitHubRelease@1
-    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
-    inputs:
-      gitHubConnection: github
-      repositoryName: robalexclark/SilveR
-      action: edit
-      target: 'master'
-      tagSource: manual
-      tag: '5.3.0'
-      title: '5.3.0'
-      assetUploadMode: 'replace'
-      assets: '$(Build.ArtifactStagingDirectory)/InVivoStat Setup 5.3.0.exe'
-      isPreRelease: true
-      isDraft: false
 
 
 
@@ -216,20 +189,6 @@ jobs:
       PathtoPublish: '$(Build.ArtifactStagingDirectory)/InVivoStat Setup 5.3.0.AppImage'
       ArtifactName: 'drop'
 
-  - task: GitHubRelease@1
-    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
-    inputs:
-      gitHubConnection: github
-      repositoryName: robalexclark/SilveR
-      action: edit
-      target: 'master'
-      tagSource: manual
-      tag: '5.3.0'
-      title: '5.3.0'
-      assetUploadMode: 'replace'
-      assets: '$(Build.ArtifactStagingDirectory)/InVivoStat Setup 5.3.0.AppImage'
-      isPreRelease: true
-      isDraft: false
 
 
 
@@ -277,17 +236,3 @@ jobs:
       PathtoPublish: '$(Build.ArtifactStagingDirectory)/InVivoStat-5.3.0.dmg'
       ArtifactName: 'drop'
 
-  - task: GitHubRelease@1
-    condition: and(succeeded(), eq(variables['Build.SourceBranch'], 'refs/heads/master'))
-    inputs:
-      gitHubConnection: github
-      repositoryName: robalexclark/SilveR
-      action: edit
-      target: 'master'
-      tagSource: manual
-      tag: '5.3.0'
-      title: '5.3.0'
-      assetUploadMode: 'replace'
-      assets: '$(Build.ArtifactStagingDirectory)/InVivoStat-5.3.0.dmg'
-      isPreRelease: true
-      isDraft: false
