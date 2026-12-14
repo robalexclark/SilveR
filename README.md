@@ -16,9 +16,9 @@ Clone the project, open in Visual Studio, optionally run the tests, and then deb
 
 GitHub Actions runs on pushes and pull requests to `master`. You can also use **Run workflow** for a build without publishing. Windows runs both test suites with the bundled R runtime. After the tests pass, the workflow builds the Windows test ZIP and the Windows, Linux and Intel macOS installers. Build artifacts are available for three days.
 
-For a new version, match the project version, Electron manifest build version and Electron builder package version, then prepare a published GitHub prerelease with that version as its tag. With the Actions repository variable `PUBLISH_PRERELEASE=true`, successful pushes to the tip of `master` replace the four downloads on that prerelease. The tag stays in place. Docker publishing is separate.
+For a new version, match the project version, Electron manifest build version and Electron builder package version, then prepare a published GitHub prerelease with that version as its tag. Successful pushes to `master` and manual workflow runs replace the four downloads on that prerelease. The tag stays in place. Docker publishing is separate.
 
-During migration, leave the variable unset until the GitHub test counts and packages have been checked against Azure. Disable Azure pipeline 9 and let any running releases finish before enabling GitHub publishing.
+Disable Azure pipeline 9 and let any running releases finish after the GitHub build has been verified.
 
 ### Installing
 

@@ -123,7 +123,7 @@ jobs:
 
   publish:
     needs: [test, desktop]
-    if: github.event_name == 'push' && github.ref == 'refs/heads/master' && vars.PUBLISH_PRERELEASE == 'true'
+    if: (github.event_name == 'push' || github.event_name == 'workflow_dispatch') && github.ref == 'refs/heads/master'
     permissions:
       contents: write
     concurrency: publish-prerelease
