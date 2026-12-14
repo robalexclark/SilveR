@@ -1,0 +1,148 @@
+name: Build
+
+on:
+  push:
+    branches: [master]
+  pull_request:
+    branches: [master]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: windows-2025
+    timeout-minutes: 360
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: 10.0.x
+      - name: Check release version
+        id: version
+        run: |
+          $project = [xml](Get-Content SilveR/SilveR.csproj -Raw)
+          $version = $project.SelectSingleNode('/Project/PropertyGroup/Version').InnerText
+          $manifest = Get-Content SilveR/electron.manifest.json -Raw | ConvertFrom-Json
+          $package = Get-Content SilveR/electron-builder.package.json -Raw | ConvertFrom-Json
+          if ($version -notmatch '^\d+\.\d+\.\d+$' -or $version -ne $manifest.build.buildVersion -or $version -ne $package.version) {
+            throw 'Project and Electron release versions must match.'
+          }
+          "version=$version" >> $env:GITHUB_OUTPUT
+      - run: dotnet restore SilveR.sln
+      - run: dotnet build SilveR.sln --no-restore
+      - run: dotnet test SilveR.sln --no-build --logger trx --results-directory TestResults
+      - name: Summarize test failures
+        if: always()
+        run: ./build/summarize-trx.ps1 -SearchRoot TestResults -OutPath test-failures-summary.txt
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: test-diagnostics
+          retention-days: 3
+          path: |
+            TestResults/*.trx
+            test-failures-summary.txt
+            SilveR.IntegrationTests/bin/Debug/net10.0/ActualResults/
+      - name: Verify both suites ran
+        run: |
+          $runs = Get-ChildItem TestResults/*.trx | ForEach-Object { [xml](Get-Content $_ -Raw) }
+          foreach ($suite in 'Silver.UnitTests', 'SilveR.IntegrationTests') {
+            $run = $runs | Where-Object { $_.TestRun.TestDefinitions.UnitTest.TestMethod.codeBase -like "*$suite.dll" }
+            $count = [int]$run.TestRun.ResultSummary.Counters.executed
+            if ($count -lt 1) { throw "No tests executed for $suite" }
+            "$suite executed $count tests" >> $env:GITHUB_STEP_SUMMARY
+          }
+      - run: dotnet publish SilveR/SilveR.csproj -c Release -r win-x64 -o publish
+      - run: Compress-Archive publish/* InVivoStat-win-x64-test-only.zip
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-lite
+          path: InVivoStat-win-x64-test-only.zip
+          if-no-files-found: error
+          retention-days: 3
+
+  desktop:
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-2025
+            target: win
+            ext: exe
+          - os: ubuntu-24.04
+            target: linux
+            ext: AppImage
+          - os: macos-26-intel
+            target: osx
+            ext: dmg
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+      - uses: actions/setup-dotnet@v6
+        with:
+          dotnet-version: |
+            6.0.x
+            10.0.x
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 16.20.2
+      - run: dotnet tool install --global ElectronNET.CLI --version 23.6.2
+      - name: Package installer
+        working-directory: SilveR
+        shell: pwsh
+        env:
+          VERSION: ${{ needs.test.outputs.version }}
+          EXT: ${{ matrix.ext }}
+        run: |
+          electronize build /target ${{ matrix.target }} /package-json electron-builder.package.json
+          if ($LASTEXITCODE) { exit $LASTEXITCODE }
+          $file = "bin/Desktop/InVivoStat Setup $env:VERSION.$env:EXT"
+          $deadline = (Get-Date).AddMinutes(30)
+          while (!(Test-Path -LiteralPath $file)) {
+            if ((Get-Date) -ge $deadline) { throw "Missing $file" }
+            Start-Sleep 10
+          }
+          $name = if ($env:EXT -eq 'dmg') { "InVivoStat-$env:VERSION.dmg" } else { "InVivoStat.Setup.$env:VERSION.$env:EXT" }
+          New-Item -ItemType Directory ../installer
+          Copy-Item -LiteralPath $file -Destination "../installer/$name"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: release-${{ matrix.target }}
+          path: installer/*
+          if-no-files-found: error
+          retention-days: 3
+
+  publish:
+    needs: [test, desktop]
+    if: github.event_name == 'push' && github.ref == 'refs/heads/master' && vars.PUBLISH_PRERELEASE == 'true'
+    permissions:
+      contents: write
+    concurrency: publish-prerelease
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          pattern: release-*
+          merge-multiple: true
+          path: assets
+      - name: Update existing GitHub prerelease
+        env:
+          GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ needs.test.outputs.version }}
+        run: |
+          test "$(gh api "repos/$GH_REPO/commits/master" --jq .sha)" = "$GITHUB_SHA"
+          test "$(gh release view "$VERSION" --json isPrerelease,isDraft --jq '.isPrerelease and (.isDraft | not)')" = true
+          cd assets
+          files=(InVivoStat-win-x64-test-only.zip "InVivoStat-$VERSION.dmg" "InVivoStat.Setup.$VERSION.exe" "InVivoStat.Setup.$VERSION.AppImage")
+          for file in "${files[@]}"; do test -s "$file"; done
+          gh release upload "$VERSION" "${files[@]}" --clobber

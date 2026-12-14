@@ -1,6 +1,6 @@
 # SilveR
 
-SilveR is a cross platform (Windows, Linux & macOS) statistical analysis system with the UI written in .net core (currently 8.0.x), hosted in an Electron shell using Electron.net, local data storage in SQLLite and the statistical analysis performed in R 4.4.1.
+SilveR is a cross platform (Windows, Linux & macOS) statistical analysis system with the UI written in .net core (currently 10.0.x), hosted in an Electron shell using Electron.net, local data storage in SQLLite and the statistical analysis performed in R 4.4.1.
 
 ### Branded as InVivoStat
 
@@ -12,7 +12,13 @@ Clone the project, open in Visual Studio, optionally run the tests, and then deb
 
 ### Current Build
 
-[![Build Status](https://dev.azure.com/robalexclark/SilveR/_apis/build/status/robalexclark.SilveR?branchName=master)](https://dev.azure.com/robalexclark/SilveR/_build/latest?definitionId=9&branchName=master)
+[![Build Status](https://github.com/robalexclark/SilveR/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/robalexclark/SilveR/actions/workflows/build.yml)
+
+GitHub Actions runs on pushes and pull requests to `master`. You can also use **Run workflow** for a build without publishing. Windows runs both test suites with the bundled R runtime. After the tests pass, the workflow builds the Windows test ZIP and the Windows, Linux and Intel macOS installers. Build artifacts are available for three days.
+
+For a new version, match the project version, Electron manifest build version and Electron builder package version, then prepare a published GitHub prerelease with that version as its tag. With the Actions repository variable `PUBLISH_PRERELEASE=true`, successful pushes to the tip of `master` replace the four downloads on that prerelease. The tag stays in place. Docker publishing is separate.
+
+During migration, leave the variable unset until the GitHub test counts and packages have been checked against Azure. Disable Azure pipeline 9 and let any running releases finish before enabling GitHub publishing.
 
 ### Installing
 
@@ -156,4 +162,4 @@ After running tests (for example via `dotnet test`), you can generate a concise 
 pwsh build/summarize-trx.ps1 -SearchRoot . -OutPath test-failures-summary.txt
 ```
 
-The Azure Pipeline is configured to emit `.trx` results and executes this script automatically, publishing `test-failures-summary.txt` with the build artifacts.
+GitHub Actions runs this script even when tests fail. Download `test-diagnostics` from the workflow run for the TRX files, failure summary and integration test outputs.
